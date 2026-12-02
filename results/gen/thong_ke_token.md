@@ -1,11 +1,11 @@
 # Thống kê token các lần gọi mô hình sinh
 
-Nguồn: `results/gen/nhat_ky_goi.jsonl` (1075 lần gọi). Chạm trần = token_prompt + token_tra_loi ≥ n_ctx; bị cắt = ly_do_dung là `length`. Hai cột này khác 0 nghĩa là job đã bị dừng ở lần gọi đó.
+Nguồn: `E:\WEB\datn-chunking\results\gen\nhat_ky_goi.jsonl` (1140 lần gọi). Chạm trần = token_prompt + token_tra_loi ≥ n_ctx; bị cắt = ly_do_dung là `length`. Hai cột này khác 0 nghĩa là job đã bị dừng ở lần gọi đó.
 
 | Biến thể | Lần gọi | token_prompt trung vị | token_prompt max | max prompt + trả lời | n_ctx | Biên nhỏ nhất tới trần | Chạm trần | Bị cắt | Số khối TV | Từ ngữ cảnh TV | Giây TV |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E3 | 61 | 1794 | 2289 | 2374 | 4096 | 1722 | 0 | 0 | 2 | 1140 | 88 |
-| E3b | 2 | 2206 | 2407 | 2791 | 4096 | 1305 | 0 | 1 | 7 | 1153 | 147 |
+| E3b | 26 | 2044 | 2462 | 2791 | 4096 | 1305 | 0 | 1 | 7 | 1148 | 108 |
 | bu_vat | 8 | 328 | 426 | 574 | 4096 | 3522 | 0 | 0 | 1 | 54 | 27 |
 | kiem_tra_truoc_chot | 96 | 282 | 573 | 656 | 4096 | 3440 | 0 | 1 | 2 | 0 | 21 |
 | kiem_vat_khoan | 18 | 342 | 431 | 626 | 4096 | 3470 | 0 | 1 | 1 | 72 | 32 |
@@ -27,3 +27,6 @@ Nguồn: `results/gen/nhat_ky_goi.jsonl` (1075 lần gọi). Chạm trần = tok
 | pilot_B | 110 | 2030 | 2684 | 2791 | 4096 | 1305 | 0 | 2 | 6 | 1114 | 102 |
 | pilot_B+ | 110 | 1729 | 2684 | 2745 | 4096 | 1351 | 0 | 1 | 2 | 1024 | 84 |
 | sua_manh_con | 2 | 374 | 384 | 463 | 4096 | 3633 | 0 | 0 | 1 | 68 | 24 |
+| tach_P10 | 13 | 2056 | 2333 | 2462 | 4096 | 1634 | 0 | 0 | 7 | 1107 | 4 |
+| tach_S100 | 14 | 2088 | 2285 | 2669 | 4096 | 1427 | 0 | 1 | 8 | 1107 | 4 |
+| tach_W300 | 14 | 2070 | 2257 | 2620 | 4096 | 1476 | 0 | 1 | 6 | 1126 | 3 |

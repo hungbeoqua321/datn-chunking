@@ -1,0 +1,196 @@
+{
+ "noi_tai": {
+  "W50": {
+   "mảnh": 1233,
+   "TB từ/mảnh": 47.7,
+   "mảnh <50 từ": 107,
+   "% cắt ngang câu": 97.5,
+   "ký tự mất": 0,
+   "chunk": 13699
+  },
+  "W100": {
+   "mảnh": 638,
+   "TB từ/mảnh": 92.2,
+   "mảnh <50 từ": 43,
+   "% cắt ngang câu": 97.7,
+   "ký tự mất": 0,
+   "chunk": 13104
+  },
+  "W150": {
+   "mảnh": 439,
+   "TB từ/mảnh": 133.9,
+   "mảnh <50 từ": 20,
+   "% cắt ngang câu": 97.0,
+   "ký tự mất": 0,
+   "chunk": 12905
+  },
+  "W200": {
+   "mảnh": 343,
+   "TB từ/mảnh": 171.4,
+   "mảnh <50 từ": 28,
+   "% cắt ngang câu": 97.9,
+   "ký tự mất": 0,
+   "chunk": 12809
+  },
+  "W250": {
+   "mảnh": 284,
+   "TB từ/mảnh": 207.0,
+   "mảnh <50 từ": 11,
+   "% cắt ngang câu": 96.6,
+   "ký tự mất": 0,
+   "chunk": 12750
+  },
+  "W300": {
+   "mảnh": 252,
+   "TB từ/mảnh": 233.3,
+   "mảnh <50 từ": 6,
+   "% cắt ngang câu": 97.2,
+   "ký tự mất": 0,
+   "chunk": 12718
+  },
+  "O50": {
+   "mảnh": 273,
+   "TB từ/mảnh": 245.8,
+   "mảnh <50 từ": 0,
+   "% cắt ngang câu": 97.0,
+   "ký tự mất": 0,
+   "chunk": 12739
+  },
+  "O100": {
+   "mảnh": 295,
+   "TB từ/mảnh": 263.1,
+   "mảnh <50 từ": 0,
+   "% cắt ngang câu": 97.9,
+   "ký tự mất": 0,
+   "chunk": 12761
+  },
+  "O150": {
+   "mảnh": 332,
+   "TB từ/mảnh": 278.8,
+   "mảnh <50 từ": 0,
+   "% cắt ngang câu": 97.3,
+   "ký tự mất": 0,
+   "chunk": 12798
+  },
+  "S50": {
+   "mảnh": 1629,
+   "TB từ/mảnh": 36.1,
+   "mảnh <50 từ": 1064,
+   "% cắt ngang câu": 35.2,
+   "ký tự mất": 0,
+   "chunk": 14095
+  },
+  "S75": {
+   "mảnh": 1129,
+   "TB từ/mảnh": 52.1,
+   "mảnh <50 từ": 446,
+   "% cắt ngang câu": 22.0,
+   "ký tự mất": 0,
+   "chunk": 13595
+  },
+  "S100": {
+   "mảnh": 821,
+   "TB từ/mảnh": 71.6,
+   "mảnh <50 từ": 159,
+   "% cắt ngang câu": 12.9,
+   "ký tự mất": 0,
+   "chunk": 13287
+  },
+  "S150": {
+   "mảnh": 539,
+   "TB từ/mảnh": 109.1,
+   "mảnh <50 từ": 43,
+   "% cắt ngang câu": 5.8,
+   "ký tự mất": 0,
+   "chunk": 13005
+  },
+  "S200": {
+   "mảnh": 392,
+   "TB từ/mảnh": 150.0,
+   "mảnh <50 từ": 25,
+   "% cắt ngang câu": 4.2,
+   "ký tự mất": 0,
+   "chunk": 12858
+  },
+  "S250": {
+   "mảnh": 309,
+   "TB từ/mảnh": 190.3,
+   "mảnh <50 từ": 12,
+   "% cắt ngang câu": 4.0,
+   "ký tự mất": 0,
+   "chunk": 12775
+  },
+  "S300": {
+   "mảnh": 265,
+   "TB từ/mảnh": 221.9,
+   "mảnh <50 từ": 6,
+   "% cắt ngang câu": 1.3,
+   "ký tự mất": 0,
+   "chunk": 12731
+  },
+  "P10": {
+   "mảnh": 481,
+   "TB từ/mảnh": 122.2,
+   "mảnh <50 từ": 3,
+   "% cắt ngang câu": 0.5,
+   "ký tự mất": 0,
+   "chunk": 12947
+  },
+  "P20": {
+   "mảnh": 457,
+   "TB từ/mảnh": 128.7,
+   "mảnh <50 từ": 3,
+   "% cắt ngang câu": 0.6,
+   "ký tự mất": 0,
+   "chunk": 12923
+  },
+  "P30": {
+   "mảnh": 435,
+   "TB từ/mảnh": 135.2,
+   "mảnh <50 từ": 3,
+   "% cắt ngang câu": 0.6,
+   "ký tự mất": 0,
+   "chunk": 12901
+  },
+  "P50": {
+   "mảnh": 388,
+   "TB từ/mảnh": 151.5,
+   "mảnh <50 từ": 3,
+   "% cắt ngang câu": 0.7,
+   "ký tự mất": 0,
+   "chunk": 12854
+  },
+  "P70": {
+   "mảnh": 341,
+   "TB từ/mảnh": 172.4,
+   "mảnh <50 từ": 4,
+   "% cắt ngang câu": 0.9,
+   "ký tự mất": 0,
+   "chunk": 12807
+  },
+  "P80": {
+   "mảnh": 315,
+   "TB từ/mảnh": 186.7,
+   "mảnh <50 từ": 4,
+   "% cắt ngang câu": 1.0,
+   "ký tự mất": 0,
+   "chunk": 12781
+  },
+  "P90": {
+   "mảnh": 297,
+   "TB từ/mảnh": 198.0,
+   "mảnh <50 từ": 4,
+   "% cắt ngang câu": 1.1,
+   "ký tự mất": 0,
+   "chunk": 12763
+  },
+  "P95": {
+   "mảnh": 287,
+   "TB từ/mảnh": 204.9,
+   "mảnh <50 từ": 4,
+   "% cắt ngang câu": 1.1,
+   "ký tự mất": 0,
+   "chunk": 12753
+  }
+ }
+}
