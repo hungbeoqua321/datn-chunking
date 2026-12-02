@@ -38,9 +38,8 @@ Chỉ **cách phân chia** thay đổi giữa các phương pháp.
 | B+ | Điều → khoản → điểm; khi sinh mở rộng lên Điều cha | **Bản tham chiếu** [23] |
 | **B** | Điều → khoản → điểm, tiền tố số hiệu và tên Điều; đưa thẳng chunk cho mô hình sinh | **Phương pháp của đồ án** |
 
-**Không đưa vào phần kết luận** (giữ ở phụ lục làm nhật ký): các biến thể E, E2, E2n, E3, E3b, lời nhắc P1,
-mô hình 8B, ngân sách 600–2.400 từ, thay seed. Lý do: không biến thể nào hơn B với khoảng tin cậy không chứa 0
-trên bộ chính. Riêng "lặp câu dẫn vào chuỗi nhúng" làm **giảm** MRR 0,250 [−0,422; −0,078]. Kết quả âm này đáng
+**Không đưa vào phần kết luận** (giữ ở phụ lục làm nhật ký): các biến thể E, E2, E2n, E3, E3b, mô hình 8B, ngân sách 600–2.400 từ, thay seed. Lý do: không biến thể nào hơn B với khoảng tin cậy không chứa 0
+trên bộ chính. (Lời nhắc P1 có hơn B, +0,064, và được dùng trong cấu hình tốt nhất ở mục 5.3.) Riêng "lặp câu dẫn vào chuỗi nhúng" làm **giảm** MRR 0,250 [−0,422; −0,078]. Kết quả âm này đáng
 ghi lại một dòng.
 
 ## 4. Kết quả chính
@@ -142,6 +141,84 @@ Thay đổi chỉ tác động đúng chỗ cần sửa, không làm hỏng ch�
 **Lưu ý trung thực:** cấu hình tốt nhất được chọn trên chính 21 câu dùng để đo, nên con số có thể hơi lạc quan.
 Bằng chứng chính là **hình dạng đường cong** (P tăng đều rồi đi ngang; S hình chuông), không phải một con số
 đơn lẻ.
+
+### 5.3 Quét tổng: nhích mọi tham số còn lại để tìm cấu hình tốt nhất
+
+Sau 5.2, đổi tiếp **từng trục một**, giữ mọi thứ khác như B. Đo truy hồi trước, rồi sinh câu trả lời thật cho
+các cấu hình dẫn đầu để kiểm trích dẫn. Mã nguồn: `thuc_nghiem/quet_tong.py` (truy hồi, 19 cấu hình) và
+`thuc_nghiem/sinh_tong.py` (trích dẫn, 9 biến thể × 131 câu). Kết quả: `thuc_nghiem/ket_qua/quet_tong.csv` và
+`sinh_tong.csv`. Kiểm trùng khít: T350W tái tạo đúng B gốc, T350P tái tạo đúng P10. B·goc và B·P1 cho đúng
+0,536 và 0,600 như bảng chính, nên lượt sinh tất định.
+
+| Trục | Ký hiệu | Mức thử |
+|---|---|---|
+| Ngưỡng tách tiếp (`DIEU_TOI_DA`) | T<N>W / T<N>P | 200, 250, 300, **350**, 400, 500, 700 từ; đơn vị còn dài thì W300 (như B) hoặc P10 |
+| Văn bản không chia Điều | KP / KS | B cắt cửa sổ 300 từ → P10 ngữ nghĩa / gom câu ≤ 100 từ (S100, mục 5.2) |
+| Ghép | X<N> | ngưỡng 400 / 450 / 500 + P10 + KS |
+| Lời nhắc | ·P1 | quy tắc "không tự đặt số Điều" (đã có, `eval/thu_them.py`) |
+| Nhãn nguồn | ·N | chunk của văn bản không Điều kèm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)", chỉ ở tầng sinh |
+
+**Truy hồi** (MRR; hiệu so với B, khoảng tin cậy 95%)
+
+| Cấu hình | R@5 (110) | MRR (110) | MRR (21 đơn vị dài) | MRR nhóm không Điều | Chunk > 350 từ |
+|---|---:|---:|---:|---:|---:|
+| T200P | 0,746 | 0,578 | 0,579 | 0,652 | 3 |
+| T300P | 0,764 | 0,563 [−0,032; −0,003] | 0,608 | 0,652 | 3 |
+| **T350W = B** | 0,791 | 0,579 | 0,379 | 0,652 | 16 |
+| T350P = P10 | 0,791 | 0,578 | 0,612 [+0,042; +0,419] | 0,652 | 19 |
+| T400P | 0,800 | 0,598 [+0,006; +0,035] | 0,578 | 0,652 | 346 |
+| T500P | 0,818 | 0,618 [+0,011; +0,074] | 0,469 | 0,652 | 738 |
+| T700P | 0,746 | 0,603 | 0,271 | 0,652 | 1.094 |
+| KP | 0,791 | 0,587 | 0,612 | 0,712 | 19 |
+| **KS** | 0,791 | 0,609 [+0,002; +0,056] | 0,612 [+0,042; +0,419] | **0,875** | 19 |
+| X400 | 0,800 | 0,628 [+0,018; +0,080] | 0,578 | 0,875 | 346 |
+| X450 | 0,818 | 0,647 [+0,029; +0,107] | 0,551 | 0,875 | 613 |
+| X500 | 0,818 | 0,649 [+0,028; +0,113] | 0,468 | 0,875 | 738 |
+
+Ngưỡng dưới 350 làm vụn (T200: 6.915 mảnh < 50 từ) nên giảm. Ngưỡng cao hơn thì truy hồi tăng trên bộ chính
+nhưng giảm trên đơn vị dài.
+
+**Trích dẫn đúng** (sinh thật; hiệu so với B·goc)
+
+| Biến thể | 110 câu | 21 đơn vị dài | Nhóm không Điều | Điều tự đặt (không có trong ngữ cảnh) |
+|---|---:|---:|---:|---:|
+| B·goc (đồ án) | 0,536 | 0,238 | 0/15 | 14/126 |
+| B·P1 | 0,600 [+0,018; +0,118] | 0,190 | 2/15 | 10/114 |
+| B·N | 0,555 [+0,000; +0,045] | 0,238 | 2/15 | 15/125 |
+| KS·goc | 0,545 | 0,429 | 0/15 | 17/130 |
+| KS·P1 | 0,591 [+0,009; +0,109] | 0,524 [+0,048; +0,571] | 1/15 | 14/119 |
+| **KS·P1N** | **0,600 [+0,018; +0,118]** | **0,524 [+0,048; +0,571]** | 2/15 | **8/113** |
+| X400·P1N | 0,545 [−0,055; +0,082] | 0,476 | 2/15 | 9/108 |
+| X450·P1N | 0,518 [−0,073; +0,046] | 0,333 | 1/15 | 8/115 |
+
+**Cấu hình tốt nhất: KS·P1N**
+- Chunk: ngưỡng 350 từ; đơn vị còn dài thì P10; văn bản không chia Điều thì gom câu ≤ 100 từ.
+- Lời nhắc P1, có nhãn nguồn N.
+- Đây là biến thể duy nhất hơn B có khoảng tin cậy không chứa 0 trên **cả hai** bộ:
+  - 110 câu: 0,536 → 0,600;
+  - 21 câu đơn vị dài: 0,238 → 0,524.
+- Số Điều tự đặt giảm từ 14 xuống 8.
+- Nhãn N chỉ thêm 1 câu so với KS·P1, nên KS·P1 là phương án gọn hơn mà gần như ngang.
+
+**Truy hồi và trích dẫn cho kết luận ngược nhau ở trục ngưỡng.** X450 có MRR cao nhất (+0,068) nhưng trích dẫn
+thấp hơn B. Lý do: ngân sách 1.200 từ cố định, chunk dài hơn nên ngữ cảnh chứa ít ứng viên hơn. Thêm vào đó,
+mô hình nhúng chỉ nhận 512 token (≈ 400 từ): ở T500, 4,6% chunk bị cắt khi nhúng. Vì vậy ngưỡng giữ ở 350.
+Cấu hình được chọn theo trích dẫn, vì đó là mục tiêu của bài toán.
+
+### 5.4 Lỗi của bản tham chiếu [23] (và B) và cách khắc phục
+
+| # | Lỗi | Bằng chứng | Khắc phục | Sau khắc phục |
+|---|---|---|---|---|
+| 1 | Lúc sinh mở rộng lên cả Điều cha: Điều dài chiếm hết ngân sách ngữ cảnh, nhãn khoản chìm trong khối chữ | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
+| 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% mảnh cắt ngang câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,524 |
+| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều | Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15; 8/15 câu chép đúng "Điều 5 khoản 2" trong ví dụ của lời nhắc | Gom câu ≤ 100 từ (KS) + quy tắc P1 + nhãn N | MRR nhóm 0,652 → 0,875; trích dẫn 0 → 2/15 |
+| 4 | Nâng ngưỡng để "giữ nguyên Điều" vượt giới hạn 512 token của mô hình nhúng, và làm ngữ cảnh ít ứng viên hơn | X450: MRR tăng nhưng trích dẫn giảm | Giữ ngưỡng 350 | — |
+
+Lỗi 3 mới **giảm**, chưa hết: mô hình 4B vẫn tự đặt số Điều ở 8/10 lượt trích của nhóm này. Đây là giới hạn
+của mô hình sinh, không phải của cách chia.
+
+**Lưu ý trung thực:** cấu hình được chọn trên chính các câu dùng để đo. Bộ đơn vị dài chỉ có 21 câu và nhóm
+không Điều chỉ có 15 câu, nên khoảng tin cậy rộng.
 
 ## 6. Hạn chế
 
