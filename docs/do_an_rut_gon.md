@@ -39,7 +39,7 @@ Chỉ **cách phân chia** thay đổi giữa các phương pháp.
 | **B** | Điều → khoản → điểm, tiền tố số hiệu và tên Điều; đưa thẳng chunk cho mô hình sinh | **Phương pháp của đồ án** |
 
 **Không đưa vào phần kết luận** (giữ ở phụ lục làm nhật ký): các biến thể E, E2, E2n, E3, E3b, mô hình 8B, ngân sách 600–2.400 từ, thay seed. Lý do: không biến thể nào hơn B với khoảng tin cậy không chứa 0
-trên bộ chính. (Lời nhắc P1 có hơn B, +0,064, và được dùng trong cấu hình tốt nhất ở mục 5.3.) Riêng "lặp câu dẫn vào chuỗi nhúng" làm **giảm** MRR 0,250 [−0,422; −0,078]. Kết quả âm này đáng
+trên bộ chính. (Lời nhắc P1 có hơn B, +0,064, nhưng không lặp lại trên bộ câu mới, xem mục 5.5.) Riêng "lặp câu dẫn vào chuỗi nhúng" làm **giảm** MRR 0,250 [−0,422; −0,078]. Kết quả âm này đáng
 ghi lại một dòng.
 
 ## 4. Kết quả chính
@@ -65,6 +65,36 @@ ghi lại một dòng.
 pháp lý (số hiệu, Điều, khoản).
 
 ## 5. Phần em cải tiến được
+
+### Tóm tắt: cải tiến là gì, thử thế nào, ra số nào
+
+**Cách thử chung cho mọi cải tiến:**
+1. Giữ nguyên toàn bộ thiết lập ở mục 2 (kho, mô hình nhúng, mô hình sinh, ngân sách 1.200 từ). Mỗi lần chỉ đổi
+   **một** chỗ trong cách chia hoặc cách đưa chunk cho mô hình.
+2. Đo hai tầng trên cùng câu hỏi: truy hồi (MRR, R@5) và trích dẫn đúng (sinh câu trả lời thật bằng Qwen3-4B).
+3. So từng câu với B (ghép cặp), lấy khoảng tin cậy 95% bằng bootstrap 1.000 lần. Khoảng chứa 0 thì chưa kết luận.
+4. Chọn cấu hình trên bộ chính (110 câu + 21 câu đơn vị dài, mục 5.2–5.3). Sau đó **kiểm lại trên 170 câu mới
+   chưa từng dùng để chọn** (mục 5.5), để biết mức tăng có thật hay chỉ do chọn trên chính bộ đo.
+
+| # | Chỗ yếu (của [23] hoặc B) | Cải tiến | Bộ chính | Bộ 170 câu mới | Kết luận |
+|---|---|---|---|---|---|
+| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Điều dài chiếm hết 1.200 từ ngữ cảnh, nhãn khoản chìm trong khối chữ | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | Chưa đo B+ | **Giữ** (bộ chính) |
+| 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% mảnh cắt ngang câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] | **Cùng chiều**, chưa đủ câu để loại 0 |
+| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** | **Giữ** trên câu mới |
+| — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041]; nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
+| — | Muốn "giữ nguyên Điều" | Nâng ngưỡng tách lên 400–500 từ (X450) | MRR +0,068 nhưng trích dẫn 0,518 < B | — | **Loại**: vượt 512 token của mô hình nhúng, ngữ cảnh ít ứng viên |
+
+**Tổng trên 170 câu mới:** B 0,582 → KS·P1N 0,606, +0,024 [−0,018; +0,065], chưa kết luận. Phần lớn câu
+(đơn giản, ngoại lệ, Điều dài) không chạm tới đơn vị dài hay văn bản không Điều, nên cải tiến 2 và 3 không đổi
+kết quả ở đó. Mức tăng chỉ nằm ở hai nhóm được sửa.
+
+Số liệu gốc:
+- Mục 5.1: `results/local_gpu/`.
+- Mục 5.2: `thuc_nghiem/ket_qua/tach_doan_dai*.csv`.
+- Mục 5.3: `quet_tong.csv`, `sinh_tong.csv`.
+- Mục 5.5: `kiem_tra_truy_hoi.csv`, `kiem_tra_sinh.csv`.
+
+Các mục dưới đây trình bày chi tiết từng bước.
 
 ### 5.1 So với bản tham chiếu DSC 2026 [23]
 
@@ -261,7 +291,8 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 ## 6. Hạn chế
 
 - Kho 80 văn bản. Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
-- Câu hỏi do mô hình viết nháp, người duyệt lại. Bộ trích xuất trích dẫn có độ khớp 0,825.
+- Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt. Bộ trích xuất trích
+  dẫn có độ khớp 0,825.
 - Chưa xử lý dẫn chiếu chéo và hiệu lực theo thời gian. Nhóm dẫn chiếu: B chỉ trích dẫn đúng 1/9 câu.
 
 ## Tài liệu tham khảo dùng ở bản này
