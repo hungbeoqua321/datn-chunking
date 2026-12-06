@@ -56,7 +56,7 @@
 | B+ | Điều → khoản → điểm; lúc sinh mở rộng lên cả Điều cha | Bản tham chiếu [23] |
 | **B** | Điều → khoản → điểm, ngưỡng 350 từ; đơn vị còn dài thì cửa sổ 300 từ; tiền tố "[Số hiệu] [Trích yếu] > Chương > Điều N. Tên > Khoản k > Điểm a" | Phương pháp của đồ án |
 | B + P10 | Như B, nhưng đơn vị còn dài thì chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 | Mục 5.2 của `do_an_rut_gon.md` |
-| **KS·P1N** | B + P10; văn bản không chia Điều thì gom câu ≤ 100 từ; lời nhắc P1; nhãn nguồn N | **Cấu hình tốt nhất** (mục 5.3): trích dẫn 0,536 → 0,600 (110 câu), 0,238 → 0,524 (21 câu đơn vị dài) |
+| **KS·P1N** | B + P10; văn bản không chia Điều thì gom câu ≤ 100 từ; lời nhắc P1; nhãn nguồn N | **Cấu hình tốt nhất** (mục 5.3): trích dẫn 0,536 → 0,600 (110 câu), 0,238 → 0,524 (21 câu đơn vị dài). Trên 170 câu kiểm tra độc lập (mục 5.5) chỉ còn +0,024, chưa kết luận; riêng nhóm không chia Điều 0 → 0,190 vẫn giữ |
 
 ## 4. Mô hình dùng ở từng bước
 

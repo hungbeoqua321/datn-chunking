@@ -1,5 +1,7 @@
 # Duyệt bộ câu hỏi đánh giá (nháp)
 
+> **Người duyệt: AI (Claude), không phải người.** Bốn tác tử duyệt song song theo tiêu chí của bộ chính (đáp án nằm trong gold, hỏi đúng gold, rõ lĩnh vực, không lộ số hiệu/Điều, đúng ý đồ nhóm); câu bị xoá và câu viết lại kèm lý do trong `duyet_ai.json`. Khác bộ chính 110 câu (người duyệt).
+
 Mỗi câu: sửa `Trạng thái:` (GIỮ / XOÁ; câu dự phòng đổi DỰ PHÒNG → GIỮ nếu muốn dùng) và sửa thẳng dòng `Câu hỏi:`. Xong chạy `python -m eval.duyet --chot`.
 
 Tổng 208 câu nháp; cần giữ: don_gian 50 (trung lập ≥ 0), xuyen_khoan 25 (trung lập ≥ 0), dan_chieu 20 (trung lập ≥ 0), dieu_dai 25 (trung lập ≥ 0), khong_co_dieu 25 (trung lập ≥ 0), don_vi_dai 30 (trung lập ≥ 0).
@@ -9,7 +11,7 @@ Tổng 208 câu nháp; cần giữ: don_gian 50 (trung lập ≥ 0), xuyen_khoan
 ## q501 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Làm thế nào để đủ điều kiện thăng hạng chức danh nghề nghiệp Tìm kiếm cứu nạn hàng hải hạng II?
+Câu hỏi: Viên chức có thời gian giữ chức danh tương đương thì phải giữ chức danh Tìm kiếm cứu nạn hàng hải hạng II ít nhất bao lâu mới được đăng ký dự thi hoặc xét thăng hạng?
 
 *Đáp án nháp của mô hình:* Cần có ít nhất 01 năm giữ chức danh nghề nghiệp Tìm kiếm cứu nạn hàng hải hạng II tính đến ngày hết thời hạn nộp hồ sơ đăng ký dự thi hoặc xét thăng hạng.
 
@@ -22,7 +24,7 @@ Câu hỏi: Làm thế nào để đủ điều kiện thăng hạng chức danh
 ## q502 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: GIỮ
-Câu hỏi: Khi triệu tập họp của doanh nghiệp, cần phải có những tài liệu gì liên quan đến việc kiểm tra hành vi của hội đồng quản trị?
+Câu hỏi: Trong công ty cổ phần, khi cổ đông yêu cầu triệu tập họp Đại hội đồng cổ đông vì Hội đồng quản trị vi phạm thì phải kèm theo những tài liệu gì?
 
 *Đáp án nháp của mô hình:* Cần có tài liệu, chứng cứ về các vi phạm của hội đồng quản trị, mức độ vi phạm hoặc về các quyết định vượt quá thẩm quyền.
 
@@ -35,7 +37,7 @@ Câu hỏi: Khi triệu tập họp của doanh nghiệp, cần phải có nhữ
 ## q503 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu hai bên không thể thỏa thuận về mức bồi thường thiệt hại về tinh thần thì mức bồi thường tối đa là bao nhiêu?
+Câu hỏi: Theo pháp luật dân sự, khi tính mạng bị xâm phạm mà các bên không thỏa thuận được mức bồi thường tổn thất về tinh thần thì mức tối đa là bao nhiêu?
 
 *Đáp án nháp của mô hình:* Tối đa sáu mươi tháng lương tối thiểu do Nhà nước quy định
 
@@ -48,7 +50,7 @@ Câu hỏi: Nếu hai bên không thể thỏa thuận về mức bồi thườn
 ## q504 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: GIỮ
-Câu hỏi: Khi họp Hội đồng, điều kiện nào để quyết định được xem là hợp lệ?
+Câu hỏi: Trong lĩnh vực đào tạo, sát hạch lái xe quân sự, Hội đồng làm việc cần bao nhiêu thành viên tham dự và quyết định theo nguyên tắc nào?
 
 *Đáp án nháp của mô hình:* Cần có ít nhất hai phần ba số thành viên tham dự và quyết định theo đa số, nếu ý kiến chia đôi thì thực hiện theo quyết định của Chủ tịch Hội đồng.
 
@@ -61,7 +63,7 @@ Câu hỏi: Khi họp Hội đồng, điều kiện nào để quyết định �
 ## q505 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu hai bên không thỏa thuận được về một vấn đề liên quan đến lao động, họ phải làm gì tiếp theo?
+Câu hỏi: Theo Bộ luật Lao động, nếu người sử dụng lao động và ban chấp hành công đoàn cơ sở không thỏa thuận được về vấn đề phải thỏa thuận thì hai bên phải làm gì?
 
 *Đáp án nháp của mô hình:* Họ phải báo cáo lên cơ quan hoặc tổ chức có thẩm quyền.
 
@@ -101,7 +103,7 @@ Câu hỏi: Khi doanh nghiệp có vốn đầu tư nước ngoài muốn trả 
 ## q508 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: GIỮ
-Câu hỏi: Những ngày nghỉ lễ, tết hoặc nghỉ không hưởng lương theo quy định pháp luật được tính vào số ngày nghỉ hằng năm không ạ?
+Câu hỏi: Đối với thuyền viên làm việc trên tàu biển, ngày nghỉ lễ, tết, nghỉ việc riêng hay nghỉ không lương có được tính vào số ngày nghỉ hằng năm không?
 
 *Đáp án nháp của mô hình:* Không, những ngày nghỉ lễ, tết hoặc nghỉ không hưởng lương theo quy định pháp luật không được tính vào số ngày nghỉ hằng năm.
 
@@ -114,7 +116,7 @@ Câu hỏi: Những ngày nghỉ lễ, tết hoặc nghỉ không hưởng lươ
 ## q509 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Xe ô tô được phép sử dụng để phục vụ các hoạt động như khám bệnh, chữa bệnh, phòng chống dịch hay kiểm nghiệm thì phải có điều kiện gì?
+Câu hỏi: Theo tiêu chuẩn, định mức xe ô tô chuyên dùng trong lĩnh vực y tế, một xe ô tô thông thường cần điều kiện gì để được tính là xe chuyên dùng phục vụ khám chữa bệnh, phòng chống dịch, kiểm nghiệm?
 
 *Đáp án nháp của mô hình:* Xe ô tô phải được trang bị thiết bị chuyên dùng dành riêng cho các hoạt động như khám bệnh, chữa bệnh, phòng chống dịch, kiểm nghiệm.
 
@@ -126,7 +128,7 @@ Câu hỏi: Xe ô tô được phép sử dụng để phục vụ các hoạt �
 ---
 ## q510 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Trong trường hợp nào thì hành vi bị coi là thực hiện tội phạm rất nghiêm trọng hoặc đặc biệt nghiêm trọng?
 
 *Đáp án nháp của mô hình:* Khi hành vi đó được thực hiện nhằm gây ra hậu quả rất nghiêm trọng hoặc đặc biệt nghiêm trọng.
@@ -153,7 +155,7 @@ Câu hỏi: Nếu doanh nghiệp không thể gửi báo cáo qua Nền tảng q
 ## q512 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Ngành nghề nào được coi là đặc thù trong chương trình đào tạo theo quy định mới?
+Câu hỏi: Trong lĩnh vực giáo dục, đào tạo, ngành, nghề đặc thù là những ngành, nghề thuộc lĩnh vực nào?
 
 *Đáp án nháp của mô hình:* Các ngành, nghề thuộc lĩnh vực nghệ thuật, thể dục, thể thao được coi là đặc thù.
 
@@ -166,7 +168,7 @@ Câu hỏi: Ngành nghề nào được coi là đặc thù trong chương trìn
 ## q513 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Trong một vụ án, có thể có nhiều người cùng bảo vệ quyền lợi của một bên không?
+Câu hỏi: Trong tố tụng dân sự, một đương sự có thể được nhiều người cùng bảo vệ quyền và lợi ích hợp pháp trong vụ án không?
 
 *Đáp án nháp của mô hình:* Có, nhiều người có thể cùng bảo vệ quyền và lợi ích hợp pháp của một đương sự trong vụ án.
 
@@ -205,7 +207,7 @@ Câu hỏi: Khi tuyển dụng viên chức, thời gian thi thực hành và th
 ## q516 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Thông tư hướng dẫn kế toán nghiệp vụ thi hành án dân sự của Bộ Tài chính thay thế thông tư nào?
+Câu hỏi: Thông tư cũ năm 2020 hướng dẫn kế toán nghiệp vụ thi hành án dân sự hiện còn được áp dụng nữa không?
 
 *Đáp án nháp của mô hình:* Thông tư hướng dẫn kế toán nghiệp vụ thi hành án dân sự của Bộ Tài chính thay thế Thông tư 78/2020/TT-BTC
 
@@ -218,7 +220,7 @@ Câu hỏi: Thông tư hướng dẫn kế toán nghiệp vụ thi hành án dâ
 ---
 ## q517 · don_gian · trung_lap · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Nếu trong quá trình thực hiện công tác kiểm định, hiệu chuẩn thiết bị, đơn vị Công an ở địa phương gặp khó khăn thì cần làm gì?
 
 *Đáp án nháp của mô hình:* Cần báo cáo lên Bộ Công an qua Cục Pháp chế và cải cách hành chính, tư pháp để được hướng dẫn kịp thời.
@@ -232,7 +234,7 @@ Câu hỏi: Nếu trong quá trình thực hiện công tác kiểm định, hi�
 ## q518 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Doanh nghiệp muốn thành lập Sở giao dịch hàng hóa cần làm thế nào để kết nối dữ liệu với các cơ quan quản lý?
+Câu hỏi: Việc kết nối, cung cấp và chia sẻ dữ liệu về hoạt động của Sở giao dịch hàng hóa với cơ quan quản lý được thực hiện qua kênh nào?
 
 *Đáp án nháp của mô hình:* Doanh nghiệp cần kết nối dữ liệu thông qua Nền tảng quản lý thương mại và thị trường hoặc các phương thức khác do Bộ Công Thương thông báo.
 
@@ -245,7 +247,7 @@ Câu hỏi: Doanh nghiệp muốn thành lập Sở giao dịch hàng hóa cần
 ## q519 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi người nộp thuế thay đổi thông tin nghĩa vụ khai thuế, điều gì xảy ra với nghĩa vụ khai thuế của họ?
+Câu hỏi: Khi người nộp thuế thay đổi, bổ sung thông tin về nghĩa vụ khai thuế thì các thông tin thay đổi có hiệu lực từ thời điểm nào?
 
 *Đáp án nháp của mô hình:* Nghĩa vụ khai thuế sẽ chấm dứt đối với một loại thuế hoặc một mẫu hồ sơ khai thuế cụ thể.
 
@@ -260,7 +262,7 @@ Câu hỏi: Khi người nộp thuế thay đổi thông tin nghĩa vụ khai th
 ## q520 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Khi tổ chức đình công, cần phải có những nội dung nào cụ thể?
+Câu hỏi: Quyết định đình công của tổ chức đại diện người lao động phải có những nội dung gì?
 
 *Đáp án nháp của mô hình:* Phải có kết quả lấy ý kiến đình công, thời điểm và địa điểm đình công, phạm vi tiến hành, yêu cầu của người lao động, cũng như thông tin về người đại diện của tổ chức đại diện người lao động và lãnh đạo đình công.
 
@@ -305,7 +307,7 @@ Câu hỏi: Kim cương có những đặc điểm gì nổi bật về mặt kh
 ## q523 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu cần điều chỉnh bổ sung hợp đồng sau khi Thông tư này có hiệu lực thì phải làm thế nào?
+Câu hỏi: Khi điều chỉnh bổ sung hợp đồng xây dựng đã ký trước khi quy định mới có hiệu lực, phần khối lượng điều chỉnh bổ sung phát sinh sau đó được áp dụng theo quy định nào?
 
 *Đáp án nháp của mô hình:* Khối lượng điều chỉnh bổ sung phát sinh từ ngày Thông tư có hiệu lực sẽ được thực hiện theo quy định trong Thông tư này.
 
@@ -318,7 +320,7 @@ Câu hỏi: Nếu cần điều chỉnh bổ sung hợp đồng sau khi Thông t
 ## q524 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: GIỮ
-Câu hỏi: Khi đánh giá chất lượng của một viên chức công tác tại đơn vị sự nghiệp công lập, cần làm gì để có ý kiến của cấp ủy đảng?
+Câu hỏi: Khi đánh giá, xếp loại chất lượng viên chức ở đơn vị sự nghiệp công lập, phải lấy ý kiến nhận xét của cấp ủy đảng nào?
 
 *Đáp án nháp của mô hình:* Cần lấy ý kiến nhận xét, đánh giá của cấp ủy đảng đơn vị nơi viên chức công tác.
 
@@ -331,7 +333,7 @@ Câu hỏi: Khi đánh giá chất lượng của một viên chức công tác 
 ## q525 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Cơ sở giáo dục có thể gửi mẫu đăng ký hoạt động đến đâu và nơi nào để công bố công khai?
+Câu hỏi: Quyết định cho phép của cơ quan có thẩm quyền đối với cơ sở giáo dục được gửi cho cơ sở giáo dục và công bố công khai bằng cách nào?
 
 *Đáp án nháp của mô hình:* Cơ sở giáo dục có thể gửi mẫu đăng ký hoạt động trực tiếp hoặc qua dịch vụ bưu chính cho cơ sở giáo dục và công bố công khai trên các phương tiện thông tin đại chúng, trang thông tin điện tử của cơ quan có thẩm quyền.
 
@@ -357,7 +359,7 @@ Câu hỏi: Ở Việt Nam, quyền sở hữu của một chiếc máy bay dân
 ## q527 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một người hoặc doanh nghiệp đã bị kết án rồi nhưng sau đó lại phạm tội mới, thì thời hiệu xử lý tội phạm đó sẽ được tính như thế nào?
+Câu hỏi: Nếu người hoặc pháp nhân thương mại bị kết án lại phạm tội mới trong thời hạn thời hiệu thi hành bản án thì thời hiệu được tính như thế nào?
 
 *Đáp án nháp của mô hình:* Thời hiệu xử lý sẽ được tính lại kể từ ngày người đó hoặc doanh nghiệp thực hiện hành vi phạm tội mới.
 
@@ -370,7 +372,7 @@ Câu hỏi: Nếu một người hoặc doanh nghiệp đã bị kết án rồi
 ## q528 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Người điều khiển xe máy chuyên dụng trong quân sự cần phải thực hành lái xe loại nào trên đường có mật độ giao thông trung bình?
+Câu hỏi: Trong chương trình đào tạo lái xe quân sự, học viên phải thực hành lái xe kéo rơ moóc hoặc khí tài quân sự trên loại đường như thế nào?
 
 *Đáp án nháp của mô hình:* Người điều khiển xe máy chuyên dụng trong quân sự cần thực hành lái xe kéo rơ moóc, sơ mi rơ moóc hoặc khí tài quân sự trên đường có mật độ giao thông trung bình.
 
@@ -383,7 +385,7 @@ Câu hỏi: Người điều khiển xe máy chuyên dụng trong quân sự c�
 ## q529 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Hộ, cá nhân kinh doanh có doanh thu dưới mức nào thì không phải chịu thuế giá trị gia tăng?
+Câu hỏi: Thu nhập của hộ, cá nhân kinh doanh có doanh thu thấp có bị tính là thu nhập từ kinh doanh chịu thuế thu nhập cá nhân không?
 
 *Đáp án nháp của mô hình:* Hộ, cá nhân kinh doanh có doanh thu dưới mức quy định tại khoản 25 Điều 5 của Luật Thuế giá trị gia tăng thì không phải chịu thuế giá trị gia tăng.
 
@@ -396,7 +398,7 @@ Câu hỏi: Hộ, cá nhân kinh doanh có doanh thu dưới mức nào thì kh�
 ## q530 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu cổ phiếu do công ty phát hành có sai sót về nội dung hoặc hình thức thì quyền lợi của người sở hữu cổ phiếu có bị ảnh hưởng không?
+Câu hỏi: Cổ phiếu do công ty cổ phần phát hành bị ghi sai nội dung hoặc hình thức thì cổ đông có bị thiệt quyền lợi không và ai chịu trách nhiệm về thiệt hại?
 
 *Đáp án nháp của mô hình:* Không, quyền và lợi ích của người sở hữu cổ phiếu không bị ảnh hưởng dù cổ phiếu có sai sót về nội dung hoặc hình thức.
 
@@ -410,7 +412,7 @@ Câu hỏi: Nếu cổ phiếu do công ty phát hành có sai sót về nội d
 ## q531 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Người đại diện pháp luật của một tổ chức tín dụng cần làm gì khi có thay đổi?
+Câu hỏi: Ngân hàng Nhà nước phải thông báo thông tin người đại diện theo pháp luật của tổ chức tín dụng cho cơ quan nào và để làm gì?
 
 *Đáp án nháp của mô hình:* Cần thông báo cho cơ quan đăng ký kinh doanh để cập nhật thông tin vào hệ thống thông tin quốc gia về đăng ký doanh nghiệp.
 
@@ -463,7 +465,7 @@ Câu hỏi: Nếu một tác phẩm văn học, nghệ thuật hoặc khoa học
 ## q535 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Cơ quan, tổ chức, đơn vị cần làm gì để đảm bảo việc chuyển đổi vị trí công tác được thực hiện đúng hạn?
+Câu hỏi: Trong lĩnh vực khoa học và công nghệ, cơ quan, đơn vị có trách nhiệm gì về thời gian giữ vị trí công tác của người thuộc diện định kỳ chuyển đổi vị trí?
 
 *Đáp án nháp của mô hình:* Cần tiếp tục theo dõi và tính thời gian giữ vị trí công tác để định kỳ chuyển đổi theo thời hạn quy định.
 
@@ -502,7 +504,7 @@ Câu hỏi: Người lao động ký hợp đồng từ 3 tháng trở lên, doa
 ## q538 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Cơ quan nào quyết định việc thuê dịch vụ xe ô tô cho đơn vị?
+Câu hỏi: Trong cơ quan, tổ chức, đơn vị nhà nước, ai có quyền quyết định áp dụng hình thức thuê dịch vụ xe ô tô?
 
 *Đáp án nháp của mô hình:* Người đứng đầu cơ quan, tổ chức, đơn vị quyết định việc thuê dịch vụ xe ô tô, đảm bảo tiết kiệm và hiệu quả.
 
@@ -515,7 +517,7 @@ Câu hỏi: Cơ quan nào quyết định việc thuê dịch vụ xe ô tô cho
 ## q539 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Trong hoạt động khai thác tàu, thuyền trưởng có phải thực hiện các chỉ thị của người thuê tàu không?
+Câu hỏi: Khi tàu biển được cho thuê định hạn, thuyền trưởng có phải nghe theo chỉ thị của người thuê tàu không?
 
 *Đáp án nháp của mô hình:* Có, thuyền trưởng phải thực hiện các chỉ thị của người thuê tàu phù hợp với hợp đồng thuê tàu định hạn.
 
@@ -530,7 +532,7 @@ Câu hỏi: Trong hoạt động khai thác tàu, thuyền trưởng có phải 
 ## q540 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một chiếc máy bay vi phạm quy định thì ai sẽ được kiểm tra và xử lý?
+Câu hỏi: Đối với tàu bay vi phạm, việc kiểm tra, xử lý tàu bay, tổ lái, hành khách và hàng hóa được thực hiện theo căn cứ nào?
 
 *Đáp án nháp của mô hình:* Sẽ có kiểm tra và xử lý đối với tàu bay, tổ lái, hành khách, hàng hóa, hành lý và các đối tượng liên quan theo quy định của pháp luật.
 
@@ -543,7 +545,7 @@ Câu hỏi: Nếu một chiếc máy bay vi phạm quy định thì ai sẽ đư
 ## q541 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu không đủ điều kiện để thực hiện việc di chuyển phương tiện, thì ai sẽ được thuê để làm việc này?
+Câu hỏi: Trong lĩnh vực trật tự, an toàn giao thông đường bộ, nếu Cảnh sát giao thông không đủ điều kiện tự di chuyển phương tiện thì có được thuê tổ chức, cá nhân khác làm không?
 
 *Đáp án nháp của mô hình:* Cảnh sát giao thông sẽ thuê tổ chức hoặc cá nhân thực hiện việc di chuyển phương tiện.
 
@@ -556,7 +558,7 @@ Câu hỏi: Nếu không đủ điều kiện để thực hiện việc di chuy
 ## q542 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Làm sao nếu nội dung thông tin trên mạng xã hội bị thay đổi do lỗi của nền tảng mạng xã hội?
+Câu hỏi: Người đăng tải thông tin trên mạng xã hội có phải chịu trách nhiệm khi nội dung bị thay đổi do lỗi của tổ chức vận hành mạng xã hội không?
 
 *Đáp án nháp của mô hình:* Người đăng tải thông tin không cần phải chịu trách nhiệm nếu nội dung bị thay đổi do lỗi của tổ chức vận hành mạng xã hội.
 
@@ -569,7 +571,7 @@ Câu hỏi: Làm sao nếu nội dung thông tin trên mạng xã hội bị tha
 ## q543 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu doanh nghiệp nộp hồ sơ mở phòng giao dịch tại khu thương mại tự do nhưng hồ sơ chưa đầy đủ, thì ngân hàng Nhà nước sẽ xử lý như thế nào?
+Câu hỏi: Khi hồ sơ của chi nhánh ngân hàng nước ngoài gửi Ngân hàng Nhà nước chưa đầy đủ, hợp lệ thì trong bao lâu Ngân hàng Nhà nước phải yêu cầu bổ sung?
 
 *Đáp án nháp của mô hình:* Ngân hàng Nhà nước sẽ yêu cầu chi nhánh ngân hàng nước ngoài bổ sung và hoàn thiện hồ sơ trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ.
 
@@ -620,7 +622,7 @@ Câu hỏi: Nếu một dự án xây dựng đã có dự toán được phê d
 ---
 ## q547 · don_gian · trung_lap · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Nếu trong quá trình thực hiện có vướng mắc, người dân hoặc doanh nghiệp có thể phản ánh ra đâu để được hỗ trợ?
 
 *Đáp án nháp của mô hình:* Có thể phản ánh về Bộ qua Cục Pháp chế và cải cách hành chính, tư pháp để được hướng dẫn kịp thời.
@@ -647,7 +649,7 @@ Câu hỏi: Trong doanh nghiệp, để một quyết định của Ban kiểm s
 ## q549 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Điều kiện nào để một giáo viên có thể dạy lái xe quân sự cho người học?
+Câu hỏi: Trong đào tạo lái xe quân sự, giáo viên dạy kỹ thuật lái xe và thực hành lái xe phải đáp ứng những điều kiện gì?
 
 *Đáp án nháp của mô hình:* Giáo viên phải có giấy phép lái xe quân sự còn hạn, hạng xe tương đương hoặc cao hơn so với xe đào tạo, có ít nhất 03 năm kinh nghiệm lái xe, đã qua tập huấn về nghiệp vụ dạy lái xe và được cấp giấy phép dạy lái xe.
 
@@ -661,7 +663,7 @@ Câu hỏi: Điều kiện nào để một giáo viên có thể dạy lái xe 
 ## q550 · don_gian · khoan
 
 Trạng thái: GIỮ
-Câu hỏi: Công chức ở các tỉnh, thành phố cần làm gì để đảm bảo dữ liệu hồ sơ viên chức được cập nhật và đồng bộ?
+Câu hỏi: Trong quản lý viên chức, việc xây dựng và cập nhật dữ liệu hồ sơ điện tử của viên chức vào Cơ sở dữ liệu quốc gia được bộ chủ trì phối hợp với những cơ quan nào?
 
 *Đáp án nháp của mô hình:* Cần phối hợp với các Bộ quản lý ngành, lĩnh vực và Ủy ban nhân dân các tỉnh, thành phố để xây dựng, quản lý và cập nhật dữ liệu hồ sơ điện tử của viên chức vào Cơ sở dữ liệu quốc gia về cán bộ, công chức, viên chức.
 
@@ -673,7 +675,7 @@ Câu hỏi: Công chức ở các tỉnh, thành phố cần làm gì để đ�
 ---
 ## q551 · don_gian · trung_lap · TRUNG LẬP
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Thư viện chuyên ngành ở Việt Nam bao gồm những loại thư viện nào?
 
 *Đáp án nháp của mô hình:* Thư viện của cơ quan nhà nước, tổ chức khoa học và công nghệ, tổ chức chính trị, tổ chức chính trị - xã hội, tổ chức xã hội, tổ chức xã hội - nghề nghiệp và tổ chức kinh tế.
@@ -686,7 +688,7 @@ Câu hỏi: Thư viện chuyên ngành ở Việt Nam bao gồm những loại t
 ---
 ## q552 · don_gian · khoan
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Khi huy động lực lượng bảo vệ an ninh mạng, cần căn cứ vào những yếu tố nào?
 
 *Đáp án nháp của mô hình:* Cần căn cứ vào yêu cầu, tính chất nhiệm vụ, mức độ rủi ro, yêu cầu bảo mật, kết quả thực hiện nhiệm vụ và khả năng cân đối nguồn lực.
@@ -699,7 +701,7 @@ Câu hỏi: Khi huy động lực lượng bảo vệ an ninh mạng, cần căn
 ---
 ## q553 · don_gian · trung_lap · TRUNG LẬP
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Nếu một cơ quan báo chí bị thu hồi giấy phép hoạt động, thì sau bao lâu mới có thể xin cấp lại giấy phép?
 
 *Đáp án nháp của mô hình:* Sau 03 năm kể từ ngày quyết định thu hồi có hiệu lực pháp luật.
@@ -714,7 +716,7 @@ Câu hỏi: Nếu một cơ quan báo chí bị thu hồi giấy phép hoạt đ
 ## q554 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Có tổ chức tập huấn, bồi dưỡng cho cán bộ, chiến sĩ tại các cấp Bộ phận Tiếp nhận và trả kết quả Công an không?
+Câu hỏi: Trong lực lượng Công an, việc nâng cao trình độ chuyên môn, nghiệp vụ cho cán bộ, chiến sĩ làm việc tại Bộ phận Tiếp nhận và trả kết quả tập trung các cấp được thực hiện như thế nào?
 
 *Đáp án nháp của mô hình:* Có, đã phối hợp với các cơ quan liên quan để tổ chức tập huấn, bồi dưỡng nâng cao trình độ chuyên môn, nghiệp vụ cho cán bộ, chiến sĩ làm việc tại các cấp Bộ phận Tiếp nhận và trả kết quả tập trung Công an.
 
@@ -728,7 +730,7 @@ Câu hỏi: Có tổ chức tập huấn, bồi dưỡng cho cán bộ, chiến 
 ## q555 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Năm nay, địa phương sẽ được bố trí bao nhiêu kinh phí để thực hiện các hoạt động về người có uy tín trong vùng dân tộc thiểu số?
+Câu hỏi: Kinh phí ngân sách trung ương để thực hiện chính sách đối với người có uy tín trong vùng đồng bào dân tộc thiểu số được bố trí trong dự toán của những cơ quan, địa phương nào?
 
 *Đáp án nháp của mô hình:* Địa phương sẽ được bố trí kinh phí từ dự toán chi ngân sách nhà nước hằng năm để thực hiện các hoạt động về người có uy tín trong vùng dân tộc thiểu số, nếu chưa tự cân đối được ngân sách.
 
@@ -742,7 +744,7 @@ Câu hỏi: Năm nay, địa phương sẽ được bố trí bao nhiêu kinh ph
 ## q556 · don_gian · khoan
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu hội đồng xét xử quyết định hoãn phiên tòa sơ thẩm, thì thời hạn hoãn tối đa là bao lâu?
+Câu hỏi: Trong tố tụng dân sự, khi Hội đồng xét xử quyết định hoãn phiên tòa sơ thẩm thì thời gian hoãn tối đa là bao lâu?
 
 *Đáp án nháp của mô hình:* Tối đa là 30 ngày, kể từ ngày ra quyết định hoãn.
 
@@ -769,7 +771,7 @@ Câu hỏi: Khi xuất khẩu hoặc nhập khẩu kim cương thô, người ki
 ## q558 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Ai có trách nhiệm công bố thông tin của doanh nghiệp?
+Câu hỏi: Đối với doanh nghiệp nhà nước, ai là người trực tiếp thực hiện việc công bố thông tin của doanh nghiệp?
 
 *Đáp án nháp của mô hình:* Người đại diện theo pháp luật hoặc người được ủy quyền có trách nhiệm công bố thông tin của doanh nghiệp.
 
@@ -782,7 +784,7 @@ Câu hỏi: Ai có trách nhiệm công bố thông tin của doanh nghiệp?
 ## q559 · don_gian · trung_lap · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu cổ đông phát hiện công ty đã ra nghị quyết không đúng, họ có thể làm gì?
+Câu hỏi: Khi Hội đồng quản trị công ty cổ phần thông qua nghị quyết trái pháp luật hoặc trái Điều lệ gây thiệt hại, cổ đông có quyền yêu cầu Tòa án làm gì?
 
 *Đáp án nháp của mô hình:* Cổ đông có quyền yêu cầu tòa án đình chỉ hoặc hủy bỏ nghị quyết đó.
 
@@ -795,7 +797,7 @@ Câu hỏi: Nếu cổ đông phát hiện công ty đã ra nghị quyết khôn
 ## q560 · don_gian · đầu khoản/điểm (không trung lập: span bắt đầu ngay đầu khoản hoặc điểm)
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu một nước khác hạn chế quyền kiện của người Việt Nam, thì Việt Nam có được phép hạn chế quyền kiện của công dân, tổ chức đó không?
+Câu hỏi: Nếu tòa án nước ngoài hạn chế quyền tố tụng dân sự của công dân, tổ chức Việt Nam thì Nhà nước Việt Nam có thể hạn chế lại quyền tố tụng của công dân, tổ chức nước đó không?
 
 *Đáp án nháp của mô hình:* Có, Việt Nam có thể hạn chế quyền tố tụng dân sự của công dân và tổ chức nước ngoài nếu nước đó đã hạn chế quyền tố tụng của người Việt Nam.
 
@@ -827,7 +829,7 @@ Câu hỏi: Khi một bên cung cấp dữ liệu theo hợp đồng và đượ
 ## q562 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Một doanh nghiệp muốn bán cổ phần lần đầu cho một người môi giới, thì có được không?
+Câu hỏi: Công ty cổ phần có được bán cổ phần thấp hơn giá thị trường khi bán lần đầu cho người không phải cổ đông sáng lập hoặc bán cho người môi giới, bảo lãnh không, và cần điều kiện gì?
 
 *Đáp án nháp của mô hình:* Có được, nhưng phải có sự chấp thuận của Đại hội đồng cổ đông về tỷ lệ chiết khấu, vì đây là trường hợp ngoại lệ được quy định trong luật.
 
@@ -846,7 +848,7 @@ Câu hỏi: Một doanh nghiệp muốn bán cổ phần lần đầu cho một 
 ## q563 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Quỹ đầu tư mạo hiểm quốc gia có được nhận tài trợ từ ngân sách nhà nước và các nguồn vốn hợp pháp khác mà không cần tăng vốn điều lệ không, nếu trong một dự án cụ thể cần bảo toàn vốn theo năm tài chính?
+Câu hỏi: Quỹ đầu tư mạo hiểm quốc gia được nhận những nguồn vốn nào ngoài vốn điều lệ và có phải bảo toàn vốn theo từng năm tài chính, từng dự án không?
 
 *Đáp án nháp của mô hình:* Có, Quỹ được nhận tài trợ và vốn hợp pháp khác mà không cần tăng vốn điều lệ theo quy định chung, tuy nhiên không áp dụng yêu cầu bảo toàn vốn theo từng năm tài chính hoặc từng dự án cụ thể, do đó không cần tuân thủ bảo toàn vốn trong các dự án.
 
@@ -890,7 +892,7 @@ Câu hỏi: Doanh nghiệp có thể thanh toán lãi, gốc trái phiếu cho n
 ## q565 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Kiểm soát viên của một doanh nghiệp có thể được bầu lại nhiều nhiệm kỳ không, nếu người đó không có bằng đại học trong các chuyên ngành kinh tế, tài chính, kế toán, kiểm toán, luật, quản trị kinh doanh?
+Câu hỏi: Trong công ty cổ phần, nhiệm kỳ của Kiểm soát viên tối đa bao lâu, có được bầu lại nhiều lần không, và Trưởng Ban kiểm soát phải đáp ứng yêu cầu gì về bằng cấp?
 
 *Đáp án nháp của mô hình:* Có thể bầu lại nhiều nhiệm kỳ, nhưng chỉ áp dụng nếu người được bầu có bằng đại học trong các chuyên ngành liên quan; nếu không có bằng trong các chuyên ngành đó, thì phải tuân theo quy định trong Điều lệ công ty, có thể cao hơn.
 
@@ -945,7 +947,7 @@ Câu hỏi: Nếu một người giết người nhưng không thuộc các trư
 ## q567 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Một quỹ tín dụng nhân dân nếu không đủ số thành viên Ban kiểm soát có được bầu bổ sung trong thời gian quy định không, nếu không đạt số lượng tối thiểu?
+Câu hỏi: Số lượng thành viên Ban kiểm soát của quỹ tín dụng nhân dân do đâu quy định, và nếu Ban kiểm soát không đủ số thành viên tối thiểu thì phải bầu bổ sung trong thời hạn bao lâu?
 
 *Đáp án nháp của mô hình:* Có, nếu không đủ số thành viên Ban kiểm soát, quỹ tín dụng nhân dân phải bầu bổ sung trong vòng 90 ngày kể từ ngày không đủ số thành viên tối thiểu, nhưng chỉ áp dụng trong trường hợp không đạt số lượng tối thiểu theo quy định.
 
@@ -964,7 +966,7 @@ Câu hỏi: Một quỹ tín dụng nhân dân nếu không đủ số thành vi
 ## q568 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Cán bộ công chức có được hưởng phụ cấp công vụ khi đi công tác ở nước ngoài không, nếu thời gian đó được tính theo quy định?
+Câu hỏi: Phụ cấp công vụ của cán bộ, công chức được chi trả thế nào, có dùng để tính đóng bảo hiểm xã hội không, và thời gian đi công tác nước ngoài có được tính hưởng phụ cấp này không?
 
 *Đáp án nháp của mô hình:* Cán bộ công chức được hưởng phụ cấp công vụ cùng kỳ lương hàng tháng, nhưng thời gian đi công tác ở nước ngoài không được tính hưởng phụ cấp, theo quy định ngoại lệ.
 
@@ -987,7 +989,7 @@ Câu hỏi: Cán bộ công chức có được hưởng phụ cấp công vụ 
 ## q569 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Đại hội đồng cổ đông có thể họp bất thường và được tổ chức ở đâu, nếu trong Điều lệ công ty có quy định khác về việc gia hạn họp?
+Câu hỏi: Địa điểm họp Đại hội đồng cổ đông được xác định thế nào, và Hội đồng quản trị được gia hạn họp Đại hội đồng cổ đông thường niên tối đa bao lâu?
 
 *Đáp án nháp của mô hình:* Đại hội đồng cổ đông có thể họp bất thường và địa điểm họp phải nằm trên lãnh thổ Việt Nam, nhưng nếu Điều lệ công ty quy định khác, Hội đồng quản trị có thể quyết định gia hạn họp thường niên không quá 6 tháng kể từ ngày kết thúc năm tài chính.
 
@@ -1006,7 +1008,7 @@ Câu hỏi: Đại hội đồng cổ đông có thể họp bất thường và
 ## q570 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một bản án của Tòa án quân sự cấp quân khu bị kháng nghị, thì có được xét xử giám đốc thẩm không, và điều kiện để xét xử là gì?
+Câu hỏi: Trong tố tụng hình sự, ai có thẩm quyền giám đốc thẩm bản án đã có hiệu lực của tòa án cấp tỉnh, cấp huyện và của Tòa án quân sự cấp quân khu, và phiên giám đốc thẩm của Tòa án quân sự trung ương cần những điều kiện gì?
 
 *Đáp án nháp của mô hình:* Có được xét xử giám đốc thẩm nếu bản án bị kháng nghị, nhưng chỉ áp dụng với Tòa án quân sự, và phải có ít nhất hai phần ba số thành viên của Ủy ban Thẩm phán Tòa án quân sự trung ương tham gia, do Chánh án làm chủ tọa. Nếu không quá nửa số thành viên biểu quyết tán thành thì phải hoãn phiên tòa và sau 30 ngày phải tổ chức phiên tòa xét xử lại.
 
@@ -1025,7 +1027,7 @@ Câu hỏi: Nếu một bản án của Tòa án quân sự cấp quân khu bị
 ## q571 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Doanh nghiệp có được chuyển nhượng vận đơn suốt đường biển nếu phát hành và gửi đến cơ quan quản lý nhà nước không?
+Câu hỏi: Trong vận chuyển hàng hóa bằng đường biển, mẫu vận đơn do doanh nghiệp phát hành phải gửi lưu ở đâu, và giấy gửi hàng đường biển có được chuyển nhượng không?
 
 *Đáp án nháp của mô hình:* Doanh nghiệp được phát hành vận đơn suốt đường biển và phải gửi, lưu tại cơ quan quản lý nhà nước, nhưng giấy gửi hàng đường biển không được chuyển nhượng.
 
@@ -1044,7 +1046,7 @@ Câu hỏi: Doanh nghiệp có được chuyển nhượng vận đơn suốt đ
 ## q572 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Doanh nghiệp phát hành trái phiếu tại thị trường trong nước có được không cần đăng ký với cơ quan có thẩm quyền nếu thuộc trường hợp đặc biệt nào đó?
+Câu hỏi: Hồ sơ phát hành trái phiếu doanh nghiệp ra thị trường nước ngoài cần có tài liệu gì về việc phê duyệt phương án phát hành và về đăng ký chào bán tại nước sở tại?
 
 *Đáp án nháp của mô hình:* Doanh nghiệp có thể không cần đăng ký với cơ quan có thẩm quyền khi phát hành trái phiếu nếu thuộc trường hợp ngoại lệ được quy định, cụ thể là khi doanh nghiệp được tư vấn pháp lý từ công ty luật quốc tế và không cần đăng ký với cơ quan có thẩm quyền tại thị trường phát hành, nhưng vẫn phải tuân thủ quy định phê duyệt phương án phát hành từ cấp có thẩm quyền.
 
@@ -1063,7 +1065,7 @@ Câu hỏi: Doanh nghiệp phát hành trái phiếu tại thị trường trong
 ## q573 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Trong một vụ án dân sự, nếu một thành viên của Hội đồng xét xử phải nghỉ do lý do cá nhân, thì bản án có thể được ra không?
+Câu hỏi: Trong tố tụng dân sự, bản án được căn cứ vào đâu, và các thành viên Hội đồng xét xử có bắt buộc phải xét xử vụ án từ đầu đến khi kết thúc không?
 
 *Đáp án nháp của mô hình:* Bản án chỉ được căn cứ vào kết quả tranh tụng, việc hỏi tại phiên toà và các chứng cứ đã được xem xét tại phiên toà. Tuy nhiên, nếu một thành viên của Hội đồng xét xử phải nghỉ do lý do cá nhân, thì vụ án vẫn sẽ được xét xử tiếp tục, nhưng chỉ được xét xử khi các thành viên khác đảm nhận nhiệm vụ, và không được phép thay đổi quy trình xét xử nếu không có quy định ngoại lệ.
 
@@ -1082,7 +1084,7 @@ Câu hỏi: Trong một vụ án dân sự, nếu một thành viên của Hội
 ## q574 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Một tổ chức tín dụng có thể góp vốn vào công ty con của chính mình không, nếu công ty đó đang là công ty con của một công ty kiểm soát khác?
+Câu hỏi: Theo luật về tổ chức tín dụng, công ty con của một tổ chức tín dụng có được mua cổ phần của chính tổ chức tín dụng đó không, và tổ chức tín dụng là công ty con của công ty kiểm soát có được góp vốn vào công ty khác cùng công ty kiểm soát không?
 
 *Đáp án nháp của mô hình:* Không được góp vốn nếu không phải là trường hợp ngoại lệ, cụ thể là khi thực hiện phương án chuyển giao bắt buộc đã được phê duyệt.
 
@@ -1100,7 +1102,7 @@ Câu hỏi: Một tổ chức tín dụng có thể góp vốn vào công ty con
 ---
 ## q575 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Nếu một quỹ tín dụng nhân dân được kiểm soát đặc biệt cần được phá sản, thì việc phê duyệt phương án phá sản và quyết định hạn mức chi trả bảo hiểm tiền gửi cho người gửi tiền sẽ được thực hiện như thế nào?
 
 *Đáp án nháp của mô hình:* Phương án phá sản sẽ được hoàn thiện và trình Ngân hàng Nhà nước phê duyệt, sau đó Ngân hàng Nhà nước sẽ trình Chính phủ phê duyệt. Trong trường hợp này, nếu có ngoại lệ theo quy định, thì Ngân hàng Nhà nước sẽ trình Thủ tướng Chính phủ quyết định hạn mức chi trả bảo hiểm tiền gửi, với mức tối đa bằng số tiền gửi của cá nhân tại tổ chức tín dụng.
@@ -1122,7 +1124,7 @@ Sau khi phương án phá sản được phê duyệt, Ngân hàng Nhà nước 
 ## q576 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Có được làm bản sao cho một di vật quốc gia để trưng bày trong bảo tàng không, nếu bản sao đó sẽ được dùng để phục vụ công chúng và không có dấu hiệu bị hư hại?
+Câu hỏi: Bản sao di vật, cổ vật, bảo vật quốc gia phải đáp ứng yêu cầu gì để phân biệt với bản gốc, và chỉ được làm bản sao trong những trường hợp nào?
 
 *Đáp án nháp của mô hình:* Có thể làm bản sao nếu di vật dễ bị hư hại và cần hạn chế sử dụng, nhưng bản sao không thay thế bản gốc, không được dùng vì mục đích lợi nhuận, và phải có chú thích rõ là bản sao để phân biệt với bản gốc.
 
@@ -1199,7 +1201,7 @@ Câu hỏi: Khi tiến hành khám xét, có được yêu cầu người bị k
 ## q580 · xuyen_khoan · ngoai_le
 
 Trạng thái: GIỮ
-Câu hỏi: Người lao động có thể chuyển giao quyền yêu cầu bồi thường thiệt hại do bị xâm phạm quyền lợi nghề nghiệp cho một người khác không?
+Câu hỏi: Theo pháp luật dân sự, quyền yêu cầu thực hiện nghĩa vụ có được chuyển giao cho người khác không, trường hợp nào không được chuyển giao, và có cần bên có nghĩa vụ đồng ý không?
 
 *Đáp án nháp của mô hình:* Không, người lao động không thể chuyển giao quyền yêu cầu bồi thường thiệt hại do xâm phạm quyền lợi nghề nghiệp vì đây thuộc trường hợp ngoại lệ được pháp luật quy định không được chuyển giao quyền yêu cầu.
 
@@ -1221,7 +1223,7 @@ Câu hỏi: Người lao động có thể chuyển giao quyền yêu cầu bồ
 ---
 ## q581 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Một nhà đầu tư chứng khoán chuyên nghiệp đã mua trái phiếu doanh nghiệp riêng lẻ trước khi được xác nhận tư cách, sau đó chuyển nhượng trái phiếu đó cho một người khác, thì có cần xác định lại tư cách nhà đầu tư chứng khoán chuyên nghiệp không?
 
 *Đáp án nháp của mô hình:* Không cần xác định lại tư cách nhà đầu tư chứng khoán chuyên nghiệp nếu người này đã mua trái phiếu doanh nghiệp riêng lẻ trước khi được xác nhận, vì theo quy định ngoại lệ, việc xác định tư cách này có giá trị trong vòng 1 năm kể từ ngày được xác nhận và không cần làm lại khi chuyển nhượng trái phiếu đã mua.
@@ -1263,7 +1265,7 @@ Câu hỏi: Khi xét xử phúc thẩm, nếu bị cáo đang bị tạm giam v�
 ## q583 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Một người dự tuyển có hành vi gian lận khi kê khai thông tin trong Phiếu đăng ký dự tuyển thì có được tham gia dự tuyển trong kỳ tuyển dụng tiếp theo không?
+Câu hỏi: Khi tuyển dụng viên chức, hồ sơ tuyển dụng gồm những giấy tờ gì, và người gian lận khi kê khai Phiếu đăng ký dự tuyển sẽ bị xử lý thế nào?
 
 *Đáp án nháp của mô hình:* Không, nếu người dự tuyển có hành vi gian lận khi kê khai thông tin hoặc sử dụng văn bằng, chứng chỉ không đúng quy định, thì sẽ không được tiếp nhận vào kỳ tuyển dụng tiếp theo.
 
@@ -1321,8 +1323,8 @@ Câu hỏi: Doanh nghiệp muốn nhập khẩu máy móc, thiết bị đã qua
 ---
 ## q586 · xuyen_khoan · ngoai_le
 
-Trạng thái: DỰ PHÒNG
-Câu hỏi: Người được giao nhiệm vụ bảo vệ an ninh mạng có được hưởng tiền lương theo hệ số lương không, nếu họ nhận hỗ trợ tăng thêm mỗi tháng?
+Trạng thái: GIỮ
+Câu hỏi: Người làm việc trong lực lượng chuyên trách bảo vệ an ninh mạng được hưởng những chế độ gì, và nếu họ không áp dụng lương theo hệ số thì mức hỗ trợ tăng thêm hằng tháng được xác định ra sao?
 
 *Đáp án nháp của mô hình:* Người này có thể được hưởng tiền lương theo hệ số lương nếu thuộc trường hợp quy định tại quy tắc; tuy nhiên, nếu nhận hỗ trợ tăng thêm mỗi tháng thì không áp dụng chế độ tiền lương theo hệ số lương, mà mức hỗ trợ được xác định theo quy định về tiền lương và ngân sách nhà nước.
 
@@ -1340,8 +1342,8 @@ Câu hỏi: Người được giao nhiệm vụ bảo vệ an ninh mạng có đ
 ---
 ## q587 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
-Trạng thái: DỰ PHÒNG
-Câu hỏi: Khi một tổ hợp tác chấm dứt hoạt động, các thành viên có được chia tài sản của tổ không, nếu các khoản nợ đã được thanh toán xong nhưng tài sản còn lại?
+Trạng thái: GIỮ
+Câu hỏi: Khi tổ hợp tác chấm dứt hoạt động thì phải báo cáo cho ai, và tài sản còn lại sau khi trả hết nợ được chia cho các tổ viên như thế nào?
 
 *Đáp án nháp của mô hình:* Các thành viên có thể được chia tài sản của tổ theo tỷ lệ đóng góp nếu các khoản nợ đã được thanh toán xong và tài sản còn lại, trừ khi có thỏa thuận khác. Trong trường hợp này, tổ hợp tác phải báo cáo cho chính quyền địa phương để thực hiện thủ tục chấm dứt hợp đồng.
 
@@ -1360,7 +1362,7 @@ Câu hỏi: Khi một tổ hợp tác chấm dứt hoạt động, các thành v
 ## q588 · xuyen_khoan · ngoai_le
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Bị cáo có được tranh luận và đưa ra chứng cứ trong phiên tòa không, nếu những ý kiến của bị cáo bị cắt hay lặp lại?
+Câu hỏi: Tại phiên tòa hình sự, bị cáo có những quyền gì khi tranh luận, và chủ tọa có được hạn chế thời gian hay cắt ý kiến của bị cáo không?
 
 *Đáp án nháp của mô hình:* Có, bị cáo có quyền trình bày ý kiến, đưa ra chứng cứ và lập luận để đối đáp với Kiểm sát viên về các vấn đề liên quan đến vụ án, nhưng nếu những ý kiến đó bị cắt do không liên quan hoặc lặp lại, thì chủ toạ phiên tòa có quyền làm như vậy, và Kiểm sát viên phải đáp lại những ý kiến chưa được tranh luận.
 
@@ -1380,7 +1382,7 @@ Câu hỏi: Bị cáo có được tranh luận và đưa ra chứng cứ trong 
 ## q589 · xuyen_khoan · ngoai_le · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu một người đang sử dụng đất và có cây trồng trong khuôn viên, nhưng rễ cây vượt quá ranh giới, thì có được để nguyên không?
+Câu hỏi: Ranh giới giữa các bất động sản liền kề có thể được xác định dựa vào đâu, và nếu rễ cây, cành cây vượt sang đất nhà bên thì phải xử lý thế nào?
 
 *Đáp án nháp của mô hình:* Có được để nguyên nếu đã có thỏa thuận giữa các bên; nếu không có thỏa thuận, thì phải xén rễ và tỉa cành phần vượt quá, vì theo quy định, người sử dụng đất chỉ được trồng cây và làm việc trong khuôn viên theo ranh giới đã xác định.
 
@@ -1399,7 +1401,7 @@ Câu hỏi: Nếu một người đang sử dụng đất và có cây trồng t
 ## q590 · xuyen_khoan · ngoai_le
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Một doanh nghiệp tư nhân muốn giải thể, có được tổ chức thanh lý tài sản và thanh toán nợ bằng chính mình không, nếu điều lệ công ty không quy định thành lập tổ chức thanh lý riêng?
+Câu hỏi: Khi doanh nghiệp giải thể, nghị quyết giải thể phải có những nội dung chủ yếu nào và ai trực tiếp tổ chức thanh lý tài sản doanh nghiệp?
 
 *Đáp án nháp của mô hình:* Có được, nếu doanh nghiệp tư nhân tổ chức thanh lý tài sản và thanh toán nợ bằng chính mình, nhưng chỉ được làm như vậy nếu điều lệ công ty không quy định thành lập tổ chức thanh lý riêng, trong khi việc giải thể phải được thông qua nghị quyết có các nội dung cụ thể như lý do, thời hạn thanh lý hợp đồng, phương án xử lý nghĩa vụ lao động và chữ ký của chủ doanh nghiệp.
 
@@ -1423,7 +1425,7 @@ Câu hỏi: Một doanh nghiệp tư nhân muốn giải thể, có được t�
 ## q591 · dan_chieu · dan_chieu · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi phát hiện dấu vết trên thân thể trong quá trình điều tra, cần làm gì để ghi nhận thông tin đó?
+Câu hỏi: Trong tố tụng hình sự, khi xem xét dấu vết trên thân thể thì phải lập biên bản ra sao, và biên bản do Kiểm sát viên, Kiểm tra viên lập được thực hiện theo quy định nào?
 
 *Đáp án nháp của mô hình:* Phải lập biên bản mô tả dấu vết và trong trường hợp cần thiết thì chụp ảnh, trưng cầu giám định.
 
@@ -1440,7 +1442,7 @@ Câu hỏi: Khi phát hiện dấu vết trên thân thể trong quá trình đi
 ## q592 · dan_chieu · dan_chieu
 
 Trạng thái: GIỮ
-Câu hỏi: Tại sao một người đại diện theo ủy quyền lại không được tiếp tục thực hiện nhiệm vụ dù đã được bầu vào nhiệm kỳ?
+Câu hỏi: Người đại diện theo ủy quyền trong doanh nghiệp không đáp ứng tiêu chuẩn, điều kiện mới của Luật Doanh nghiệp thì có được tiếp tục làm nhiệm vụ không, và các tiêu chuẩn, điều kiện đó gồm những gì?
 
 *Đáp án nháp của mô hình:* Vì người đó không đáp ứng đủ các tiêu chuẩn và điều kiện quy định trong Luật doanh nghiệp, cụ thể như không thuộc đối tượng được miễn trừ, không có quan hệ gia đình với người quản lý hoặc người có thẩm quyền bổ nhiệm, và không đáp ứng các điều kiện khác do Điều lệ công ty quy định.
 
@@ -1460,7 +1462,7 @@ Câu hỏi: Tại sao một người đại diện theo ủy quyền lại khôn
 ---
 ## q593 · dan_chieu · dan_chieu · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Trong quy trình tuyển dụng viên chức, ai có trách nhiệm thảo luận và thống nhất về cơ cấu, số lượng, tiêu chuẩn và quy trình nhân sự?
 
 *Đáp án nháp của mô hình:* Người đứng đầu và cấp phó của người đứng đầu đơn vị sử dụng viên chức
@@ -1497,7 +1499,7 @@ Câu hỏi: Khi mở một phòng giao dịch của ngân hàng nước ngoài t
 ## q595 · dan_chieu · dan_chieu · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu Điều lệ công ty không quy định khác thì nhiệm kỳ, quyền và nghĩa vụ của Chủ tịch Hội đồng thành viên được xác định như thế nào?
+Câu hỏi: Ở công ty trách nhiệm hữu hạn một thành viên có Hội đồng thành viên, nếu Điều lệ không quy định khác thì Chủ tịch Hội đồng thành viên có được kiêm Giám đốc hoặc Tổng giám đốc không?
 
 *Đáp án nháp của mô hình:* Theo quy định tại Luật doanh nghiệp, nhiệm kỳ, quyền và nghĩa vụ của Chủ tịch Hội đồng thành viên sẽ được áp dụng theo quy định tại Điều 56 và các quy định liên quan khác của Luật.
 
@@ -1558,7 +1560,7 @@ Câu hỏi: Khi nộp hồ sơ khai thuế điện tử, cơ quan thuế sẽ ch
 ---
 ## q598 · dan_chieu · dan_chieu
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Khi thực hiện thẩm định báo cáo nghiên cứu khả thi cho một dự án đầu tư xây dựng, cơ quan nào có trách nhiệm tổ chức thẩm định nội dung liên quan đến phòng cháy và chữa cháy?
 
 *Đáp án nháp của mô hình:* Cơ quan chuyên môn về xây dựng có trách nhiệm tổ chức thẩm định các nội dung liên quan đến phòng cháy và chữa cháy khi thực hiện thẩm định báo cáo nghiên cứu khả thi đầu tư xây dựng công trình.
@@ -1578,7 +1580,7 @@ Câu hỏi: Khi thực hiện thẩm định báo cáo nghiên cứu khả thi c
 ---
 ## q599 · dan_chieu · dan_chieu · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Khi tạm giam một người, cần phải có sự phê chuẩn của ai trước khi thực hiện?
 
 *Đáp án nháp của mô hình:* Cần phải có sự phê chuẩn của Viện kiểm sát cùng cấp trước khi thực hiện việc tạm giam.
@@ -1615,7 +1617,7 @@ Câu hỏi: Khi một ngân hàng thương mại muốn góp vốn vào một do
 ## q601 · dan_chieu · dan_chieu · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu cổng thông tin điện tử của tổ chức cung cấp dịch vụ T-VAN bị lỗi, thì người nộp thuế và cơ quan thuế cần làm gì?
+Câu hỏi: Khi cổng thông tin điện tử của tổ chức cung cấp dịch vụ T-VAN bị lỗi, tổ chức này phải làm gì và người nộp thuế nộp hồ sơ thuế bằng giấy vào thời điểm nào thì được coi là đúng hạn?
 
 *Đáp án nháp của mô hình:* Tổ chức cung cấp dịch vụ T-VAN phải thông báo ngay cho người nộp thuế và cơ quan thuế.
 
@@ -1633,7 +1635,7 @@ Câu hỏi: Nếu cổng thông tin điện tử của tổ chức cung cấp d�
 ## q602 · dan_chieu · dan_chieu
 
 Trạng thái: GIỮ
-Câu hỏi: Liên đoàn Luật sư Việt Nam có những nhiệm vụ gì cụ thể trong việc quản lý và hỗ trợ luật sư công?
+Câu hỏi: Liên đoàn Luật sư Việt Nam có nhiệm vụ gì đối với luật sư công, và chương trình bồi dưỡng chuyên môn cho luật sư công có thời gian, nội dung như thế nào?
 
 *Đáp án nháp của mô hình:* Liên đoàn Luật sư Việt Nam tham gia tổ chức kỳ kiểm tra kết quả tập sự hành nghề luật sư, tham gia xây dựng nội dung và chương trình bồi dưỡng cho luật sư công, cấp thẻ luật sư cho luật sư công và thực hiện các nhiệm vụ, quyền hạn khác theo quy định của pháp luật và Điều lệ.
 
@@ -1659,7 +1661,7 @@ Câu hỏi: Liên đoàn Luật sư Việt Nam có những nhiệm vụ gì cụ
 ---
 ## q603 · dan_chieu · dan_chieu · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Khi doanh nghiệp được hỗ trợ bằng cách điều chuyển xe ô tô, giá trị còn lại của xe đó có thể vượt quá mức giá quy định không?
 
 *Đáp án nháp của mô hình:* Không, giá trị còn lại của xe ô tô điều chuyển không được vượt quá mức giá quy định.
@@ -1677,7 +1679,7 @@ Câu hỏi: Khi doanh nghiệp được hỗ trợ bằng cách điều chuyển
 ## q604 · dan_chieu · dan_chieu
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một tổ chức tín dụng không bị giải thể nhưng đã bị thu hồi Giấy phép hoặc ngừng hoạt động liên tục 12 tháng, thì sẽ xử lý như thế nào?
+Câu hỏi: Tổ chức tín dụng đã bị thu hồi Giấy phép hoặc không hoạt động ngân hàng 12 tháng liên tục trước khi luật các tổ chức tín dụng mới có hiệu lực thì sẽ bị giải thể hay phá sản?
 
 *Đáp án nháp của mô hình:* Tổ chức tín dụng sẽ thực hiện phá sản theo quy định pháp luật hiện hành.
 
@@ -1700,7 +1702,7 @@ Câu hỏi: Nếu một tổ chức tín dụng không bị giải thể nhưng 
 ## q605 · dan_chieu · dan_chieu · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi một quyết định bị kháng cáo hoặc kháng nghị, thì phiên họp để xét lại quyết định sẽ được tổ chức như thế nào?
+Câu hỏi: Theo luật tố tụng dân sự, phiên họp xét lại quyết định của Tòa án về đơn yêu cầu bị kháng cáo, kháng nghị được tiến hành ra sao, và khi nào vẫn được xét dù người phải thi hành vắng mặt?
 
 *Đáp án nháp của mô hình:* Phiên họp để xét lại quyết định sẽ được tổ chức theo quy định tại Điều 355 của Bộ luật Tố tụng dân sự, cụ thể là khi có đơn yêu cầu từ người phải thi hành hoặc người đại diện hợp pháp của họ, và nếu họ vắng mặt sau hai lần được triệu tập hợp lệ thì vẫn được xét đơn.
 
@@ -1717,7 +1719,7 @@ Câu hỏi: Khi một quyết định bị kháng cáo hoặc kháng nghị, th�
 ## q606 · dan_chieu · dan_chieu
 
 Trạng thái: GIỮ
-Câu hỏi: Khi xác định chi phí đầu tư xây dựng, người ta có thể tham khảo những nguồn thông tin nào để điều chỉnh giá?
+Câu hỏi: Khi xác định chi phí đầu tư xây dựng, chủ đầu tư được tham khảo những công cụ, nguồn thông tin nào, và hệ thống định mức xây dựng do những cơ quan nào ban hành?
 
 *Đáp án nháp của mô hình:* Người ta có thể tham khảo hệ thống định mức xây dựng, chỉ số giá xây dựng, dữ liệu từ cơ sở dữ liệu quốc gia về hoạt động xây dựng, báo giá của nhà cung cấp trên thị trường, và dữ liệu chi phí công trình tương tự để xác định và quản lý chi phí đầu tư xây dựng.
 
@@ -1737,7 +1739,7 @@ Câu hỏi: Khi xác định chi phí đầu tư xây dựng, người ta có th
 ## q607 · dan_chieu · dan_chieu · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi lập dự án đầu tư, giá mua thiết bị được xác định như thế nào?
+Câu hỏi: Khi xác định chi phí thiết bị trong dự án đầu tư xây dựng, giá mua thiết bị nhập khẩu được xác định dựa trên căn cứ nào?
 
 *Đáp án nháp của mô hình:* Giá mua thiết bị được xác định theo quy định tại điểm đ khoản 5 Điều 6, cụ thể đối với thiết bị nhập khẩu cần tham khảo thông tin giá thị trường quốc tế.
 
@@ -1754,7 +1756,7 @@ Câu hỏi: Khi lập dự án đầu tư, giá mua thiết bị được xác �
 ## q608 · dan_chieu · dan_chieu
 
 Trạng thái: GIỮ
-Câu hỏi: Cơ quan nào có thẩm quyền giám định di vật, cổ vật và chịu trách nhiệm trước pháp luật về kết quả giám định?
+Câu hỏi: Những đơn vị nào được thực hiện giám định di vật, cổ vật, và tổ chức kinh doanh dịch vụ giám định cổ vật phải đáp ứng điều kiện gì?
 
 *Đáp án nháp của mô hình:* Cơ quan chuyên môn về văn hóa cấp tỉnh, bảo tàng công lập đáp ứng đủ điều kiện hoặc cơ sở kinh doanh giám định di vật, cổ vật được quy định tại đoạn này.
 
@@ -1775,7 +1777,7 @@ Câu hỏi: Cơ quan nào có thẩm quyền giám định di vật, cổ vật 
 ---
 ## q609 · dan_chieu · dan_chieu · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Công ty trách nhiệm hữu hạn một thành viên trong lĩnh vực tín dụng phải điều chỉnh số lượng thành viên Hội đồng thành viên trước ngày nào để tuân thủ quy định?
 
 *Đáp án nháp của mô hình:* Trước ngày 01 tháng 7 năm 2025
@@ -1815,8 +1817,8 @@ Câu hỏi: Khi người lao động làm việc tại một doanh nghiệp từ
 ---
 ## q611 · dan_chieu · dan_chieu
 
-Trạng thái: DỰ PHÒNG
-Câu hỏi: Thư viện ở các cơ sở giáo dục nghề nghiệp cần thực hiện những nhiệm vụ gì cụ thể để phục vụ người học và người dạy?
+Trạng thái: GIỮ
+Câu hỏi: Thư viện của cơ sở giáo dục nghề nghiệp có những chức năng, nhiệm vụ gì, kể cả nhiệm vụ chung của mọi thư viện lẫn nhiệm vụ riêng?
 
 *Đáp án nháp của mô hình:* Phát triển tài nguyên thông tin phù hợp với nhu cầu học tập, nghiên cứu của người học, người dạy và cán bộ quản lý; tổ chức hoạt động khuyến đọc, hướng dẫn sử dụng thư viện và trang bị kỹ năng tìm kiếm, khai thác thông tin; thực hiện các nhiệm vụ khác được cơ sở giáo dục giao.
 
@@ -1839,8 +1841,8 @@ Câu hỏi: Thư viện ở các cơ sở giáo dục nghề nghiệp cần th�
 ---
 ## q612 · dan_chieu · dan_chieu
 
-Trạng thái: DỰ PHÒNG
-Câu hỏi: Làm thế nào để quyết định thôi việc đối với công chức khi cơ quan sử dụng công chức không có thẩm quyền tuyển dụng?
+Trạng thái: GIỮ
+Câu hỏi: Ai có thẩm quyền quyết định cho thôi việc đối với công chức, và cơ quan sử dụng công chức phải đáp ứng điều kiện gì thì người đứng đầu mới được quyết định việc này?
 
 *Đáp án nháp của mô hình:* Người đứng đầu cơ quan quản lý công chức hoặc cơ quan sử dụng công chức có thể được phân cấp thẩm quyền hoặc ủy quyền để quyết định thôi việc đối với công chức.
 
@@ -1858,8 +1860,8 @@ Câu hỏi: Làm thế nào để quyết định thôi việc đối với côn
 ---
 ## q613 · dan_chieu · dan_chieu
 
-Trạng thái: DỰ PHÒNG
-Câu hỏi: Các cơ sở hóa chất trong lĩnh vực dân sự có hoạt động tồn trữ hóa chất thuộc danh mục quy định phải làm gì để chuẩn bị khi xảy ra sự cố?
+Trạng thái: GIỮ
+Câu hỏi: Cơ sở hóa chất dân sự tồn trữ những loại hóa chất nào thì phải tổ chức diễn tập ứng phó sự cố hóa chất định kỳ hằng năm?
 
 *Đáp án nháp của mô hình:* Phải tổ chức diễn tập ứng phó sự cố hóa chất định kỳ hằng năm, nhưng cần xây dựng kế hoạch phòng ngừa và ứng phó sự cố hóa chất theo quy định của Chính phủ, đặc biệt khi tồn trữ lượng hóa chất vượt ngưỡng quy định.
 
@@ -1875,7 +1877,7 @@ Câu hỏi: Các cơ sở hóa chất trong lĩnh vực dân sự có hoạt đ�
 ---
 ## q614 · dan_chieu · dan_chieu
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Khi một công ty chứng khoán được thuê để tư vấn hồ sơ chào bán trái phiếu cho doanh nghiệp, thì công ty đó phải làm những việc gì cụ thể?
 
 *Đáp án nháp của mô hình:* Công ty chứng khoán phải ký hợp đồng với doanh nghiệp phát hành, nêu rõ quyền hạn và trách nhiệm của mỗi bên; thực hiện các nghĩa vụ theo quy định, không được cung cấp thông tin sai sự thật hoặc dễ gây hiểu lầm về tình hình tài chính và hoạt động của doanh nghiệp; và phải chịu trách nhiệm trước pháp luật trong phạm vi tư vấn liên quan đến hồ sơ.
@@ -1946,7 +1948,7 @@ Câu hỏi: Khi doanh nghiệp muốn kết nối với hệ thống thuế qua 
 ## q618 · dieu_dai · dieu_dai
 
 Trạng thái: GIỮ
-Câu hỏi: Khi có hơn 65% số trái phiếu cùng loại đang lưu hành được đại diện, thì điều gì xảy ra với việc thay đổi đại diện người sở hữu trái phiếu?
+Câu hỏi: Muốn thay đổi đại diện người sở hữu trái phiếu doanh nghiệp thì cần bao nhiêu phần trăm số trái phiếu đang lưu hành chấp thuận?
 
 *Đáp án nháp của mô hình:* Việc thay đổi đại diện người sở hữu trái phiếu sẽ được thực hiện nếu có ít nhất 65% số trái phiếu cùng loại đang lưu hành đồng thuận, đồng thời phải được cấp có thẩm quyền của doanh nghiệp phát hành phê duyệt.
 
@@ -1959,7 +1961,7 @@ Câu hỏi: Khi có hơn 65% số trái phiếu cùng loại đang lưu hành đ
 ## q619 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi có nhiều người cùng tham gia tạo ra một phát minh hoặc giống cây trồng, thì việc chia tiền thù lao từ việc chủ sở hữu chi trả được quy định như thế nào?
+Câu hỏi: Theo quy định về sở hữu trí tuệ, khi có nhiều đồng tác giả thì số tiền thù lao do chủ sở hữu chi trả được phân chia giữa họ như thế nào?
 
 *Đáp án nháp của mô hình:* Các đồng tác giả có thể tự thỏa thuận việc phân chia số tiền thù lao do chủ sở hữu chi trả.
 
@@ -1974,7 +1976,7 @@ Câu hỏi: Khi có nhiều người cùng tham gia tạo ra một phát minh ho
 ## q620 · dieu_dai · dieu_dai
 
 Trạng thái: GIỮ
-Câu hỏi: Người nộp thuế muốn thực hiện giao dịch điện tử với cơ quan thuế nhưng chưa có tài khoản của cơ quan nhà nước có thẩm quyền thì cần làm gì?
+Câu hỏi: Người nộp thuế đã có tài khoản trên cổng thông tin của cơ quan nhà nước có thẩm quyền khác muốn giao dịch điện tử với cơ quan thuế thì đăng ký như thế nào?
 
 *Đáp án nháp của mô hình:* Phải đăng ký giao dịch điện tử với cơ quan thuế thông qua cổng thông tin điện tử của cơ quan nhà nước có thẩm quyền đã được kết nối với cổng thông tin của Tổng cục Thuế.
 
@@ -1992,7 +1994,7 @@ Câu hỏi: Người nộp thuế muốn thực hiện giao dịch điện tử 
 ## q621 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi phát hành hóa đơn cho doanh nghiệp vận tải, nội dung hóa đơn cần bao gồm những thông tin gì về việc xe đi qua trạm thu phí?
+Câu hỏi: Khi lập hóa đơn dịch vụ thu phí sử dụng đường bộ, nội dung hóa đơn phải thể hiện những thông tin gì về từng lượt xe qua trạm thu phí?
 
 *Đáp án nháp của mô hình:* Hóa đơn phải liệt kê chi tiết từng lượt xe lưu thông qua các trạm thu phí, bao gồm thời gian xe qua trạm và giá phí sử dụng đường bộ của từng lượt xe.
 
@@ -2040,7 +2042,7 @@ Câu hỏi: Khi thực hiện nhiệm vụ khoa học, công nghệ và đổi m
 ## q624 · dieu_dai · dieu_dai
 
 Trạng thái: GIỮ
-Câu hỏi: Khi một đơn vị cần bổ nhiệm đồng thời 2 vị trí viên chức quản lý cấp cao, thì quy trình tuyển dụng sẽ như thế nào?
+Câu hỏi: Khi đơn vị sự nghiệp cần bổ nhiệm nhân sự vào hai vị trí viên chức quản lý trở lên cùng lúc thì việc giới thiệu, lựa chọn nhân sự thực hiện thế nào?
 
 *Đáp án nháp của mô hình:* Đơn vị sẽ thực hiện quy trình giới thiệu và lựa chọn nhân sự như quy định đối với các bước tuyển dụng viên chức quản lý.
 
@@ -2053,7 +2055,7 @@ Câu hỏi: Khi một đơn vị cần bổ nhiệm đồng thời 2 vị trí v
 ## q625 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi doanh nghiệp nộp hồ sơ đầy đủ về nhập khẩu máy móc, thiết bị đã qua sử dụng, cơ quan chỉ định sẽ xử lý trong bao lâu?
+Câu hỏi: Tổ chức giám định máy móc, thiết bị đã qua sử dụng nhập khẩu nộp hồ sơ đề nghị cấp lại quyết định chỉ định thì trong bao lâu được giải quyết?
 
 *Đáp án nháp của mô hình:* Trong thời hạn 05 ngày làm việc kể từ khi nhận được hồ sơ đầy đủ, đúng quy định, cơ quan chỉ định sẽ xem xét và cấp lại quyết định chỉ định.
 
@@ -2086,7 +2088,7 @@ Câu hỏi: Người nộp thuế có thể khai thuế điện tử bằng các
 ---
 ## q627 · dieu_dai · dieu_dai · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Luật Trật tự, an toàn giao thông đường bộ được Quốc hội thông qua vào thời điểm nào?
 
 *Đáp án nháp của mô hình:* Vào ngày 27 tháng 6 năm 2024
@@ -2119,7 +2121,7 @@ Câu hỏi: Khi tổ chức giám định cần cấp lại quyết định ch�
 ## q629 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Tổ chức tín dụng nào được phép hỗ trợ trong việc quản trị và điều hành hoạt động tài chính cho các tổ chức tín dụng khác đang được kiểm soát đặc biệt?
+Câu hỏi: Theo luật về các tổ chức tín dụng, tổ chức tín dụng hỗ trợ được hiểu là gì?
 
 *Đáp án nháp của mô hình:* Là các tổ chức tín dụng tham gia vào việc quản trị, điều hành, kiểm soát và hỗ trợ hoạt động, tài chính cho các tổ chức tín dụng đang được kiểm soát đặc biệt.
 
@@ -2154,7 +2156,7 @@ Câu hỏi: Trường dự bị đại học khi nào được giải thể?
 ## q631 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi mở sổ kế toán cho một doanh nghiệp mới thành lập, cần làm gì để đảm bảo tính liên tục của sổ sách kế toán?
+Câu hỏi: Theo chế độ kế toán, đơn vị phải mở sổ kế toán vào lúc nào và số liệu sổ kế toán năm sau phải nối tiếp năm trước ra sao?
 
 *Đáp án nháp của mô hình:* Sổ kế toán phải được mở vào đầu kỳ kế toán năm hoặc ngay sau khi có quyết định thành lập đơn vị, và thông tin số liệu phải liên tục từ khi mở sổ đến khi khóa sổ, kế tiếp thông tin của năm trước.
 
@@ -2173,7 +2175,7 @@ Câu hỏi: Khi mở sổ kế toán cho một doanh nghiệp mới thành lập
 ## q632 · dieu_dai · dieu_dai
 
 Trạng thái: GIỮ
-Câu hỏi: Công ty nhỏ trong ngành sản xuất đang muốn biết thủ tục để được xác định là không phải chịu thuế giá trị gia tăng, thì cần làm gì?
+Câu hỏi: Hồ sơ, thủ tục xác định đối tượng không chịu thuế giá trị gia tăng do ai quy định?
 
 *Đáp án nháp của mô hình:* Cần có hồ sơ và thủ tục do Bộ trưởng Bộ Tài chính quy định cụ thể.
 
@@ -2199,7 +2201,7 @@ Câu hỏi: Người nộp thuế muốn đăng ký nộp thuế điện tử, n
 ## q634 · dieu_dai · dieu_dai
 
 Trạng thái: GIỮ
-Câu hỏi: Với các cá nhân có đóng góp quan trọng cho quốc gia trong lĩnh vực khoa học, công nghệ và đổi mới sáng tạo, điều kiện nào để được công nhận?
+Câu hỏi: Luật Nhà ở được sửa đổi thế nào để bổ sung tổng công trình sư khoa học, công nghệ và nhân tài có đóng góp quan trọng cho quốc gia vào nhóm đối tượng hưởng chính sách nhà ở?
 
 *Đáp án nháp của mô hình:* Cá nhân đó phải được cấp có thẩm quyền công nhận theo quy định của pháp luật có liên quan.
 
@@ -2213,7 +2215,7 @@ Câu hỏi: Với các cá nhân có đóng góp quan trọng cho quốc gia tro
 ## q635 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi tổ chức hội nghị tập thể lãnh đạo để xem xét bổ nhiệm viên chức, cần thực hiện những bước nào cụ thể?
+Câu hỏi: Trong quy trình bổ nhiệm viên chức quản lý từ nguồn nhân sự tại chỗ, hội nghị tập thể lãnh đạo phải nghe báo cáo những nội dung gì?
 
 *Đáp án nháp của mô hình:* Các bước gồm: nghe báo cáo về kết quả lấy phiếu đánh giá ở từng bước, nhận xét của cấp ủy đảng cùng cấp có thẩm quyền (nếu đơn vị không do đảng ủy lãnh đạo toàn diện), và xác minh, kết luận các vấn đề mới phát sinh liên quan đến nhân sự nếu có.
 
@@ -2257,7 +2259,7 @@ Câu hỏi: Khi một di tích được xếp hạng, người quản lý cần 
 ---
 ## q638 · dieu_dai · dieu_dai
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Khi hợp đồng lao động được chấm dứt, người lao động có quyền được bồi thường thiệt hại hay trợ cấp nào không?
 
 *Đáp án nháp của mô hình:* Có, người lao động có quyền được bồi thường thiệt hại hoặc nhận trợ cấp khi hợp đồng lao động được chấm dứt.
@@ -2271,7 +2273,7 @@ Câu hỏi: Khi hợp đồng lao động được chấm dứt, người lao đ
 ## q639 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Công ty cho thuê tài chính nhập khẩu hàng hóa từ nước ngoài để vận chuyển thẳng vào khu phi thuế quan, thì hàng hóa đó được xử lý như thế nào khi cho doanh nghiệp trong khu phi thuế quan thuê tài chính?
+Câu hỏi: Hàng hóa công ty cho thuê tài chính nhập khẩu từ nước ngoài rồi chở thẳng vào khu phi thuế quan để cho doanh nghiệp trong khu thuê tài chính có phải chịu thuế giá trị gia tăng không?
 
 *Đáp án nháp của mô hình:* Hàng hóa được nhập khẩu và vận chuyển thẳng vào khu phi thuế quan để cho doanh nghiệp trong khu đó thuê tài chính, không phải chịu thuế giá trị gia tăng trong quá trình này.
 
@@ -2284,7 +2286,7 @@ Câu hỏi: Công ty cho thuê tài chính nhập khẩu hàng hóa từ nước
 ---
 ## q640 · dieu_dai · dieu_dai
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Khi cần điều chỉnh ranh giới khu vực bảo vệ I hoặc II của một di tích được xếp hạng ở phạm vi quốc gia, cần đảm bảo những điều kiện gì?
 
 *Đáp án nháp của mô hình:* Việc điều chỉnh phải đảm bảo bảo tồn nguyên vẹn yếu tố gốc cấu thành di tích (với khu vực bảo vệ I) hoặc ngăn chặn các yếu tố ảnh hưởng tiêu cực đến yếu tố gốc và bảo vệ cảnh quan văn hóa (với khu vực bảo vệ II), đồng thời tuân thủ các nguyên tắc quy định trong pháp luật.
@@ -2300,7 +2302,7 @@ Câu hỏi: Khi cần điều chỉnh ranh giới khu vực bảo vệ I hoặc 
 ---
 ## q641 · dieu_dai · dieu_dai · TRUNG LẬP
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Sau khi giải thể trường dự bị đại học, đất và tài sản trên đất sẽ được xử lý như thế nào?
 
 *Đáp án nháp của mô hình:* Đất đai và các tài sản trên đất sẽ được xử lý theo quy định của pháp luật có liên quan.
@@ -2318,7 +2320,7 @@ Câu hỏi: Sau khi giải thể trường dự bị đại học, đất và t�
 ## q642 · dieu_dai · dieu_dai
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Người có giấy phép lái xe hạng FD muốn đổi sang lái xe máy chuyên dùng cho máy kéo có trọng tải trên 3.500 kg thì cần đáp ứng điều kiện gì?
+Câu hỏi: Người có giấy phép lái xe hạng FD được cấp trước khi luật trật tự, an toàn giao thông đường bộ có hiệu lực thì được đổi sang hạng giấy phép nào?
 
 *Đáp án nháp của mô hình:* Người này phải đã có giấy phép lái xe hạng FD được cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành và có nhu cầu đổi sang giấy phép lái xe hạng D2E cùng với chứng chỉ điều khiển xe máy chuyên dùng.
 
@@ -2335,7 +2337,7 @@ Câu hỏi: Người có giấy phép lái xe hạng FD muốn đổi sang lái 
 ## q643 · dieu_dai · dieu_dai · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Trong quá trình tuyển dụng công chức, bước nào để lấy ý kiến của cán bộ chủ chốt?
+Câu hỏi: Trong quy trình bổ nhiệm công chức lãnh đạo, quản lý, bước hội nghị cán bộ chủ chốt lấy ý kiến về những nhân sự nào?
 
 *Đáp án nháp của mô hình:* Tổ chức lấy ý kiến của cán bộ chủ chốt theo danh sách nhân sự được giới thiệu tại bước trước.
 
@@ -2367,7 +2369,7 @@ Câu hỏi: Ở một tổ chức tín dụng, ai được coi là người đi�
 ## q645 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Làm thế nào để đảm bảo cây trồng sống tốt trong các chương trình trồng rừng tại địa phương?
+Câu hỏi: Để bảo đảm trồng cây nào sống cây ấy trong phong trào trồng cây phân tán, các thôn bản và địa phương cần làm gì?
 
 *Đáp án nháp của mô hình:* Cần xây dựng quy ước nội bộ tại các thôn, bản để đảm bảo cây trồng sống tốt và được bố trí hợp lý trong các chương trình dự án, đồng thời bảo đảm kinh phí cho việc trồng cây phân tán.
 
@@ -2393,7 +2395,7 @@ Câu hỏi: Công an các địa phương cần làm gì để ngăn chặn gian
 ---
 ## q647 · khong_co_dieu · doan · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Thông tư mới có hiệu lực từ ngày nào?
 
 *Đáp án nháp của mô hình:* Sau 15 ngày kể từ ngày đăng Công báo
@@ -2420,7 +2422,7 @@ Câu hỏi: Từ nay đến hết năm 2010, cần trồng mới bao nhiêu ha r
 ## q649 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Làm thế nào để biết địa phương mình đã thực hiện được bao nhiêu ha rừng trong kế hoạch trồng mới 5 triệu ha đến năm 2010?
+Câu hỏi: Ai chịu trách nhiệm trước Thủ tướng Chính phủ về kết quả thực hiện kế hoạch trồng mới 5 triệu ha rừng tại mỗi địa phương?
 
 *Đáp án nháp của mô hình:* Chủ tịch Ủy ban nhân dân tỉnh chịu trách nhiệm trước Thủ tướng Chính phủ về kết quả thực hiện kế hoạch trồng mới 5 triệu ha rừng đã được giao đến năm 2010 của địa phương mình.
 
@@ -2445,7 +2447,7 @@ Câu hỏi: Làm thế nào để kiểm soát hàng giả, hàng kém chất l�
 ---
 ## q651 · khong_co_dieu · doan · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Công văn này gửi đến những bộ, cơ quan nào và có mục đích gì?
 
 *Đáp án nháp của mô hình:* Công văn được gửi đến Văn phòng Chính phủ và các bộ: Nội Vụ, Kế hoạch và Đầu tư, Lao động Thương binh và Xã hội, Tư pháp, với mục đích đính chính một thông tư của Bộ Tài chính.
@@ -2474,7 +2476,7 @@ Câu hỏi: Trong mùa mưa lũ, cần làm gì để nâng cao nhận thức v�
 ## q653 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Làm thế nào để xử lý các hành vi sản xuất, kinh doanh phân bón, thuốc bảo vệ thực vật giả?
+Câu hỏi: Vì sao các hành vi sản xuất, kinh doanh phân bón, thuốc bảo vệ thực vật giả cần bị xử lý nghiêm khắc hơn?
 
 *Đáp án nháp của mô hình:* Các hành vi này cần được nghiêm trị mạnh mẽ hơn vì gây bất an cho sản xuất nông nghiệp và tiêu dùng xã hội, gây tổn thất cho người sử dụng, đặc biệt là nông dân.
 
@@ -2486,7 +2488,7 @@ Câu hỏi: Làm thế nào để xử lý các hành vi sản xuất, kinh doan
 ---
 ## q654 · khong_co_dieu · doan
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Tôi muốn biết việc điều chỉnh về một quyết định liên quan đến danh mục văn bản quy phạm pháp luật do Bộ Tài chính ban hành thì hiện nay đang được cập nhật như thế nào?
 
 *Đáp án nháp của mô hình:* Việc điều chỉnh là tại điểm 114, trong danh mục quy định, từ Quyết định số 214/2003/QĐ-BTC được sửa đổi thành Quyết định số 225/2003/QĐ-BTC.
@@ -2500,7 +2502,7 @@ Câu hỏi: Tôi muốn biết việc điều chỉnh về một quyết định
 ## q655 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi muốn nhận con nuôi từ người nước ngoài tại Việt Nam, cần làm những bước gì và phải kiểm tra điều gì?
+Câu hỏi: Khi giải quyết cho trẻ em làm con nuôi người nước ngoài tại Việt Nam, cơ quan chức năng phải bảo đảm và kiểm tra những gì?
 
 *Đáp án nháp của mô hình:* Cần thực hiện đúng trình tự, thủ tục theo quy định pháp luật và kiểm tra chặt chẽ hồ sơ của người xin nhận con nuôi cũng như hồ sơ của trẻ em được giới thiệu làm con nuôi.
 
@@ -2526,7 +2528,7 @@ Câu hỏi: Trong mùa mưa lũ, doanh nghiệp và cơ quan quản lý cần l�
 ## q657 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Ai tham dự buổi họp tại Văn phòng Chính phủ liên quan đến công nghệ thông tin?
+Câu hỏi: Cuộc họp về ứng dụng công nghệ thông tin trong hoạt động của cơ quan nhà nước có đại diện những bộ, ngành nào cùng dự?
 
 *Đáp án nháp của mô hình:* Đại diện lãnh đạo các Bộ: Thông tin và Truyền thông, Tài chính, Kế hoạch và Đầu tư, Nội vụ, Văn phòng Chính phủ và đồng chí Đỗ Trung Tá, Phái viên của Thủ tướng Chính phủ.
 
@@ -2538,7 +2540,7 @@ Câu hỏi: Ai tham dự buổi họp tại Văn phòng Chính phủ liên quan 
 ---
 ## q658 · khong_co_dieu · doan
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: UBND các tỉnh, thành phố và các cơ quan tài chính, hải quan tại địa phương cần làm gì theo công văn này?
 
 *Đáp án nháp của mô hình:* Các đơn vị được yêu cầu thực hiện việc đính chính thông tư của Bộ Tài chính về vấn đề quản lý thuế và hải quan tại địa phương.
@@ -2564,7 +2566,7 @@ Câu hỏi: Trong năm 2010, cần làm gì để có cơ sở đánh giá tình
 ---
 ## q660 · khong_co_dieu · doan
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Trong các tháng cuối năm 2013, cần làm gì để đảm bảo hoàn thành nhiệm vụ thu ngân sách nhà nước?
 
 *Đáp án nháp của mô hình:* Cần tăng cường công tác thu ngân sách nhà nước để phấn đấu hoàn thành nhiệm vụ thu ngân sách năm 2013.
@@ -2577,7 +2579,7 @@ Câu hỏi: Trong các tháng cuối năm 2013, cần làm gì để đảm bả
 ---
 ## q661 · khong_co_dieu · doan · TRUNG LẬP
 
-Trạng thái: GIỮ
+Trạng thái: XOÁ
 Câu hỏi: Người kinh doanh bán các mặt hàng nào dưới đây phải nộp thuế giá trị gia tăng với mức thuế suất 10%?
 
 *Đáp án nháp của mô hình:* Các mặt hàng được quy định trong văn bản áp dụng thuế suất 10% theo Thông tư 122/2000/TT-BTC
@@ -2592,7 +2594,7 @@ Câu hỏi: Người kinh doanh bán các mặt hàng nào dưới đây phải 
 ## q662 · khong_co_dieu · doan
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu trong quá trình thực hiện có vấn đề chưa rõ, cần làm gì để được hỗ trợ?
+Câu hỏi: Khi các đơn vị gặp vướng mắc trong thực hiện hướng dẫn về thuế giá trị gia tăng của Bộ Tài chính thì phản ánh về đâu?
 
 *Đáp án nháp của mô hình:* Các đơn vị cần phản ánh kịp thời về Bộ Tài chính hoặc Tổng cục Thuế để được nghiên cứu và hướng dẫn bổ sung.
 
@@ -2605,7 +2607,7 @@ Câu hỏi: Nếu trong quá trình thực hiện có vấn đề chưa rõ, c�
 ## q663 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Trong Thông tư của Bộ Tài chính về thuế, có điểm nào bị sai sót khi ban hành không?
+Câu hỏi: Bộ Tài chính đính chính thông tư hướng dẫn về thuế vì lý do gì và sai sót nằm ở phần nào?
 
 *Đáp án nháp của mô hình:* Có sai sót tại Khoản 1 Mục C của Thông tư khi xây dựng và ban hành.
 
@@ -2618,7 +2620,7 @@ Câu hỏi: Trong Thông tư của Bộ Tài chính về thuế, có điểm nà
 ## q664 · khong_co_dieu · doan
 
 Trạng thái: GIỮ
-Câu hỏi: Bộ Thông tin và Truyền thông có vai trò gì trong việc ứng dụng công nghệ thông tin tại các cơ quan nhà nước?
+Câu hỏi: Cơ quan nào được giao chủ trì các công việc nhằm bảo đảm ứng dụng công nghệ thông tin trong hoạt động của cơ quan nhà nước thành công?
 
 *Đáp án nháp của mô hình:* Chủ trì thực hiện các công việc nhằm đảm bảo công tác ứng dụng công nghệ thông tin trong hoạt động của cơ quan nhà nước đạt hiệu quả.
 
@@ -2631,7 +2633,7 @@ Câu hỏi: Bộ Thông tin và Truyền thông có vai trò gì trong việc �
 ## q665 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu doanh nghiệp chưa thanh toán đủ thuế thì có những biện pháp gì được áp dụng?
+Câu hỏi: Khi cưỡng chế nợ thuế mà vẫn chưa thu đủ tiền thuế nợ của doanh nghiệp thì cơ quan thuế, hải quan áp dụng tiếp những biện pháp gì?
 
 *Đáp án nháp của mô hình:* Sẽ dừng làm thủ tục hải quan đối với hàng hóa nhập khẩu, xuất khẩu; buộc doanh nghiệp ngừng phát hành hóa đơn; kê biên và bán đấu giá tài sản nếu có; đồng thời thu tiền hoặc tài sản khác từ đối tượng bị cưỡng chế khi bị tổ chức, cá nhân khác nắm giữ.
 
@@ -2644,7 +2646,7 @@ Câu hỏi: Nếu doanh nghiệp chưa thanh toán đủ thuế thì có những
 ## q666 · khong_co_dieu · doan
 
 Trạng thái: GIỮ
-Câu hỏi: Làm thế nào để đảm bảo cán bộ làm công tác bảo vệ, chăm sóc trẻ em được đào tạo và thực hiện đúng nhiệm vụ theo quy định?
+Câu hỏi: Đối với cán bộ làm công tác bảo vệ, chăm sóc trẻ em các cấp, cần hướng dẫn những nội dung gì theo quy định của pháp luật?
 
 *Đáp án nháp của mô hình:* Cán bộ cần được hướng dẫn về các tiêu chuẩn, chế độ, chuyên môn và nghiệp vụ theo quy định của pháp luật.
 
@@ -2657,7 +2659,7 @@ Câu hỏi: Làm thế nào để đảm bảo cán bộ làm công tác bảo v
 ## q667 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một đơn vị đã thực hiện hết các biện pháp tiết kiệm nhưng vẫn không cân đối được ngân sách đầu tư, thì cần làm gì tiếp theo?
+Câu hỏi: Khi địa phương đã dùng hết các biện pháp mà vẫn không bảo đảm cân đối ngân sách địa phương thì phải xử lý thế nào?
 
 *Đáp án nháp của mô hình:* Cần báo cáo kịp thời về Bộ Tài chính để tổng hợp và trình Thủ tướng Chính phủ xem xét, xử lý.
 
@@ -2683,7 +2685,7 @@ Câu hỏi: Trong thời gian cuối năm 2013, cơ quan nào cần phối hợp
 ## q669 · khong_co_dieu · doan · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi triển khai kế hoạch 2009-2010, cần làm gì để đảm bảo các địa phương được chọn làm mô hình điểm thực hiện hiệu quả?
+Câu hỏi: Trong kế hoạch ứng dụng công nghệ thông tin trong cơ quan nhà nước giai đoạn 2009 - 2010, các địa phương được chọn làm điểm cần lưu ý những gì?
 
 *Đáp án nháp của mô hình:* Cần xác định rõ lộ trình và tiến độ triển khai cho từng địa phương điểm, đồng thời từng bước đánh giá, rút kinh nghiệm để áp dụng cho các địa phương khác.
 
@@ -2696,7 +2698,7 @@ Câu hỏi: Khi triển khai kế hoạch 2009-2010, cần làm gì để đảm
 ---
 ## q670 · khong_co_dieu · doan
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Tại sao Bộ Tài chính cần đính chính Quyết định về danh mục văn bản quy phạm pháp luật?
 
 *Đáp án nháp của mô hình:* Vì trong quá trình biên tập đã có sơ suất, nên cần đính chính để điều chỉnh nội dung về thời hạn hiệu lực của danh mục văn bản quy phạm pháp luật.
@@ -2709,7 +2711,7 @@ Câu hỏi: Tại sao Bộ Tài chính cần đính chính Quyết định về 
 ---
 ## q671 · khong_co_dieu · doan
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: GIỮ
 Câu hỏi: Làm thế nào để giảm số lượng trẻ em lang thang và bị bỏ rơi trong xã hội?
 
 *Đáp án nháp của mô hình:* Bằng cách tăng cường tuyên truyền, vận động nhân dân và thực hiện các chính sách hỗ trợ cho trẻ em có hoàn cảnh đặc biệt, đặc biệt là trẻ em trong các hộ gia đình nghèo.
@@ -2722,7 +2724,7 @@ Câu hỏi: Làm thế nào để giảm số lượng trẻ em lang thang và b
 ---
 ## q672 · khong_co_dieu · doan
 
-Trạng thái: DỰ PHÒNG
+Trạng thái: XOÁ
 Câu hỏi: Có cần điều chỉnh gì trong quá trình thực hiện Thông tư của Bộ Tài chính không?
 
 *Đáp án nháp của mô hình:* Có cần điều chỉnh trong quá trình thực hiện Thông tư để các cơ quan biết và thực hiện đúng theo hướng dẫn mới.
@@ -2736,7 +2738,7 @@ Câu hỏi: Có cần điều chỉnh gì trong quá trình thực hiện Thông
 ## q673 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi tuyển dụng công chức, bước đầu tiên trong quá trình triệu tập là gì?
+Câu hỏi: Trong quy trình bổ nhiệm công chức lãnh đạo, quản lý, bước đầu tiên là gì?
 
 *Đáp án nháp của mô hình:* Là tổ chức hội nghị tập thể lãnh đạo để thảo luận và quyết định việc tuyển dụng.
 
@@ -2789,7 +2791,7 @@ Câu hỏi: Khi bán hàng hóa có nhiều thuế suất khác nhau, cần làm
 ## q677 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi điều chỉnh thông tin đăng ký thuế, người nộp thuế cần nộp hồ sơ nào tại cơ quan thuế?
+Câu hỏi: Khi người nộp thuế chuyển địa điểm sang địa bàn do cơ quan thuế khác quản lý, hồ sơ nộp tại cơ quan thuế nơi chuyển đi gồm những gì?
 
 *Đáp án nháp của mô hình:* Người nộp thuế cần nộp tờ khai điều chỉnh, bổ sung thông tin đăng ký thuế mẫu số 08-MST.
 
@@ -2842,7 +2844,7 @@ Câu hỏi: Khi công chức kết thúc thời gian biệt phái thì sẽ làm
 ## q681 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi phê duyệt một dự án đầu tư, người có thẩm quyền có được quyết định việc chia sẻ phần giảm doanh thu và tỷ lệ chia sẻ không?
+Câu hỏi: Với dự án đối tác công tư trong lĩnh vực đường bộ, ai quyết định việc áp dụng chia sẻ phần giảm doanh thu và tỷ lệ chia sẻ?
 
 *Đáp án nháp của mô hình:* Có, người có thẩm quyền như Bộ trưởng hoặc Chủ tịch Ủy ban nhân dân cấp tỉnh được quyết định việc chia sẻ phần giảm doanh thu và tỷ lệ chia sẻ theo quy định của Chính phủ, với điều kiện đảm bảo công bằng, minh bạch và không làm phát sinh tăng phí sử dụng dịch vụ đường bộ hay thời gian thu phí theo hợp đồng đã ký.
 
@@ -2855,7 +2857,7 @@ Câu hỏi: Khi phê duyệt một dự án đầu tư, người có thẩm quy�
 ## q682 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Người nộp thuế đang dùng dịch vụ giao dịch điện tử qua T- VAN có bị ảnh hưởng không?
+Câu hỏi: Khi Tổng cục Thuế chủ động chấm dứt kết nối với tổ chức cung cấp dịch vụ T-VAN, người nộp thuế đang giao dịch qua tổ chức đó được thông báo bằng cách nào?
 
 *Đáp án nháp của mô hình:* Có, người nộp thuế sẽ không còn được kết nối với cơ quan thuế qua phương thức T- VAN do Tổng cục Thuế đã chủ động chấm dứt kết nối.
 
@@ -2881,7 +2883,7 @@ Câu hỏi: Khi bán hàng, người bán cần làm gì với hóa đơn sau kh
 ## q684 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Trong quá trình tuyển dụng công chức, đại diện cơ quan hoặc bộ phận tham mưu về tổ chức, cán bộ tham gia vào các bước nào mà không có quyền bỏ phiếu?
+Câu hỏi: Trong quy trình bổ nhiệm công chức lãnh đạo, quản lý, đại diện bộ phận tham mưu về tổ chức, cán bộ có được bỏ phiếu không?
 
 *Đáp án nháp của mô hình:* Đại diện tham dự các bước thảo luận, đề xuất nhưng không có quyền bỏ phiếu, trừ những trường hợp được phép bỏ phiếu.
 
@@ -2907,7 +2909,7 @@ Câu hỏi: Khi thực hiện hạch toán thu ngân sách tại các công trì
 ## q686 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi thực hiện việc giám định máy móc, thiết bị đã qua sử dụng, thì thành viên trong đoàn đánh giá cần đáp ứng điều kiện gì về chuyên môn?
+Câu hỏi: Khi đánh giá năng lực thực tế tổ chức đăng ký chỉ định giám định máy móc, thiết bị đã qua sử dụng, đoàn đánh giá phải đáp ứng yêu cầu gì về đào tạo?
 
 *Đáp án nháp của mô hình:* Thành viên trong đoàn đánh giá phải được đào tạo về hệ thống quản lý phù hợp với từng loại hình tổ chức giám định đã đăng ký chỉ định.
 
@@ -2933,7 +2935,7 @@ Câu hỏi: Nếu tôi không đồng ý với quyết định giải quyết c�
 ## q688 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi nhập khẩu máy móc, thiết bị, dây chuyền công nghệ đã qua sử dụng, cần làm gì với các văn bản và tài liệu trong hồ sơ?
+Câu hỏi: Trong hồ sơ liên quan đến giám định máy móc, thiết bị, dây chuyền công nghệ đã qua sử dụng, các văn bản, tài liệu có phải dịch sang tiếng Việt không?
 
 *Đáp án nháp của mô hình:* Các văn bản và tài liệu trong hồ sơ phải được dịch sang tiếng Việt.
 
@@ -2959,7 +2961,7 @@ Câu hỏi: Khi mua tài sản để cho thuê và không phải chịu thuế g
 ## q690 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Nếu một doanh nghiệp muốn tạm ngừng kết nối với hệ thống trao đổi thông tin thuế, thì cần làm gì?
+Câu hỏi: Khi Tổng cục Thuế chủ động tạm ngừng hoặc chấm dứt kết nối với tổ chức tham gia kết nối trao đổi thông tin về thuế thì phải thông báo và công bố như thế nào?
 
 *Đáp án nháp của mô hình:* Tổng cục Thuế sẽ gửi văn bản thông báo cho doanh nghiệp và doanh nghiệp cần ngừng kết nối với hệ thống, đồng thời thông tin này sẽ được công bố công khai trên trang thông tin điện tử của Tổng cục Thuế.
 
@@ -2985,7 +2987,7 @@ Câu hỏi: Khi nộp hồ sơ khai thuế kèm theo tài liệu bằng cách g�
 ## q692 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi tuyển dụng công chức, tỷ lệ phiếu giới thiệu tại các bước được tính như thế nào?
+Câu hỏi: Trong quy trình bổ nhiệm công chức lãnh đạo, quản lý, tỷ lệ phiếu giới thiệu ở các bước được tính trên cơ sở nào?
 
 *Đáp án nháp của mô hình:* Tỷ lệ phiếu giới thiệu tại bước 1, 2 và 4 được tính trên tổng số người được triệu tập, còn tại bước 3 được tính trên tổng số người có mặt tại Hội nghị.
 
@@ -2998,7 +3000,7 @@ Câu hỏi: Khi tuyển dụng công chức, tỷ lệ phiếu giới thiệu t�
 ## q693 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi tính doanh thu để áp dụng thuế giá trị gia tăng, người nộp thuế cần biết những khoản doanh thu nào không được tính vào?
+Câu hỏi: Khi xác định doanh thu của dự án đầu tư theo luật thuế, những khoản doanh thu nào không được tính vào?
 
 *Đáp án nháp của mô hình:* Doanh thu phát sinh trong giai đoạn chạy thử, doanh thu hoạt động tài chính và doanh thu từ thanh lý nguyên vật liệu của dự án đầu tư không được tính vào doanh thu để áp dụng thuế giá trị gia tăng.
 
@@ -3011,7 +3013,7 @@ Câu hỏi: Khi tính doanh thu để áp dụng thuế giá trị gia tăng, ng
 ## q694 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Công chức có được ủy quyền thực hiện một số nhiệm vụ theo quy định của pháp luật không?
+Câu hỏi: Khi ủy quyền thực hiện nhiệm vụ trong quản lý công chức, những nội dung nào không được ủy quyền?
 
 *Đáp án nháp của mô hình:* Công chức chỉ được ủy quyền thực hiện những nhiệm vụ mà pháp luật cho phép ủy quyền, không được ủy quyền đối với những nội dung pháp luật không cho phép.
 
@@ -3024,7 +3026,7 @@ Câu hỏi: Công chức có được ủy quyền thực hiện một số nhi�
 ## q695 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Với tàu biển, khi xảy ra tai nạn, khoản bồi thường cho người lao động hoặc người bị thương sẽ được tính như thế nào?
+Câu hỏi: Trong giới hạn trách nhiệm của chủ tàu biển, phần tiền dùng bồi thường tổn thất về tính mạng, thương tích được tính theo đơn giá nào?
 
 *Đáp án nháp của mô hình:* Số tiền bồi thường cho tổn thất liên quan đến tính mạng, thương tích và các tổn hại về sức khỏe của con người được tính theo đơn giá tương đương hai nghìn một trăm Frăng vàng cho mỗi tấn đăng ký dung tích toàn phần, còn lại dùng để bồi thường mất mát hoặc hư hỏng tài sản.
 
@@ -3037,7 +3039,7 @@ Câu hỏi: Với tàu biển, khi xảy ra tai nạn, khoản bồi thường c
 ## q696 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi một người tham dự hội nghị tuyển dụng công chức và có hai chức vụ khác nhau, thì sẽ được tính là bao nhiêu người trong danh sách triệu tập?
+Câu hỏi: Trong quy trình bổ nhiệm công chức lãnh đạo, quản lý, một người tham dự với hai chức vụ khác nhau thì được bỏ mấy phiếu và tính là mấy người triệu tập?
 
 *Đáp án nháp của mô hình:* Chỉ được tính là 01 người trong danh sách triệu tập
 
@@ -3051,7 +3053,7 @@ Câu hỏi: Khi một người tham dự hội nghị tuyển dụng công chứ
 ## q697 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi có tranh chấp về việc bổ nhiệm công chức giữa đơn vị hiện tại và đơn vị dự kiến, thì cần làm gì tiếp theo?
+Câu hỏi: Khi bổ nhiệm công chức, nếu nhân sự đủ tiêu chuẩn nhưng nơi đang công tác, nơi dự kiến bổ nhiệm hoặc chính nhân sự còn ý kiến khác nhau thì xử lý thế nào?
 
 *Đáp án nháp của mô hình:* Cơ quan tham mưu về tổ chức, cán bộ phải báo cáo đầy đủ các ý kiến và trình lên cấp có thẩm quyền xem xét, quyết định.
 
@@ -3064,7 +3066,7 @@ Câu hỏi: Khi có tranh chấp về việc bổ nhiệm công chức giữa đ
 ## q698 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Khi xảy ra sự cố trong vận chuyển hàng hóa, người gửi hàng hoặc người nhận hàng cần biết cách xác định giá trị hàng hóa để bồi thường, thì căn cứ vào yếu tố nào?
+Câu hỏi: Khi bồi thường hàng hóa vận chuyển bằng đường biển bị mất mát, hư hỏng, giá trị hàng hóa được xác định căn cứ vào đâu?
 
 *Đáp án nháp của mô hình:* Giá trị hàng hóa được xác định theo giá giao dịch thương mại tại nơi và thời điểm dỡ hàng như đã thỏa thuận trong hợp đồng, nếu không xác định được thì dùng giá thị trường làm căn cứ.
 
@@ -3104,7 +3106,7 @@ Câu hỏi: Nếu sau khi sắp xếp, xử lý vẫn còn thiếu xe ô tô chu
 ## q701 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: GIỮ
-Câu hỏi: Có nên khuyến khích phát triển vận tải công cộng và hạn chế các phương tiện tiêu tốn nhiên liệu nhiều tại Việt Nam không?
+Câu hỏi: Trong lĩnh vực vận tải, Bộ Xây dựng giao đơn vị chức năng tham mưu những cơ chế, chính sách gì về vận tải công cộng và tiết kiệm nhiên liệu?
 
 *Đáp án nháp của mô hình:* Có, nên khuyến khích phát triển vận tải công cộng và thực hiện các biện pháp điều tiết nhu cầu vận tải giữa các phương thức, đồng thời hạn chế sử dụng phương tiện có năng lực thông qua thấp và tiêu tốn nhiều nhiên liệu, để thúc đẩy phát triển phương thức vận tải tiết kiệm năng lượng.
 
@@ -3144,7 +3146,7 @@ Câu hỏi: Nếu không đồng ý với quyết định giải quyết của c
 ## q704 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu người dân khiếu nại về một vụ việc thì trong bao lâu Viện kiểm sát phải xem xét và giải quyết?
+Câu hỏi: Trong tố tụng hình sự, Viện trưởng Viện kiểm sát cấp trên trực tiếp phải giải quyết khiếu nại trong thời hạn bao lâu kể từ khi nhận được?
 
 *Đáp án nháp của mô hình:* Trong vòng 7 ngày kể từ ngày nhận được khiếu nại
 
@@ -3197,7 +3199,7 @@ Câu hỏi: Khi xem xét bổ nhiệm công chức, cần làm gì để đánh 
 ## q708 · don_vi_dai · trung_lap · TRUNG LẬP
 
 Trạng thái: DỰ PHÒNG
-Câu hỏi: Nếu một cá nhân hoặc tổ chức nộp hồ sơ cấp lại hoặc chuyển đổi giấy chứng nhận quyền sử dụng đất, giấy chứng nhận quyền sở hữu nhà ở và tài sản gắn liền với đất, nhưng nộp tại cơ quan không phải là cơ quan cấp giấy chứng nhận, thì cơ quan đó phải làm gì?
+Câu hỏi: Khi tổ chức, cá nhân nộp hồ sơ cấp lại, chuyển đổi giấy chứng nhận khả năng chuyên môn, chứng chỉ chuyên môn tại cơ quan không phải nơi đã cấp thì cơ quan tiếp nhận phải làm gì?
 
 *Đáp án nháp của mô hình:* Cơ quan tiếp nhận hồ sơ phải có văn bản gửi đến cơ quan đã cấp giấy chứng nhận hoặc cơ quan có thẩm quyền cấp giấy chứng nhận để xác minh.
 

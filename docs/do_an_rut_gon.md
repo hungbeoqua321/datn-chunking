@@ -218,7 +218,45 @@ Lỗi 3 mới **giảm**, chưa hết: mô hình 4B vẫn tự đặt số Đi�
 của mô hình sinh, không phải của cách chia.
 
 **Lưu ý trung thực:** cấu hình được chọn trên chính các câu dùng để đo. Bộ đơn vị dài chỉ có 21 câu và nhóm
-không Điều chỉ có 15 câu, nên khoảng tin cậy rộng.
+không Điều chỉ có 15 câu, nên khoảng tin cậy rộng. Mục 5.5 kiểm lại trên bộ câu mới.
+
+### 5.5 Kiểm lại trên bộ câu hỏi độc lập (170 câu mới)
+
+**Bộ câu hỏi:**
+- 170 câu mới, cùng kho 80 văn bản. Câu hỏi chạm tới 66 văn bản, bộ chính chỉ chạm 42.
+- Không đoạn đáp án nào chồng lên bộ chính hay bộ chunk con.
+- Sáu nhóm: đơn giản 50, quy tắc kèm ngoại lệ 25, dẫn chiếu 19, Điều dài 25, không chia Điều 21, đơn vị dài 30.
+
+**Cách tạo:**
+- Dùng lại bộ chọn gold và bộ viết câu hỏi của bước 4 (`eval/bo_kiem_tra.py`), seed 2027.
+- **Người duyệt là AI (Claude), không phải người.** Bộ chính 110 câu do người duyệt.
+  - Từ 208 câu nháp: giữ 79, viết lại 117, xoá 19.
+  - Lý do từng câu nằm trong `eval/kiem_tra_doc_lap/duyet_ai.json`.
+
+Mã chạy: `thuc_nghiem/kiem_tra_doc_lap.py`. Kết quả: `thuc_nghiem/ket_qua/kiem_tra_*.csv`.
+
+**Trích dẫn đúng** (hiệu so với B; trong ngoặc là khoảng tin cậy 95%)
+
+| | B | KS·P1 | KS·P1N |
+|---|---:|---:|---:|
+| **170 câu** | 0,582 | 0,588 (+0,006 [−0,029; +0,041]) | **0,606 (+0,024 [−0,018; +0,065])** |
+| Đơn vị dài (30) | 0,567 | 0,667 | 0,667 (+0,100 [−0,067; +0,267]) |
+| Không chia Điều (21) | 0 | 0,048 | **0,190 (+0,190 [+0,048; +0,381])** |
+| Dẫn chiếu (19) | 0,211 | 0,105 | 0,105 (−0,105 [−0,263; 0]) |
+| Điều dài (25) | 0,840 | 0,800 | 0,800 |
+| Đơn giản (50), ngoại lệ (25) | 0,740 / 0,800 | như B | như B |
+
+Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị dài 0,533 → 0,652.
+
+**Đọc kết quả:**
+- **Giữ được.** Sửa văn bản không chia Điều (KS + nhãn N) là thay đổi duy nhất có khoảng tin cậy không chứa 0
+  trên câu mới (0 → 0,190). P10 cho đơn vị dài vẫn tăng cùng chiều (+0,100 trích dẫn, +0,119 MRR) nhưng 30 câu
+  chưa đủ để loại 0.
+- **Không giữ được.** Lời nhắc P1 trên bộ chính cho +0,064, trên câu mới chỉ +0,006. Ở nhóm dẫn chiếu, P1 còn
+  làm giảm. Có thể do quy tắc "không tự đặt số Điều" khiến mô hình bỏ trích Điều được dẫn tới (chưa kiểm). Mức tăng tổng từ +0,064
+  (bộ chính) còn **+0,024, chưa kết luận** trên câu mới. Đúng như lưu ý ở 5.3: con số chọn trên bộ đo có phần lạc quan.
+- **Kết luận sửa lại:** cải tiến đáng tin là **chia đúng chỗ B yếu**: đơn vị dài bằng P10, văn bản không chia Điều
+  bằng gom câu kèm nhãn nguồn. Không nên coi P1 là cải tiến.
 
 ## 6. Hạn chế
 
