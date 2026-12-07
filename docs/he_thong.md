@@ -64,7 +64,7 @@
 |---|---|---|
 | Nhúng (chunk, câu hỏi, cụm câu của D/P) | **halong_embedding** [33]: tinh chỉnh từ multilingual-e5-base (XLM-RoBERTa), cho tiếng Việt | 768 chiều, mean pooling, chuẩn hoá L2, **tối đa 512 token**; không tiền tố "query:/passage:" |
 | Sinh câu trả lời | **Qwen3-4B-Instruct-2507**, lượng tử Q4_0 (GGUF) | Chạy bằng llama.cpp `llama-server` [35]; n_ctx 4.096; nhiệt độ 0; seed 42; tối đa 384 token trả lời; không cache prompt |
-| (Thử thêm) | Qwen3-8B Q4_K_M; 4B Q4_K_M | Không tốt hơn 4B Q4_0 (Bảng 4.11) |
+| (Thử thêm) | Qwen3-8B Q4_K_M; 4B Q4_K_M | Không tốt hơn 4B Q4_0 (Bảng 4.14 của quyển) |
 
 Phần cứng thực nghiệm: RTX 2050 4 GB (toàn bộ 37 lớp của 4B lên GPU), khoảng 4,2 giây một câu.
 Bản triển khai: VPS CPU, `deploy/datn-llm.service` và `deploy/datn-web.service` (FastAPI, `web/app.py`).

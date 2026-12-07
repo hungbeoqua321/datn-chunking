@@ -79,9 +79,9 @@ pháp lý (số hiệu, Điều, khoản).
 | # | Chỗ yếu (của [23] hoặc B) | Cải tiến | Bộ chính | Bộ 170 câu mới | Kết luận |
 |---|---|---|---|---|---|
 | 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Điều dài chiếm hết 1.200 từ ngữ cảnh, nhãn khoản chìm trong khối chữ | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | Chưa đo B+ | **Giữ** (bộ chính) |
-| 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% mảnh cắt ngang câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] | **Cùng chiều**, chưa đủ câu để loại 0 |
-| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** | **Giữ** trên câu mới |
-| — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041]; nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
+| 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% mảnh cắt ngang câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] (đo cùng P1) | **Cùng chiều**, chưa đủ câu để loại 0 |
+| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** (đo cùng P1) | **Giữ** trên câu mới |
+| — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041] (KS·P1 so với B); nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
 | — | Muốn "giữ nguyên Điều" | Nâng ngưỡng tách lên 400–500 từ (X450) | MRR +0,068 nhưng trích dẫn 0,518 < B | — | **Loại**: vượt 512 token của mô hình nhúng, ngữ cảnh ít ứng viên |
 
 **Tổng trên 170 câu mới:** B 0,582 → KS·P1N 0,606, +0,024 [−0,018; +0,065], chưa kết luận. Phần lớn câu
@@ -224,7 +224,7 @@ nhưng giảm trên đơn vị dài.
 **Cấu hình tốt nhất: KS·P1N**
 - Chunk: ngưỡng 350 từ; đơn vị còn dài thì P10; văn bản không chia Điều thì gom câu ≤ 100 từ.
 - Lời nhắc P1, có nhãn nguồn N.
-- Đây là biến thể duy nhất hơn B có khoảng tin cậy không chứa 0 trên **cả hai** bộ:
+- Chỉ KS·P1 và KS·P1N hơn B với khoảng tin cậy không chứa 0 trên **cả hai** bộ. Số của KS·P1N:
   - 110 câu: 0,536 → 0,600;
   - 21 câu đơn vị dài: 0,238 → 0,524.
 - Số Điều tự đặt giảm từ 14 xuống 8.
@@ -240,7 +240,7 @@ Cấu hình được chọn theo trích dẫn, vì đó là mục tiêu của b�
 | # | Lỗi | Bằng chứng | Khắc phục | Sau khắc phục |
 |---|---|---|---|---|
 | 1 | Lúc sinh mở rộng lên cả Điều cha: Điều dài chiếm hết ngân sách ngữ cảnh, nhãn khoản chìm trong khối chữ | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
-| 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% mảnh cắt ngang câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,524 |
+| 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% mảnh cắt ngang câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,429 (0,524 khi ghép P1) |
 | 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều | Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15; 8/15 câu chép đúng "Điều 5 khoản 2" trong ví dụ của lời nhắc | Gom câu ≤ 100 từ (KS) + quy tắc P1 + nhãn N | MRR nhóm 0,652 → 0,875; trích dẫn 0 → 2/15 |
 | 4 | Nâng ngưỡng để "giữ nguyên Điều" vượt giới hạn 512 token của mô hình nhúng, và làm ngữ cảnh ít ứng viên hơn | X450: MRR tăng nhưng trích dẫn giảm | Giữ ngưỡng 350 | — |
 
@@ -260,7 +260,7 @@ không Điều chỉ có 15 câu, nên khoảng tin cậy rộng. Mục 5.5 ki�
 **Cách tạo:**
 - Dùng lại bộ chọn gold và bộ viết câu hỏi của bước 4 (`eval/bo_kiem_tra.py`), seed 2027.
 - **Người duyệt là AI (Claude), không phải người.** Bộ chính 110 câu do người duyệt.
-  - Từ 208 câu nháp: giữ 79, viết lại 117, xoá 19.
+  - Từ 208 câu nháp: giữ nguyên 77, viết lại 112, xoá 19; dùng 170 câu, 19 câu để dự phòng.
   - Lý do từng câu nằm trong `eval/kiem_tra_doc_lap/duyet_ai.json`.
 
 Mã chạy: `thuc_nghiem/kiem_tra_doc_lap.py`. Kết quả: `thuc_nghiem/ket_qua/kiem_tra_*.csv`.
@@ -286,7 +286,8 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
   làm giảm. Có thể do quy tắc "không tự đặt số Điều" khiến mô hình bỏ trích Điều được dẫn tới (chưa kiểm). Mức tăng tổng từ +0,064
   (bộ chính) còn **+0,024, chưa kết luận** trên câu mới. Đúng như lưu ý ở 5.3: con số chọn trên bộ đo có phần lạc quan.
 - **Kết luận sửa lại:** cải tiến đáng tin là **chia đúng chỗ B yếu**: đơn vị dài bằng P10, văn bản không chia Điều
-  bằng gom câu kèm nhãn nguồn. Không nên coi P1 là cải tiến.
+  bằng gom câu kèm nhãn nguồn. Không nên coi P1 là cải tiến. Trên câu mới chỉ sinh B, KS·P1 và KS·P1N, nên đóng góp
+  riêng của P10 hay của KS + N ở tầng trích dẫn chưa tách được khỏi P1.
 
 ## 6. Hạn chế
 
