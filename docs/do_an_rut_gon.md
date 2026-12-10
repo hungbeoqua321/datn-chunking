@@ -253,7 +253,7 @@ không Điều chỉ có 15 câu, nên khoảng tin cậy rộng. Mục 5.5 ki�
 ### 5.5 Kiểm lại trên bộ câu hỏi độc lập (170 câu mới)
 
 **Bộ câu hỏi:**
-- 170 câu mới, cùng kho 80 văn bản. Câu hỏi chạm tới 66 văn bản, bộ chính chỉ chạm 42.
+- 170 câu mới, cùng kho 80 văn bản. Câu hỏi chạm tới 61 văn bản, bộ chính chỉ chạm 42.
 - Không đoạn đáp án nào chồng lên bộ chính hay bộ chunk con.
 - Sáu nhóm: đơn giản 50, quy tắc kèm ngoại lệ 25, dẫn chiếu 19, Điều dài 25, không chia Điều 21, đơn vị dài 30.
 
