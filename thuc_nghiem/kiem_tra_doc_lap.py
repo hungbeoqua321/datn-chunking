@@ -21,7 +21,7 @@ from thuc_nghiem import sinh_tong as st
 
 CAU_HOI = ch.GOC / "eval/kiem_tra_doc_lap/questions.jsonl"
 TRUY_HOI = {"B": "T350W", "KS": "KS"}
-BIEN = ["B·goc", "KS·P1", "KS·P1N"]
+BIEN = ["B·goc", "KS·P1", "KS·P1N", "KS·N"]
 RA = st.RA
 st.TRA_LOI = RA / "kiem_tra_sinh.jsonl"
 

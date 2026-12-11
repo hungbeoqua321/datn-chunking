@@ -1,10 +1,12 @@
-"""Các phép kiểm để trả lời phản biện (báo cáo mục 4.2, 4.3). Không thêm phương pháp mới: mọi chỉ mục đã có sẵn.
+"""Các phép kiểm để trả lời phản biện (báo cáo mục 4.2, 4.3). Không thêm phương pháp mới: chỉ dựng thêm bản gắn nhãn của C, D.
 
-    python -m thuc_nghiem.phan_bien sinh      # 220 lượt sinh, cần llama-server (tools/chay-llm-gpu.sh)
+    python -m thuc_nghiem.phan_bien chuan_bi  # dựng + nhúng C_H_s0, D_H_s0 (gắn nhãn như A_H)
+    python -m thuc_nghiem.phan_bien sinh      # 660 lượt sinh, cần llama-server (tools/chay-llm-gpu.sh)
     python -m thuc_nghiem.phan_bien cham      # → ket_qua/phan_bien_nhan.csv
     python -m thuc_nghiem.phan_bien do_nhay   # → ket_qua/phan_bien_do_nhay.csv
 
-`sinh`/`cham` — tách ranh giới khỏi nhãn ở tầng trích dẫn: A gắn nhãn (A_H_s0) và B bỏ nhãn (Btru_s0) so với A, B.
+`sinh`/`cham` — tách ranh giới khỏi nhãn ở tầng trích dẫn: A gắn nhãn (A_H_s0) và B bỏ nhãn (Btru_s0) so với A, B;
+C, D trần và C, D gắn nhãn so với B.
 `do_nhay` — Recall@5 khi đổi ngưỡng phủ τ và khi dời điểm bắt đầu cửa sổ của A (A_s1..A_s3).
 """
 import argparse
@@ -16,11 +18,39 @@ from thuc_nghiem import sinh_tong as st
 
 RA = ch.GOC / "thuc_nghiem" / "ket_qua"
 TRA_LOI = RA / "phan_bien_nhan.jsonl"
-BIEN = {"AH·goc": "A gắn nhãn", "BT·goc": "B bỏ nhãn"}
+BIEN = {"AH·goc": "A gắn nhãn", "BT·goc": "B bỏ nhãn", "C·goc": "C", "CH·goc": "C gắn nhãn",
+        "D·goc": "D", "DH·goc": "D gắn nhãn"}
+
+
+def chuan_bi() -> None:
+    """C_H, D_H: ranh giới của C, D + đúng tiền tố mà A_H dùng (Điều chứa từ đầu tiên của chunk)."""
+    from chunking import structural as s
+    from chunking.base import nap_van_ban
+    from rag import chi_muc
+    docs = {d.doc_id: d for d in nap_van_ban()}
+    khoi = {i: s.phan_tich(d.text) for i, d in docs.items()}
+
+    def nhan(doc_id: str, vt: int) -> str:
+        k = next((x for x in khoi[doc_id] if x.start <= vt < x.end), None)
+        return s.tien_to_khoi(docs[doc_id], k) if k else s.tien_to_van_ban(docs[doc_id])
+
+    for c in map(json.loads, open(ch.CHUNKS / "A_H_s0.jsonl")):   # kiểm: quy tắc nhãn trùng khít A_H
+        if c["n_words"]:
+            assert c["tien_to"] == nhan(c["doc_id"], c["start"]), c["chunk_id"]
+    for m in ("C", "D"):
+        ra = []
+        for c in map(json.loads, open(ch.CHUNKS / f"{m}_s0.jsonl")):
+            assert not c["tien_to"]
+            c["tien_to"] = nhan(c["doc_id"], c["start"])
+            c["text"] = c["tien_to"] + "\n" + c["text"]
+            c["method"], c["chunk_id"] = f"{m}_H", c["chunk_id"].replace(f"{m}:", f"{m}_H:", 1)
+            ra.append(json.dumps(c, ensure_ascii=False))
+        (ch.CHUNKS / f"{m}_H_s0.jsonl").write_text("\n".join(ra) + "\n")
+        chi_muc.dung(f"{m}_H_s0")
 
 
 def sinh() -> None:
-    st.CHUNK = {"AH": "A_H", "BT": "Btru"}
+    st.CHUNK = {"AH": "A_H", "BT": "Btru", "C": "C", "CH": "C_H", "D": "D", "DH": "D_H"}
     st.TRA_LOI = TRA_LOI
     goc = st._cau_hoi
     st._cau_hoi = lambda: [x for x in goc() if x["bo"] == "chinh"]
@@ -57,7 +87,7 @@ def cham() -> None:
     from eval import cham as cb, cham_trich_dan as ct
     from eval.chay_truy_hoi import _td_cho
     vb, sh, dv, cap = _chuan()
-    ct.nap_so_hieu_chunk(["A_s0", "A_H_s0", "Btru_s0", "B_s0"])
+    ct.nap_so_hieu_chunk(["A_s0", "A_H_s0", "Btru_s0", "B_s0", "C_s0", "C_H_s0", "D_s0", "D_H_s0"])
     Q = _cau_hoi()
     loai = {q["qid"]: q["loai"] for q in Q}
     S = {}
@@ -71,7 +101,9 @@ def cham() -> None:
                 S.setdefault((r["pp"], m), {})[r["qid"]] = r[f"{m}_toan_phan"]
     dong = []
     for m in ("dieu", "khoan"):
-        for a, b in (("A", "A gắn nhãn"), ("A", "B bỏ nhãn"), ("A gắn nhãn", "B"), ("B bỏ nhãn", "B"), ("A", "B")):
+        for a, b in (("A", "A gắn nhãn"), ("A", "B bỏ nhãn"), ("A gắn nhãn", "B"), ("B bỏ nhãn", "B"), ("A", "B"),
+                     ("C", "B"), ("C gắn nhãn", "B"), ("C", "C gắn nhãn"),
+                     ("D", "B"), ("D gắn nhãn", "B"), ("D", "D gắn nhãn")):
             x, y = ([S[p, m][q["qid"]] for q in Q] for p in (a, b))
             h, lo, hi = cb.bootstrap_hieu(x, y, nhom=[loai[q["qid"]] for q in Q])
             dong.append({"muc": m, "tu": a, "sang": b, "tu_diem": round(sum(x) / len(x), 4),
@@ -110,5 +142,5 @@ def do_nhay() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("buoc", choices=("sinh", "cham", "do_nhay"))
-    {"sinh": sinh, "cham": cham, "do_nhay": do_nhay}[ap.parse_args().buoc]()
+    ap.add_argument("buoc", choices=("chuan_bi", "sinh", "cham", "do_nhay"))
+    {"chuan_bi": chuan_bi, "sinh": sinh, "cham": cham, "do_nhay": do_nhay}[ap.parse_args().buoc]()
