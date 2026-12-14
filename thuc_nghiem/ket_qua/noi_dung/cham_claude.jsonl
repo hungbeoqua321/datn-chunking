@@ -1,0 +1,680 @@
+{"id": "g001", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g005", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ Thông tin và Truyền thông chủ trì."}
+{"id": "g009", "dung": 0, "du": 0, "ly_do": "Sai: gold yêu cầu đăng ký theo khoản 1, trả lời nêu cổng khác."}
+{"id": "g013", "dung": 2, "du": 2, "ly_do": "Đúng 65% trái phiếu cùng loại đang lưu hành."}
+{"id": "g017", "dung": 2, "du": 2, "ly_do": "Đúng ít nhất 01 năm (đủ 12 tháng)."}
+{"id": "g021", "dung": 1, "du": 1, "ly_do": "Phần xử lý gian lận đúng; danh mục hồ sơ sai so với gold."}
+{"id": "g025", "dung": 2, "du": 2, "ly_do": "Đúng: không phải phê duyệt lại."}
+{"id": "g029", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc."}
+{"id": "g033", "dung": 2, "du": 2, "ly_do": "Đúng phạt tù 07 đến 15 năm."}
+{"id": "g037", "dung": 2, "du": 2, "ly_do": "Đủ văn bản gửi tổ chức và công bố công khai."}
+{"id": "g041", "dung": 2, "du": 2, "ly_do": "Đúng: không hàm ý xác nhận, đảm bảo."}
+{"id": "g045", "dung": 2, "du": 2, "ly_do": "Liệt kê đúng, đủ các bộ, ngành và phái viên."}
+{"id": "g049", "dung": 1, "du": 1, "ly_do": "Thiếu giá giao dịch thương mại; phương án dự phòng sai so với gold."}
+{"id": "g053", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g057", "dung": 2, "du": 2, "ly_do": "Đúng: giao, điều chuyển, mua mới."}
+{"id": "g061", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g065", "dung": 2, "du": 2, "ly_do": "Đúng: thông báo bằng văn bản cơ quan văn hóa cấp tỉnh."}
+{"id": "g069", "dung": 2, "du": 2, "ly_do": "Nêu đúng điều kiện khu vực I và II."}
+{"id": "g073", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc."}
+{"id": "g077", "dung": 2, "du": 2, "ly_do": "Đúng: không ảnh hưởng quyền lợi, người đại diện chịu trách nhiệm."}
+{"id": "g081", "dung": 1, "du": 1, "ly_do": "Dẫn Điều 33 đúng nhưng diễn giải sai thành thủ tục, không nêu trường hợp."}
+{"id": "g085", "dung": 1, "du": 1, "ly_do": "Thiếu giá giao dịch thương mại; thêm nội dung lệch gold."}
+{"id": "g089", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g093", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc."}
+{"id": "g097", "dung": 2, "du": 2, "ly_do": "Đúng: thông báo qua Cổng thông tin điện tử."}
+{"id": "g101", "dung": 2, "du": 2, "ly_do": "Đúng: gắn thiết bị chuyên dùng dành riêng cho các hoạt động."}
+{"id": "g105", "dung": 1, "du": 1, "ly_do": "Có báo cáo Bộ Tài chính nhưng thiếu trình Thủ tướng xem xét, xử lý."}
+{"id": "g109", "dung": 2, "du": 2, "ly_do": "Đúng: phải tuân thủ quy định, hướng dẫn của UNESCO."}
+{"id": "g113", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g117", "dung": 2, "du": 2, "ly_do": "Đúng: chỉ cần đơn theo Mẫu số 10."}
+{"id": "g121", "dung": 2, "du": 2, "ly_do": "Nội dung công bố và thông báo đúng gold."}
+{"id": "g125", "dung": 2, "du": 2, "ly_do": "Đúng tối thiểu 10 năm, có ngoại lệ."}
+{"id": "g129", "dung": 1, "du": 1, "ly_do": "Kết luận 'không được' sai; gold là trường hợp được bán thấp hơn giá thị trường."}
+{"id": "g133", "dung": 2, "du": 2, "ly_do": "Đúng: chỉ cần đơn theo Mẫu số 10."}
+{"id": "g137", "dung": 1, "du": 1, "ly_do": "Dẫn Điều 33 đúng nhưng diễn giải sai thành thủ tục, không nêu trường hợp."}
+{"id": "g141", "dung": 2, "du": 2, "ly_do": "Liệt kê đúng, đủ các bộ, ngành và phái viên."}
+{"id": "g145", "dung": 1, "du": 2, "ly_do": "Đủ tài liệu gold nhưng thêm yêu cầu biệt tích sáu tháng không đúng."}
+{"id": "g149", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g153", "dung": 2, "du": 2, "ly_do": "Trả lời đúng cả ba ý hỏi."}
+{"id": "g157", "dung": 2, "du": 2, "ly_do": "Đúng: không phải chịu trách nhiệm."}
+{"id": "g161", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g165", "dung": 2, "du": 2, "ly_do": "Trích đúng nguyên văn gold."}
+{"id": "g169", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm kết thúc từng lần bán."}
+{"id": "g173", "dung": 2, "du": 2, "ly_do": "Đúng chậm nhất 01 ngày làm việc."}
+{"id": "g177", "dung": 2, "du": 1, "ly_do": "Đúng không bỏ phiếu nhưng thiếu ngoại lệ thuộc thành phần bỏ phiếu."}
+{"id": "g181", "dung": 2, "du": 1, "ly_do": "Nêu nhiệm vụ riêng; không nêu nội dung nhiệm vụ chung Điều 4."}
+{"id": "g185", "dung": 2, "du": 2, "ly_do": "Đúng không vượt quá 11% vốn điều lệ."}
+{"id": "g189", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành nộp đầy đủ hồ sơ."}
+{"id": "g193", "dung": 2, "du": 2, "ly_do": "Trả lời đúng cả ba ý hỏi."}
+{"id": "g197", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g201", "dung": 0, "du": 0, "ly_do": "Sai: nêu thông báo trước 30 ngày; không trả lời thời điểm nộp giấy."}
+{"id": "g205", "dung": 2, "du": 1, "ly_do": "Đúng ưu đãi chính nhưng thiếu quyền, nghĩa vụ theo Điều 51, 52."}
+{"id": "g209", "dung": 2, "du": 2, "ly_do": "Đúng: thời hiệu tính lại từ ngày phạm tội mới."}
+{"id": "g213", "dung": 2, "du": 2, "ly_do": "Đúng: đăng ký theo khoản 1 Điều này."}
+{"id": "g217", "dung": 2, "du": 2, "ly_do": "Đúng cả báo cáo UBND xã và chia tài sản."}
+{"id": "g221", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g225", "dung": 0, "du": 0, "ly_do": "Sai: nêu thông báo tiếp nhận 15 phút thay vì 01 ngày làm việc."}
+{"id": "g229", "dung": 2, "du": 2, "ly_do": "Đúng, đủ các tài liệu cần cung cấp."}
+{"id": "g233", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g237", "dung": 2, "du": 2, "ly_do": "Đúng phần mềm và cách gửi hồ sơ."}
+{"id": "g241", "dung": 2, "du": 1, "ly_do": "Đúng Thống đốc và 90 ngày; thiếu ngoại lệ khoản 5 Điều 166."}
+{"id": "g245", "dung": 2, "du": 2, "ly_do": "Đúng: trở về đơn vị cũ công tác."}
+{"id": "g249", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g253", "dung": 2, "du": 1, "ly_do": "Đúng quy ước nội bộ; thiếu việc địa phương bảo đảm kinh phí."}
+{"id": "g257", "dung": 2, "du": 1, "ly_do": "Nêu nhiệm vụ riêng; không nêu nội dung nhiệm vụ chung Điều 4."}
+{"id": "g261", "dung": 1, "du": 0, "ly_do": "Nêu nội dung khác, không có rà soát quy trình, phương án phòng lũ."}
+{"id": "g265", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g269", "dung": 2, "du": 2, "ly_do": "Đúng, đủ cả hai ý."}
+{"id": "g273", "dung": 2, "du": 2, "ly_do": "Đúng gửi người mua và cơ quan thuế."}
+{"id": "g277", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g281", "dung": 2, "du": 2, "ly_do": "Đúng các cơ quan phối hợp."}
+{"id": "g285", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g289", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh."}
+{"id": "g293", "dung": 2, "du": 1, "ly_do": "Đúng là có thể, nhưng thiếu điều kiện thỏa thuận, chấp thuận, trách nhiệm."}
+{"id": "g297", "dung": 1, "du": 1, "ly_do": "Có ý chấp thuận nhưng gắn sai ngữ cảnh chuyển công tác."}
+{"id": "g301", "dung": 2, "du": 1, "ly_do": "Chỉ dẫn chiếu chung, không nêu cụ thể đơn theo Mẫu số 10."}
+{"id": "g305", "dung": 2, "du": 2, "ly_do": "Đúng người đứng đầu cơ quan, tổ chức, đơn vị."}
+{"id": "g309", "dung": 2, "du": 2, "ly_do": "Đúng phạt tù 07 đến 15 năm."}
+{"id": "g313", "dung": 2, "du": 2, "ly_do": "Đúng cắm mốc giới ngay, phân định ranh giới."}
+{"id": "g317", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g321", "dung": 2, "du": 1, "ly_do": "Đúng hai phần ba, ngang nhau theo Chủ tịch; thiếu quyết định theo đa số."}
+{"id": "g325", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g329", "dung": 2, "du": 2, "ly_do": "Đúng gần 386.000 ha."}
+{"id": "g333", "dung": 2, "du": 2, "ly_do": "Đúng Bộ trưởng, Chủ tịch UBND cấp tỉnh."}
+{"id": "g337", "dung": 2, "du": 2, "ly_do": "Đúng: báo cáo đủ ý kiến, trình cấp có thẩm quyền."}
+{"id": "g341", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm kết thúc từng lần bán."}
+{"id": "g345", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g349", "dung": 1, "du": 2, "ly_do": "Có ý gắn thiết bị chuyên dùng nhưng thêm yêu cầu kết cấu đặc biệt sai."}
+{"id": "g353", "dung": 1, "du": 1, "ly_do": "Thẩm quyền gần đúng; điều kiện cơ quan sử dụng nêu sai so với Điều 7."}
+{"id": "g357", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g361", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh."}
+{"id": "g365", "dung": 2, "du": 2, "ly_do": "Đúng xử lý theo pháp luật có liên quan."}
+{"id": "g369", "dung": 2, "du": 2, "ly_do": "Đúng theo nguyên tắc như các bước."}
+{"id": "g373", "dung": 0, "du": 0, "ly_do": "Kết luận không đủ căn cứ, lập luận sai; gold cho phép kiêm."}
+{"id": "g377", "dung": 2, "du": 2, "ly_do": "Đúng cả báo cáo UBND xã và chia tài sản."}
+{"id": "g381", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g385", "dung": 2, "du": 2, "ly_do": "Đúng: Thông tư 78/2020 hết hiệu lực."}
+{"id": "g389", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g393", "dung": 2, "du": 2, "ly_do": "Đúng hồ sơ và xử lý gian lận."}
+{"id": "g397", "dung": 2, "du": 2, "ly_do": "Đúng ngày dự án, hạng mục hoàn thành."}
+{"id": "g401", "dung": 2, "du": 2, "ly_do": "Đúng: người đứng đầu quyết định theo tính chất vị trí."}
+{"id": "g405", "dung": 2, "du": 2, "ly_do": "Đúng hai trường hợp giải thể và phá sản."}
+{"id": "g409", "dung": 2, "du": 2, "ly_do": "Đúng: nội dung pháp luật không cho phép ủy quyền."}
+{"id": "g413", "dung": 0, "du": 0, "ly_do": "Nêu nội dung khác, không phải tiêu chuẩn, chế độ, chuyên môn, nghiệp vụ."}
+{"id": "g417", "dung": 2, "du": 2, "ly_do": "Có ý chủ động lựa chọn hình thức quảng bá, đối tượng tham gia."}
+{"id": "g421", "dung": 1, "du": 1, "ly_do": "Nêu thời hạn 2-5 năm, thiếu trách nhiệm tiếp tục theo dõi, tính thời gian."}
+{"id": "g425", "dung": 2, "du": 2, "ly_do": "Đúng phối hợp Sở Tài chính."}
+{"id": "g429", "dung": 1, "du": 2, "ly_do": "Có tờ khai 08-MST nhưng thêm giấy tờ không có trong gold."}
+{"id": "g433", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g437", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g441", "dung": 2, "du": 2, "ly_do": "Đủ ba nội dung báo cáo."}
+{"id": "g445", "dung": 2, "du": 1, "ly_do": "Đúng bồi dưỡng; thiếu các nhiệm vụ khác của Liên đoàn như cấp Thẻ."}
+{"id": "g449", "dung": 2, "du": 2, "ly_do": "Đúng hai phần ba, đa số, Chủ tịch quyết định."}
+{"id": "g453", "dung": 1, "du": 2, "ly_do": "Đủ mục nhưng theo luật cũ, diễn đạt lệch (tập thể lao động, công đoàn)."}
+{"id": "g457", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc."}
+{"id": "g461", "dung": 2, "du": 2, "ly_do": "Có kiểm tra thực tế, ký biên bản và ký thỏa thuận."}
+{"id": "g465", "dung": 2, "du": 2, "ly_do": "Đúng các khoản không tính."}
+{"id": "g469", "dung": 1, "du": 1, "ly_do": "Bỏ bước 3 tính trên số người có mặt; khái quát sai."}
+{"id": "g473", "dung": 1, "du": 0, "ly_do": "Không nêu yêu cầu chấp thuận của cơ quan quản lý trực tiếp."}
+{"id": "g477", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g481", "dung": 1, "du": 1, "ly_do": "Ý một sai (nêu người kháng nghị); điều kiện phiên quân sự đúng."}
+{"id": "g485", "dung": 2, "du": 2, "ly_do": "Đúng: không chịu thuế GTGT."}
+{"id": "g489", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g493", "dung": 2, "du": 1, "ly_do": "Nêu nhiệm vụ riêng; không nêu nội dung nhiệm vụ chung Điều 4."}
+{"id": "g497", "dung": 2, "du": 2, "ly_do": "Đúng: giao, điều chuyển, mua mới."}
+{"id": "g501", "dung": 2, "du": 2, "ly_do": "Đúng, đủ căn cứ bản án và ngoại lệ."}
+{"id": "g505", "dung": 2, "du": 2, "ly_do": "Đúng Bộ Tài chính (Tổng cục Thuế)."}
+{"id": "g509", "dung": 2, "du": 2, "ly_do": "Trả lời đúng cả ba ý hỏi."}
+{"id": "g513", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g517", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g521", "dung": 2, "du": 1, "ly_do": "Có hóa đơn, chứng từ; thiếu yêu cầu bảng tổng hợp dự toán, chi phí thực tế."}
+{"id": "g525", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý."}
+{"id": "g529", "dung": 2, "du": 1, "ly_do": "Có nghiệm thu theo hợp đồng; thiếu yêu cầu bảng tổng hợp chi phí, hóa đơn."}
+{"id": "g533", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý."}
+{"id": "g537", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g541", "dung": 2, "du": 2, "ly_do": "Đúng: phải được cơ quan quản lý trực tiếp chấp thuận."}
+{"id": "g545", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh."}
+{"id": "g549", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm mở sổ và tính liên tục."}
+{"id": "g553", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g557", "dung": 1, "du": 1, "ly_do": "Thiếu giá giao dịch thương mại; phương án dự phòng lệch gold."}
+{"id": "g561", "dung": 2, "du": 2, "ly_do": "Đúng theo nguyên tắc như các bước."}
+{"id": "g565", "dung": 2, "du": 1, "ly_do": "Đúng cắm mốc ngay; thiếu nguyên tắc phân định ranh giới."}
+{"id": "g569", "dung": 2, "du": 1, "ly_do": "Đúng ưu đãi chính nhưng thiếu quyền, nghĩa vụ theo Điều 51, 52."}
+{"id": "g573", "dung": 2, "du": 2, "ly_do": "Trùng khớp định nghĩa gold."}
+{"id": "g577", "dung": 2, "du": 2, "ly_do": "Đúng pháp luật hàng không dân dụng và hàng hải."}
+{"id": "g581", "dung": 2, "du": 2, "ly_do": "Đúng thời gian qua trạm và giá phí từng lượt."}
+{"id": "g585", "dung": 2, "du": 2, "ly_do": "Trích đúng: không phải phê duyệt lại."}
+{"id": "g589", "dung": 0, "du": 0, "ly_do": "Chỉ nêu căn cứ, không có nội dung trả lời."}
+{"id": "g593", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh."}
+{"id": "g597", "dung": 2, "du": 1, "ly_do": "Đúng ưu đãi thu nhập...; thiếu khuyến khích tham gia và quyền theo Điều 51, 52."}
+{"id": "g601", "dung": 2, "du": 1, "ly_do": "Đúng dẫn chiếu khoản 2 Điều 37 nhưng không giải thích danh mục do Chính phủ ban hành."}
+{"id": "g605", "dung": 2, "du": 2, "ly_do": "Đúng nội dung sửa đổi điểm e."}
+{"id": "g609", "dung": 0, "du": 0, "ly_do": "Nêu nội dung bước khác, không trùng nội dung báo cáo trong gold."}
+{"id": "g613", "dung": 2, "du": 2, "ly_do": "Trùng khớp nội dung gold."}
+{"id": "g617", "dung": 1, "du": 2, "ly_do": "Gộp hai trường hợp độc lập thành điều kiện đồng thời."}
+{"id": "g621", "dung": 2, "du": 2, "ly_do": "Đúng mỗi năm 01 tháng, ít nhất 02 tháng."}
+{"id": "g625", "dung": 2, "du": 1, "ly_do": "Đúng nhiệm kỳ, bằng cấp; thiếu ngoại lệ Điều lệ quy định cao hơn."}
+{"id": "g629", "dung": 2, "du": 2, "ly_do": "Đúng: phải dịch sang tiếng Việt."}
+{"id": "g633", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc."}
+{"id": "g637", "dung": 2, "du": 2, "ly_do": "Đúng: phải làm thủ tục đến, rời cảng biển."}
+{"id": "g641", "dung": 2, "du": 2, "ly_do": "Liệt kê đủ bốn loại thư viện."}
+{"id": "g645", "dung": 2, "du": 1, "ly_do": "Đúng dẫn chiếu khoản 2 Điều 37 nhưng không giải thích danh mục do Chính phủ ban hành."}
+{"id": "g649", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g653", "dung": 1, "du": 1, "ly_do": "Thiếu nhiều nguồn tham khảo, thiếu UBND tỉnh; mô tả Bộ Xây dựng lệch."}
+{"id": "g657", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g661", "dung": 2, "du": 1, "ly_do": "Đúng Thống đốc và 90 ngày; thiếu ngoại lệ khoản 5 Điều 166."}
+{"id": "g665", "dung": 2, "du": 2, "ly_do": "Đúng ít nhất 01 năm (đủ 12 tháng)."}
+{"id": "g669", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng."}
+{"id": "g673", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có đáp án."}
+{"id": "g677", "dung": 2, "du": 2, "ly_do": "Đúng: nhiều người nếu quyền lợi không đối lập."}
+{"id": "g002", "dung": 2, "du": 2, "ly_do": "Nêu đúng lộ trình, tiến độ, đánh giá rút kinh nghiệm"}
+{"id": "g006", "dung": 2, "du": 2, "ly_do": "Đúng 01 phiếu, 01 người triệu tập"}
+{"id": "g010", "dung": 2, "du": 2, "ly_do": "Đủ các đơn vị và bốn điều kiện"}
+{"id": "g014", "dung": 2, "du": 2, "ly_do": "Đúng văn bản thông báo và công bố công khai"}
+{"id": "g018", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g022", "dung": 2, "du": 1, "ly_do": "Thiếu phương án ý kiến pháp lý công ty tư vấn luật quốc tế"}
+{"id": "g026", "dung": 2, "du": 2, "ly_do": "Đúng, có cả ngoại lệ"}
+{"id": "g030", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc"}
+{"id": "g034", "dung": 2, "du": 2, "ly_do": "Đúng người đứng đầu quyết định"}
+{"id": "g038", "dung": 2, "du": 2, "ly_do": "Đúng nội dung biên bản và Điều 178"}
+{"id": "g042", "dung": 2, "du": 2, "ly_do": "Trích đúng phương thức khác do Bộ Công Thương thông báo"}
+{"id": "g046", "dung": 2, "du": 2, "ly_do": "Nêu đúng gắn thiết bị chuyên dùng, thêm chi tiết không mâu thuẫn"}
+{"id": "g050", "dung": 2, "du": 2, "ly_do": "Đúng nghệ thuật, thể dục, thể thao"}
+{"id": "g054", "dung": 2, "du": 2, "ly_do": "Đúng, có ngoại lệ"}
+{"id": "g058", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý và ngoại lệ"}
+{"id": "g062", "dung": 2, "du": 2, "ly_do": "Đủ bốn loại thư viện"}
+{"id": "g066", "dung": 2, "du": 2, "ly_do": "Đúng không thể hiện thuế GTGT"}
+{"id": "g070", "dung": 1, "du": 1, "ly_do": "Thẩm quyền đúng; điều kiện cơ quan sử dụng sai (biên chế, con dấu, tài khoản)"}
+{"id": "g074", "dung": 0, "du": 0, "ly_do": "Sai: gold nói Chủ tịch HĐTV có thể kiêm Giám đốc"}
+{"id": "g078", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm kết thúc từng lần bán"}
+{"id": "g082", "dung": 0, "du": 0, "ly_do": "Không nêu tuân thủ quy định, hướng dẫn UNESCO; nội dung khác gold"}
+{"id": "g086", "dung": 2, "du": 1, "ly_do": "Đúng theo thỏa thuận, thiếu nguyên tắc chấp thuận, công bố, trách nhiệm"}
+{"id": "g090", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không nêu nội dung giá thị trường quốc tế"}
+{"id": "g094", "dung": 2, "du": 2, "ly_do": "Đúng ít nhất 01 thành viên được đào tạo"}
+{"id": "g098", "dung": 2, "du": 2, "ly_do": "Đủ các cơ chế, chính sách"}
+{"id": "g102", "dung": 2, "du": 2, "ly_do": "Đủ các nội dung báo cáo"}
+{"id": "g106", "dung": 1, "du": 1, "ly_do": "Nêu nội dung công bố của trường hợp chuyển địa điểm, không theo khoản 3 Điều 4"}
+{"id": "g110", "dung": 2, "du": 2, "ly_do": "Có kiểm tra thực tế, biên bản đạt thì ký thỏa thuận"}
+{"id": "g114", "dung": 1, "du": 2, "ly_do": "Đúng đa số dự họp; thêm quy tắc phiếu ngang nhau bịa"}
+{"id": "g118", "dung": 2, "du": 2, "ly_do": "Đúng một chứng từ"}
+{"id": "g122", "dung": 1, "du": 1, "ly_do": "Phần thẩm quyền sai (nêu người kháng nghị), thiếu quân khu; phần điều kiện đúng"}
+{"id": "g126", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g130", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g134", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh"}
+{"id": "g138", "dung": 2, "du": 2, "ly_do": "Đúng định nghĩa"}
+{"id": "g142", "dung": 1, "du": 1, "ly_do": "Thiếu thời hạn 03 ngày, gán 15 ngày sai ngữ cảnh"}
+{"id": "g146", "dung": 2, "du": 2, "ly_do": "Đúng không bao gồm, dẫn đúng nội dung"}
+{"id": "g150", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành"}
+{"id": "g154", "dung": 2, "du": 2, "ly_do": "Đúng hết hiệu lực"}
+{"id": "g158", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g162", "dung": 2, "du": 2, "ly_do": "Đúng được thuê"}
+{"id": "g166", "dung": 2, "du": 2, "ly_do": "Đúng Bộ Tài chính (Tổng cục Thuế)"}
+{"id": "g170", "dung": 2, "du": 2, "ly_do": "Đúng một chứng từ"}
+{"id": "g174", "dung": 1, "du": 0, "ly_do": "Không nêu công bố lãi suất thực tế chậm nhất 01 ngày làm việc"}
+{"id": "g178", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm cập nhật"}
+{"id": "g182", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng"}
+{"id": "g186", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có đáp án bảng kê theo nhóm thuế suất"}
+{"id": "g190", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu 03 ngày làm việc"}
+{"id": "g194", "dung": 2, "du": 2, "ly_do": "Đúng xử lý theo pháp luật liên quan"}
+{"id": "g198", "dung": 2, "du": 2, "ly_do": "Đúng phối hợp theo dõi, kiểm tra"}
+{"id": "g202", "dung": 1, "du": 2, "ly_do": "Đúng đa số dự họp; thêm quy tắc phiếu ngang nhau bịa"}
+{"id": "g206", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g210", "dung": 2, "du": 2, "ly_do": "Đúng nhiều người nếu không đối lập"}
+{"id": "g214", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g218", "dung": 2, "du": 2, "ly_do": "Đúng phân loại hoàn trước, kiểm tra trước"}
+{"id": "g222", "dung": 2, "du": 2, "ly_do": "Đúng tập huấn, tuyên truyền"}
+{"id": "g226", "dung": 1, "du": 2, "ly_do": "Đúng là có, nhưng thêm điều kiện không đối lập không có trong gold"}
+{"id": "g230", "dung": 2, "du": 2, "ly_do": "Đúng 12 tháng"}
+{"id": "g234", "dung": 1, "du": 1, "ly_do": "Nêu hoàn trả khác ngữ cảnh, thiếu trừ chi phí hợp pháp"}
+{"id": "g238", "dung": 2, "du": 1, "ly_do": "Nguồn tham khảo cơ bản đúng; thiếu Bộ Xây dựng ban hành định mức chung"}
+{"id": "g242", "dung": 2, "du": 2, "ly_do": "Đúng nền tảng hoặc phương thức khác"}
+{"id": "g246", "dung": 2, "du": 2, "ly_do": "Có đủ nội dung gold, thêm ý không mâu thuẫn"}
+{"id": "g250", "dung": 0, "du": 0, "ly_do": "Trả lời không/không đủ căn cứ, gold nói có thể kiêm"}
+{"id": "g254", "dung": 0, "du": 0, "ly_do": "Trả lời vòng vo, thiếu ngày hoàn thành dự án"}
+{"id": "g258", "dung": 2, "du": 2, "ly_do": "Đúng thời gian qua trạm và giá phí"}
+{"id": "g262", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g266", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g270", "dung": 2, "du": 2, "ly_do": "Trích đúng không tính"}
+{"id": "g274", "dung": 2, "du": 2, "ly_do": "Đủ các bộ và phái viên"}
+{"id": "g278", "dung": 2, "du": 2, "ly_do": "Đúng không xác nhận, đảm bảo"}
+{"id": "g282", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g286", "dung": 0, "du": 0, "ly_do": "Không nêu tuân thủ quy định, hướng dẫn UNESCO"}
+{"id": "g290", "dung": 0, "du": 0, "ly_do": "Nêu nội dung khác, không có quyền chọn hình thức quảng bá, đối tượng tham gia"}
+{"id": "g294", "dung": 2, "du": 2, "ly_do": "Đúng phải làm thủ tục"}
+{"id": "g298", "dung": 1, "du": 2, "ly_do": "Đúng dẫn Điều 33, nhưng phần cụ thể mô tả sai là thủ tục"}
+{"id": "g302", "dung": 2, "du": 2, "ly_do": "Đúng báo cáo cơ quan có thẩm quyền, thêm chi tiết"}
+{"id": "g306", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có 2.100 Frăng vàng/GRT"}
+{"id": "g310", "dung": 1, "du": 2, "ly_do": "Đúng đa số dự họp; thêm quy tắc phiếu ngang nhau bịa"}
+{"id": "g314", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng"}
+{"id": "g318", "dung": 1, "du": 1, "ly_do": "Sai trường hợp bán lần đầu (gold cho phép thấp hơn); ý môi giới đúng"}
+{"id": "g322", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g326", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g330", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không nêu Bộ ngành, UBND tỉnh"}
+{"id": "g334", "dung": 0, "du": 0, "ly_do": "Mô tả quy trình khác, không theo khoản 1-5 tùy mức độ quan trọng"}
+{"id": "g338", "dung": 2, "du": 2, "ly_do": "Đúng cả điều ước quốc tế"}
+{"id": "g342", "dung": 2, "du": 2, "ly_do": "Đúng 01 phiếu, 01 người"}
+{"id": "g346", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g350", "dung": 2, "du": 2, "ly_do": "Đúng bước 1 là lấy ý kiến tập thể lãnh đạo"}
+{"id": "g354", "dung": 2, "du": 2, "ly_do": "Đúng lý do"}
+{"id": "g358", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g362", "dung": 2, "du": 2, "ly_do": "Đúng nhập nguồn thu tổ chức chủ trì, có ngoại lệ"}
+{"id": "g366", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu tù 07-15 năm"}
+{"id": "g370", "dung": 2, "du": 2, "ly_do": "Đúng, có ngoại lệ"}
+{"id": "g374", "dung": 2, "du": 2, "ly_do": "Đúng 03 năm cho điểm c, thêm trường hợp khác"}
+{"id": "g378", "dung": 2, "du": 2, "ly_do": "Đúng Tổng cục Thuế, Hải quan phối hợp cơ quan bảo vệ pháp luật"}
+{"id": "g382", "dung": 2, "du": 2, "ly_do": "Đúng tập huấn, tuyên truyền"}
+{"id": "g386", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g390", "dung": 2, "du": 2, "ly_do": "Đúng một chứng từ"}
+{"id": "g394", "dung": 2, "du": 2, "ly_do": "Đúng 03 ngày, Bộ trưởng quyết định"}
+{"id": "g398", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không trả lời có được thuê"}
+{"id": "g402", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g406", "dung": 2, "du": 2, "ly_do": "Đúng 03 ngày, Bộ trưởng quyết định"}
+{"id": "g410", "dung": 1, "du": 1, "ly_do": "Đảo ngược ngoại lệ 'trừ trường hợp'; thiếu ý xác định theo pháp luật nước quốc tịch"}
+{"id": "g414", "dung": 2, "du": 2, "ly_do": "Đúng cả hai cách tính"}
+{"id": "g418", "dung": 2, "du": 1, "ly_do": "Đúng 03 ngày, thiếu thời hạn giải quyết 15 ngày"}
+{"id": "g422", "dung": 2, "du": 2, "ly_do": "Đúng yêu cầu rồi khám xét"}
+{"id": "g426", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý"}
+{"id": "g430", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có đáp án"}
+{"id": "g434", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm mở sổ và tính liên tục"}
+{"id": "g438", "dung": 2, "du": 1, "ly_do": "Đúng nhưng thiếu ngoại lệ Điều lệ quy định cao hơn"}
+{"id": "g442", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu gửi người mua và cơ quan thuế"}
+{"id": "g446", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu hết hiệu lực"}
+{"id": "g450", "dung": 2, "du": 2, "ly_do": "Đủ điều kiện khu vực I, II và thủ tục"}
+{"id": "g454", "dung": 2, "du": 2, "ly_do": "Đúng chuyển trả sau khi trừ chi phí hợp pháp"}
+{"id": "g458", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có đáp án"}
+{"id": "g462", "dung": 1, "du": 2, "ly_do": "Đúng là có, nhưng thêm điều kiện không đối lập không có trong gold"}
+{"id": "g466", "dung": 1, "du": 1, "ly_do": "Đảo ngược ngoại lệ; thiếu ý pháp luật nước quốc tịch"}
+{"id": "g470", "dung": 2, "du": 2, "ly_do": "Có đủ nội dung Bộ Công thương, thêm ý khác"}
+{"id": "g474", "dung": 2, "du": 2, "ly_do": "Đúng phối hợp theo dõi, kiểm tra"}
+{"id": "g478", "dung": 2, "du": 1, "ly_do": "Đúng quy tắc giải thể/phá sản, không nêu các trường hợp Điều 202"}
+{"id": "g482", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm kết thúc từng lần bán"}
+{"id": "g486", "dung": 2, "du": 2, "ly_do": "Đúng cả hai ý và ngoại lệ"}
+{"id": "g490", "dung": 2, "du": 2, "ly_do": "Đúng báo cáo cơ quan có thẩm quyền, thêm chi tiết"}
+{"id": "g494", "dung": 2, "du": 1, "ly_do": "Đúng Thống đốc và 90 ngày, thiếu ngoại lệ khoản 5 Điều 166"}
+{"id": "g498", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g502", "dung": 2, "du": 2, "ly_do": "Đúng Bộ Tài chính (Tổng cục Thuế)"}
+{"id": "g506", "dung": 2, "du": 2, "ly_do": "Đúng tiếp tục dùng thời hạn sơ thẩm, hết hạn thì ra quyết định mới"}
+{"id": "g510", "dung": 2, "du": 2, "ly_do": "Đúng dấu hiệu riêng, thời gian và trường hợp được làm"}
+{"id": "g514", "dung": 2, "du": 2, "ly_do": "Đúng 01 phiếu, 01 người"}
+{"id": "g518", "dung": 2, "du": 2, "ly_do": "Đúng cơ quan đăng ký kinh doanh và mục đích"}
+{"id": "g522", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g526", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu tù 07-15 năm"}
+{"id": "g530", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g534", "dung": 2, "du": 2, "ly_do": "Đúng 05 ngày làm việc"}
+{"id": "g538", "dung": 2, "du": 1, "ly_do": "Có quy ước nội bộ, thiếu ý bố trí, lồng ghép kinh phí"}
+{"id": "g542", "dung": 2, "du": 2, "ly_do": "Đúng cách gửi và công bố"}
+{"id": "g546", "dung": 2, "du": 2, "ly_do": "Đúng không hàm ý xác nhận, đảm bảo"}
+{"id": "g550", "dung": 2, "du": 2, "ly_do": "Đủ bốn loại thư viện"}
+{"id": "g554", "dung": 1, "du": 0, "ly_do": "Không nêu gửi người mua và cơ quan thuế chậm nhất ngày làm việc tiếp theo"}
+{"id": "g558", "dung": 1, "du": 2, "ly_do": "Ghi 'làm thủ tục hải quan' thay vì dừng làm thủ tục, sai nghĩa"}
+{"id": "g562", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g566", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm cập nhật"}
+{"id": "g570", "dung": 2, "du": 2, "ly_do": "Đúng không xác nhận, đảm bảo"}
+{"id": "g574", "dung": 2, "du": 2, "ly_do": "Đúng danh mục khoản 2 Điều 37"}
+{"id": "g578", "dung": 2, "du": 2, "ly_do": "Đúng tài liệu, chứng cứ vi phạm"}
+{"id": "g582", "dung": 2, "du": 1, "ly_do": "Đúng điều kiện khu vực I, II; thiếu ý thực hiện theo khoản 5, 6"}
+{"id": "g586", "dung": 2, "du": 2, "ly_do": "Đúng yêu cầu rồi khám xét"}
+{"id": "g590", "dung": 2, "du": 2, "ly_do": "Đúng Tổng cục Thuế, Hải quan phối hợp"}
+{"id": "g594", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn"}
+{"id": "g598", "dung": 2, "du": 2, "ly_do": "Có đủ các căn cứ của gold, thêm ý không mâu thuẫn"}
+{"id": "g602", "dung": 1, "du": 1, "ly_do": "Nêu nội dung công bố trường hợp chuyển địa điểm, không theo khoản 3 Điều 4"}
+{"id": "g606", "dung": 2, "du": 2, "ly_do": "Đúng một chứng từ"}
+{"id": "g610", "dung": 2, "du": 2, "ly_do": "Đúng cả ba ý"}
+{"id": "g614", "dung": 2, "du": 2, "ly_do": "Đúng nội dung sửa đổi điểm e"}
+{"id": "g618", "dung": 2, "du": 2, "ly_do": "Đủ ba điều kiện"}
+{"id": "g622", "dung": 2, "du": 2, "ly_do": "Đúng Liên đoàn Luật sư thống nhất với Bộ Tư pháp"}
+{"id": "g626", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn chiếu, không có nội dung"}
+{"id": "g630", "dung": 2, "du": 2, "ly_do": "Đủ năm nội dung"}
+{"id": "g634", "dung": 2, "du": 2, "ly_do": "Trích đúng"}
+{"id": "g638", "dung": 2, "du": 2, "ly_do": "Đủ năm nội dung"}
+{"id": "g642", "dung": 2, "du": 2, "ly_do": "Đúng 11% vốn điều lệ"}
+{"id": "g646", "dung": 2, "du": 2, "ly_do": "Đúng do sơ xuất biên tập"}
+{"id": "g650", "dung": 2, "du": 2, "ly_do": "Đúng dấu hiệu riêng, thời gian và trường hợp được làm"}
+{"id": "g654", "dung": 2, "du": 2, "ly_do": "Đúng trở về đơn vị cũ"}
+{"id": "g658", "dung": 2, "du": 2, "ly_do": "Đúng phải thực hiện chỉ thị phù hợp hợp đồng"}
+{"id": "g662", "dung": 2, "du": 2, "ly_do": "Đúng văn bản thông báo và công bố"}
+{"id": "g666", "dung": 2, "du": 2, "ly_do": "Có ý gold về quảng bá và đối tượng tham gia"}
+{"id": "g670", "dung": 2, "du": 1, "ly_do": "Đúng khoản 1-5, thiếu căn cứ mức độ quan trọng, quy mô, tính chất"}
+{"id": "g674", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành"}
+{"id": "g678", "dung": 2, "du": 2, "ly_do": "Đúng cơ quan và mục đích"}
+{"id": "g003", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gold có quy định lập bảng kê riêng"}
+{"id": "g007", "dung": 2, "du": 2, "ly_do": "Đúng Chủ tịch UBND tỉnh quy định quy trình, thành phần"}
+{"id": "g011", "dung": 2, "du": 2, "ly_do": "Đúng mỗi năm 01 tháng lương, tối thiểu 02 tháng"}
+{"id": "g015", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung trả lời"}
+{"id": "g019", "dung": 2, "du": 2, "ly_do": "Trùng khớp gold"}
+{"id": "g023", "dung": 2, "du": 2, "ly_do": "Đúng Liên đoàn Luật sư xem xét, thống nhất với Bộ Tư pháp"}
+{"id": "g027", "dung": 2, "du": 2, "ly_do": "Trùng khớp gold"}
+{"id": "g031", "dung": 2, "du": 2, "ly_do": "Liệt kê đủ bốn loại thư viện chuyên ngành"}
+{"id": "g035", "dung": 2, "du": 2, "ly_do": "Đúng đồng tác giả tự thỏa thuận phân chia"}
+{"id": "g039", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không mô tả đặc điểm kim cương"}
+{"id": "g043", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm mở sổ và tính liên tục số liệu"}
+{"id": "g047", "dung": 2, "du": 2, "ly_do": "Đúng không tính thu nhập kinh doanh khi doanh thu dưới ngưỡng"}
+{"id": "g051", "dung": 2, "du": 2, "ly_do": "Đúng phải làm thủ tục đến, rời cảng"}
+{"id": "g055", "dung": 2, "du": 2, "ly_do": "Đúng 65% trái phiếu cùng loại đang lưu hành"}
+{"id": "g059", "dung": 0, "du": 0, "ly_do": "Sai, gold là 2.100 Frăng vàng mỗi GRT"}
+{"id": "g063", "dung": 1, "du": 1, "ly_do": "Sai giới hạn 02 nhiệm kỳ, gold là không hạn chế"}
+{"id": "g067", "dung": 2, "du": 2, "ly_do": "Đúng Bộ Thông tin và Truyền thông"}
+{"id": "g071", "dung": 2, "du": 2, "ly_do": "Đúng nội dung pháp luật không cho phép ủy quyền"}
+{"id": "g075", "dung": 2, "du": 2, "ly_do": "Đủ ngoại lệ và không cần bên nghĩa vụ đồng ý"}
+{"id": "g079", "dung": 2, "du": 2, "ly_do": "Khớp gold: đăng ký theo khoản 1"}
+{"id": "g083", "dung": 2, "du": 2, "ly_do": "Đủ bốn biện pháp tiếp theo như gold"}
+{"id": "g087", "dung": 1, "du": 1, "ly_do": "Không liệt kê nhiệm vụ chung Điều 4; gán nhầm nhiệm vụ khác là chung"}
+{"id": "g091", "dung": 2, "du": 1, "ly_do": "Đúng tham khảo giá quốc tế, thiếu dẫn chiếu căn cứ chung"}
+{"id": "g095", "dung": 2, "du": 2, "ly_do": "Đúng sau khi đăng ký với cơ quan có thẩm quyền"}
+{"id": "g099", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm mở sổ và tính liên tục"}
+{"id": "g103", "dung": 2, "du": 2, "ly_do": "Đúng cắm mốc giới ngay sau khi xếp hạng"}
+{"id": "g107", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng"}
+{"id": "g111", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung"}
+{"id": "g115", "dung": 1, "du": 1, "ly_do": "Nêu người kháng nghị thay vì Ủy ban Thẩm phán; điều kiện phiên đúng"}
+{"id": "g119", "dung": 2, "du": 2, "ly_do": "Đúng Bộ trưởng Bộ Tài chính"}
+{"id": "g123", "dung": 2, "du": 2, "ly_do": "Khớp gold: văn bản gửi và công bố công khai"}
+{"id": "g127", "dung": 2, "du": 2, "ly_do": "Đủ hai ý điều chỉnh danh mục và lắp đặt giám định"}
+{"id": "g131", "dung": 2, "du": 2, "ly_do": "Đúng cơ quan đăng ký kinh doanh và mục đích"}
+{"id": "g135", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có quy định giải thể"}
+{"id": "g139", "dung": 2, "du": 2, "ly_do": "Đủ hai ý như gold"}
+{"id": "g143", "dung": 0, "du": 0, "ly_do": "Kết luận không đủ căn cứ, không nêu trách nhiệm theo dõi"}
+{"id": "g147", "dung": 2, "du": 2, "ly_do": "Đúng gần 386.000 ha"}
+{"id": "g151", "dung": 2, "du": 2, "ly_do": "Khớp định nghĩa gold"}
+{"id": "g155", "dung": 2, "du": 2, "ly_do": "Đúng giao, điều chuyển, mua mới"}
+{"id": "g159", "dung": 0, "du": 0, "ly_do": "Nêu yếu tố khác, không khớp các căn cứ trong gold"}
+{"id": "g163", "dung": 1, "du": 1, "ly_do": "Mơ hồ 'cơ quan có thẩm quyền', không nêu Bộ trưởng, Chủ tịch UBND tỉnh"}
+{"id": "g167", "dung": 2, "du": 1, "ly_do": "Đúng có thể, thiếu điều kiện và thanh toán theo thỏa thuận"}
+{"id": "g171", "dung": 2, "du": 2, "ly_do": "Khớp định nghĩa gold"}
+{"id": "g175", "dung": 0, "du": 0, "ly_do": "Sai: nói ban hành quyết định thành lập thay vì giải thể"}
+{"id": "g179", "dung": 2, "du": 2, "ly_do": "Đủ các bộ, ngành và phái viên"}
+{"id": "g183", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung"}
+{"id": "g187", "dung": 2, "du": 2, "ly_do": "Đúng phương thức khác do Bộ Công Thương thông báo"}
+{"id": "g191", "dung": 2, "du": 2, "ly_do": "Đúng phần mềm và cách gửi hồ sơ"}
+{"id": "g195", "dung": 1, "du": 1, "ly_do": "Gán nghĩa vụ bảo lãnh phát hành; thiếu rà soát hồ sơ, báo cáo"}
+{"id": "g199", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g203", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g207", "dung": 2, "du": 2, "ly_do": "Đúng không bỏ phiếu, có ngoại lệ"}
+{"id": "g211", "dung": 2, "du": 1, "ly_do": "Thiếu bước kiểm tra thực tế, ký biên bản rồi ký thỏa thuận"}
+{"id": "g215", "dung": 2, "du": 2, "ly_do": "Đủ ba ý như gold"}
+{"id": "g219", "dung": 2, "du": 2, "ly_do": "Đúng người đứng đầu quyết định theo tính chất vị trí"}
+{"id": "g223", "dung": 1, "du": 1, "ly_do": "Gộp lẫn điều kiện khu vực I, II; thiếu điều kiện khu vực I"}
+{"id": "g227", "dung": 2, "du": 2, "ly_do": "Đủ chế độ và cách xác định mức hỗ trợ"}
+{"id": "g231", "dung": 1, "du": 2, "ly_do": "Thêm bản sao giấy phép không có trong gold"}
+{"id": "g235", "dung": 2, "du": 2, "ly_do": "Đúng không thể hiện thuế GTGT"}
+{"id": "g239", "dung": 2, "du": 2, "ly_do": "Đủ bốn điều kiện"}
+{"id": "g243", "dung": 2, "du": 2, "ly_do": "Đúng không quá 11% vốn điều lệ"}
+{"id": "g247", "dung": 0, "du": 0, "ly_do": "Sai, gold là cơ sở có quyết định hoàn thuế của cơ quan có thẩm quyền"}
+{"id": "g251", "dung": 2, "du": 2, "ly_do": "Đúng người đứng đầu cơ quan, đơn vị"}
+{"id": "g255", "dung": 2, "du": 2, "ly_do": "Đúng phải dịch sang tiếng Việt"}
+{"id": "g259", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung"}
+{"id": "g263", "dung": 1, "du": 1, "ly_do": "Thêm giới hạn ngành có điều kiện; sai tài liệu đăng ký nước sở tại"}
+{"id": "g267", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu sai sót tại Khoản 1 Mục C"}
+{"id": "g271", "dung": 2, "du": 2, "ly_do": "Đúng 03 năm với điểm c"}
+{"id": "g275", "dung": 2, "du": 2, "ly_do": "Đúng báo cáo Bộ Tài chính trình Thủ tướng"}
+{"id": "g279", "dung": 2, "du": 1, "ly_do": "Thiếu nhiệm vụ kiểm tra tập sự, cấp Thẻ luật sư"}
+{"id": "g283", "dung": 2, "du": 2, "ly_do": "Đúng có thể kiêm Giám đốc/Tổng giám đốc"}
+{"id": "g287", "dung": 2, "du": 2, "ly_do": "Đủ tài liệu tài sản, quản lý tài sản, danh sách thân thích"}
+{"id": "g291", "dung": 2, "du": 1, "ly_do": "Đúng nguyên tắc nhưng không nêu thu hồi Giấy phép thuộc trường hợp giải thể"}
+{"id": "g295", "dung": 0, "du": 0, "ly_do": "Chỉ dẫn số điều, không nêu tuân thủ quy định UNESCO"}
+{"id": "g299", "dung": 2, "du": 2, "ly_do": "Khớp gold, đủ đối tượng và thời hạn"}
+{"id": "g303", "dung": 2, "du": 2, "ly_do": "Đúng pháp luật hàng không dân dụng và hàng hải"}
+{"id": "g307", "dung": 2, "du": 2, "ly_do": "Có đủ nội dung gold, thêm biện pháp không mâu thuẫn"}
+{"id": "g311", "dung": 2, "du": 2, "ly_do": "Đúng như trường hợp trường THPT theo Điều 33"}
+{"id": "g315", "dung": 2, "du": 2, "ly_do": "Đúng cắm mốc giới ngay sau xếp hạng"}
+{"id": "g319", "dung": 2, "du": 2, "ly_do": "Nêu đúng là các đồng tác giả"}
+{"id": "g323", "dung": 1, "du": 1, "ly_do": "Thiếu thời hạn 03 ngày; diễn đạt sai mốc 15 ngày"}
+{"id": "g327", "dung": 2, "du": 2, "ly_do": "Đúng có gắn thiết bị chuyên dùng"}
+{"id": "g331", "dung": 2, "du": 2, "ly_do": "Đúng Tổng cục Thuế, Hải quan phối hợp cơ quan bảo vệ pháp luật"}
+{"id": "g335", "dung": 2, "du": 2, "ly_do": "Đúng lộ trình, tiến độ, rút kinh nghiệm"}
+{"id": "g339", "dung": 2, "du": 1, "ly_do": "Đúng nhưng bỏ ngoại lệ Điều lệ quy định khác"}
+{"id": "g343", "dung": 2, "du": 2, "ly_do": "Đúng phối hợp Sở Tài chính"}
+{"id": "g347", "dung": 2, "du": 2, "ly_do": "Đủ ba khoản doanh thu không tính"}
+{"id": "g351", "dung": 2, "du": 2, "ly_do": "Đúng cấp ủy đảng đơn vị nơi công tác"}
+{"id": "g355", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g359", "dung": 2, "du": 2, "ly_do": "Đúng là các đồng tác giả"}
+{"id": "g363", "dung": 2, "du": 1, "ly_do": "Đúng nhưng không nêu nội dung trách nhiệm khoản 3 Điều 8"}
+{"id": "g367", "dung": 2, "du": 2, "ly_do": "Đúng thời gian qua trạm và giá phí từng lượt"}
+{"id": "g371", "dung": 2, "du": 2, "ly_do": "Đúng lý do như gold"}
+{"id": "g375", "dung": 2, "du": 2, "ly_do": "Đúng phải thực hiện chỉ thị phù hợp hợp đồng"}
+{"id": "g379", "dung": 2, "du": 2, "ly_do": "Đúng 03 năm với điểm c"}
+{"id": "g383", "dung": 2, "du": 2, "ly_do": "Khớp gold cả bảo đảm và kiểm tra"}
+{"id": "g387", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành nộp đầy đủ hồ sơ"}
+{"id": "g391", "dung": 2, "du": 2, "ly_do": "Đủ ba ý như gold"}
+{"id": "g395", "dung": 2, "du": 2, "ly_do": "Đúng không phải phê duyệt lại"}
+{"id": "g399", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g403", "dung": 2, "du": 2, "ly_do": "Đúng 03 năm với điểm c"}
+{"id": "g407", "dung": 2, "du": 2, "ly_do": "Đủ đơn vị giám định và bốn điều kiện"}
+{"id": "g411", "dung": 1, "du": 1, "ly_do": "Ý hai sai: gold là Chánh án, Phó Chánh án ra quyết định tạm giam mới"}
+{"id": "g415", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không nêu cơ quan phối hợp"}
+{"id": "g419", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không mô tả đặc điểm"}
+{"id": "g423", "dung": 2, "du": 2, "ly_do": "Khớp gold, có ngoại lệ"}
+{"id": "g427", "dung": 2, "du": 2, "ly_do": "Đúng tờ khai mẫu 08-MST"}
+{"id": "g431", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold nêu chậm nhất 03 ngày làm việc"}
+{"id": "g435", "dung": 2, "du": 1, "ly_do": "Bỏ điều kiện khoản 2 với cơ quan văn hóa, bảo tàng"}
+{"id": "g439", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g443", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g447", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành nộp đầy đủ"}
+{"id": "g451", "dung": 2, "du": 2, "ly_do": "Đúng phải dịch sang tiếng Việt"}
+{"id": "g455", "dung": 2, "du": 2, "ly_do": "Đúng Liên đoàn Luật sư thống nhất với Bộ Tư pháp"}
+{"id": "g459", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g463", "dung": 2, "du": 1, "ly_do": "Đúng có thể, thiếu điều kiện và thanh toán theo thỏa thuận"}
+{"id": "g467", "dung": 2, "du": 1, "ly_do": "Đúng ý chính, thiếu mục đích bảo vệ, phát huy giá trị"}
+{"id": "g471", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g475", "dung": 2, "du": 2, "ly_do": "Đủ ba loại tài liệu"}
+{"id": "g479", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g483", "dung": 2, "du": 2, "ly_do": "Đủ hai ý, có ngoại lệ khoản 1 Điều 198"}
+{"id": "g487", "dung": 2, "du": 2, "ly_do": "Đúng thực hiện theo nguyên tắc như các bước"}
+{"id": "g491", "dung": 2, "du": 2, "ly_do": "Có nội dung gold, thêm quyền khác không mâu thuẫn"}
+{"id": "g495", "dung": 2, "du": 2, "ly_do": "Đúng Hội nghị tập thể lãnh đạo lần 1"}
+{"id": "g499", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g503", "dung": 2, "du": 2, "ly_do": "Đúng yêu cầu đưa ra, từ chối thì khám xét"}
+{"id": "g507", "dung": 2, "du": 2, "ly_do": "Đúng không phải chịu trách nhiệm"}
+{"id": "g511", "dung": 2, "du": 2, "ly_do": "Đúng 65%"}
+{"id": "g515", "dung": 2, "du": 1, "ly_do": "Thiếu khuyến khích tham gia và quyền theo Điều 51, 52"}
+{"id": "g519", "dung": 2, "du": 2, "ly_do": "Đúng thông báo bằng văn bản cơ quan văn hóa cấp tỉnh"}
+{"id": "g523", "dung": 2, "du": 2, "ly_do": "Đúng nhiều người nếu quyền lợi không đối lập"}
+{"id": "g527", "dung": 2, "du": 2, "ly_do": "Đúng cách gửi và công bố"}
+{"id": "g531", "dung": 2, "du": 1, "ly_do": "Thiếu nguyên tắc quyết định theo đa số"}
+{"id": "g535", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g539", "dung": 2, "du": 2, "ly_do": "Đúng cấp ủy đảng đơn vị nơi công tác"}
+{"id": "g543", "dung": 2, "du": 2, "ly_do": "Đúng không phải chịu trách nhiệm"}
+{"id": "g547", "dung": 2, "du": 2, "ly_do": "Đúng do sơ xuất biên tập"}
+{"id": "g551", "dung": 2, "du": 2, "ly_do": "Đúng mỗi năm 01 tháng, tối thiểu 02 tháng"}
+{"id": "g555", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g559", "dung": 2, "du": 2, "ly_do": "Đúng phải dịch sang tiếng Việt"}
+{"id": "g563", "dung": 2, "du": 2, "ly_do": "Đúng ngày hoàn thành nộp đầy đủ"}
+{"id": "g567", "dung": 2, "du": 2, "ly_do": "Đúng không bị ảnh hưởng, người đại diện chịu trách nhiệm"}
+{"id": "g571", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không nêu mức tối đa"}
+{"id": "g575", "dung": 2, "du": 2, "ly_do": "Đúng không quá 60 tháng lương tối thiểu"}
+{"id": "g579", "dung": 2, "du": 2, "ly_do": "Đủ các điều kiện"}
+{"id": "g583", "dung": 2, "du": 2, "ly_do": "Khớp nội dung sửa đổi điểm e"}
+{"id": "g587", "dung": 2, "du": 1, "ly_do": "Đúng bốn trách nhiệm, không nêu nội dung khoản 3 Điều 8"}
+{"id": "g591", "dung": 2, "du": 2, "ly_do": "Đúng phải báo cáo cơ quan có thẩm quyền"}
+{"id": "g595", "dung": 1, "du": 1, "ly_do": "Nêu thông tin chuyển địa điểm, không đúng quy định công bố khi mở"}
+{"id": "g599", "dung": 2, "du": 1, "ly_do": "Đúng chi phí thực tế, chứng từ; thiếu nghiệm thu theo hợp đồng"}
+{"id": "g603", "dung": 2, "du": 2, "ly_do": "Đúng thông báo bằng văn bản"}
+{"id": "g607", "dung": 2, "du": 2, "ly_do": "Đúng trở về đơn vị cũ"}
+{"id": "g611", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g615", "dung": 2, "du": 1, "ly_do": "Thiếu phương án thay thế ý kiến pháp lý tư vấn luật quốc tế"}
+{"id": "g619", "dung": 0, "du": 0, "ly_do": "Từ chối dù gold có câu trả lời"}
+{"id": "g623", "dung": 2, "du": 2, "ly_do": "Đúng nội dung pháp luật không cho phép ủy quyền"}
+{"id": "g627", "dung": 2, "du": 2, "ly_do": "Đúng thông báo qua Cổng thông tin điện tử"}
+{"id": "g631", "dung": 2, "du": 2, "ly_do": "Đủ ba nội dung báo cáo"}
+{"id": "g635", "dung": 2, "du": 1, "ly_do": "Đúng nhưng bỏ ngoại lệ Điều lệ quy định khác"}
+{"id": "g639", "dung": 2, "du": 2, "ly_do": "Đúng nghiệm thu theo hợp đồng, dự toán, chứng từ hợp lệ"}
+{"id": "g643", "dung": 2, "du": 2, "ly_do": "Đúng giao, điều chuyển, mua mới"}
+{"id": "g647", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g651", "dung": 2, "du": 2, "ly_do": "Đúng sai sót tại Khoản 1 Mục C"}
+{"id": "g655", "dung": 2, "du": 2, "ly_do": "Đúng do sơ xuất biên tập"}
+{"id": "g659", "dung": 2, "du": 1, "ly_do": "Thiếu ý địa phương bố trí, lồng ghép kinh phí"}
+{"id": "g663", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g667", "dung": 2, "du": 2, "ly_do": "Đúng tính lại từ ngày phạm tội mới"}
+{"id": "g671", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g675", "dung": 2, "du": 2, "ly_do": "Đúng đồng tác giả tự thỏa thuận phân chia"}
+{"id": "g679", "dung": 2, "du": 2, "ly_do": "Khớp gold"}
+{"id": "g004", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn: chỉ lưu thông sau khi đăng ký."}
+{"id": "g008", "dung": 2, "du": 2, "ly_do": "Liệt kê đủ ba khoản doanh thu không tính."}
+{"id": "g012", "dung": 2, "du": 2, "ly_do": "Nêu đúng: đồng tác giả tự thỏa thuận phân chia thù lao."}
+{"id": "g016", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng."}
+{"id": "g020", "dung": 2, "du": 2, "ly_do": "Liệt kê đủ năm nội dung quyết định đình công."}
+{"id": "g024", "dung": 1, "du": 2, "ly_do": "Sai: nói Hội đồng xét xử ra quyết định tạm giam mới, đúng là Chánh án/Phó Chánh án."}
+{"id": "g028", "dung": 2, "du": 2, "ly_do": "Đúng: tối thiểu 10 năm, kèm ngoại lệ."}
+{"id": "g032", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g036", "dung": 2, "du": 2, "ly_do": "Đúng: Chủ tịch UBND tỉnh."}
+{"id": "g040", "dung": 2, "du": 2, "ly_do": "Đúng giới hạn 11% vốn điều lệ."}
+{"id": "g044", "dung": 1, "du": 1, "ly_do": "Sai: nói cổ đông có thể bị thiệt, gốc nói không bị ảnh hưởng; phần trách nhiệm đúng."}
+{"id": "g048", "dung": 2, "du": 2, "ly_do": "Mô tả trình tự kiểm tra thực tế, ký biên bản và thỏa thuận phù hợp gốc."}
+{"id": "g052", "dung": 2, "du": 2, "ly_do": "Đúng các cơ quan phối hợp."}
+{"id": "g056", "dung": 2, "du": 2, "ly_do": "Kết luận đúng: đồng tác giả tự thỏa thuận."}
+{"id": "g060", "dung": 2, "du": 2, "ly_do": "Đúng: nhiều người nếu quyền lợi không đối lập."}
+{"id": "g064", "dung": 2, "du": 2, "ly_do": "Đúng lý do sơ xuất biên tập."}
+{"id": "g068", "dung": 1, "du": 1, "ly_do": "Dùng giá trị khai báo, lệch gốc; thiếu giá giao dịch thương mại rồi giá thị trường."}
+{"id": "g072", "dung": 2, "du": 2, "ly_do": "Đúng cách lập biên bản và theo Điều 178."}
+{"id": "g076", "dung": 2, "du": 2, "ly_do": "Đúng: những người cùng sáng tạo là đồng tác giả."}
+{"id": "g080", "dung": 2, "du": 2, "ly_do": "Đúng: tập huấn, tuyên truyền qua thông tin đại chúng."}
+{"id": "g084", "dung": 2, "du": 2, "ly_do": "Đúng: trở về đơn vị cũ."}
+{"id": "g088", "dung": 2, "du": 2, "ly_do": "Đúng: chỉ cần đơn theo Mẫu số 10."}
+{"id": "g092", "dung": 2, "du": 2, "ly_do": "Đủ căn cứ bản án và nguyên tắc xét xử liên tục kèm ngoại lệ."}
+{"id": "g096", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ trưởng Bộ Tài chính."}
+{"id": "g100", "dung": 2, "du": 2, "ly_do": "Đúng: phải thực hiện chỉ thị phù hợp hợp đồng."}
+{"id": "g104", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g108", "dung": 2, "du": 2, "ly_do": "Có tờ khai 08-MST; phần thêm không mâu thuẫn gốc."}
+{"id": "g112", "dung": 2, "du": 2, "ly_do": "Đúng: xác định lộ trình, tiến độ, rút kinh nghiệm."}
+{"id": "g116", "dung": 2, "du": 2, "ly_do": "Đủ các ngoại lệ và không cần bên có nghĩa vụ đồng ý."}
+{"id": "g120", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g124", "dung": 2, "du": 2, "ly_do": "Đúng phần mềm và cách gửi hồ sơ."}
+{"id": "g128", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g132", "dung": 1, "du": 1, "ly_do": "Bỏ sót bước 3 tính trên số người có mặt; khái quát sai."}
+{"id": "g136", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g140", "dung": 1, "du": 0, "ly_do": "Nói về cơ sở tham chiếu, thiếu công bố lãi suất thực tế chậm nhất 01 ngày làm việc."}
+{"id": "g144", "dung": 1, "du": 1, "ly_do": "Đảo ngược ngoại lệ: 'chỉ khi pháp luật quy định khác'; thiếu phần theo luật quốc tịch."}
+{"id": "g148", "dung": 2, "du": 2, "ly_do": "Đúng nội dung sửa điểm e khoản 1 Điều 45."}
+{"id": "g152", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng."}
+{"id": "g156", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ Tài chính (Tổng cục Thuế)."}
+{"id": "g160", "dung": 2, "du": 2, "ly_do": "Đúng hai trường hợp hoàn thuế."}
+{"id": "g164", "dung": 2, "du": 2, "ly_do": "Đúng: tính lại từ ngày phạm tội mới."}
+{"id": "g168", "dung": 2, "du": 2, "ly_do": "Đúng: phối hợp Sở Tài chính."}
+{"id": "g172", "dung": 2, "du": 2, "ly_do": "Đủ cả hai ý kèm ngoại lệ thỏa thuận."}
+{"id": "g176", "dung": 2, "du": 2, "ly_do": "Đúng: gần 386.000 ha."}
+{"id": "g180", "dung": 2, "du": 2, "ly_do": "Đúng: tính lại từ ngày phạm tội mới; phần thêm không mâu thuẫn."}
+{"id": "g184", "dung": 2, "du": 2, "ly_do": "Đúng: chậm nhất 01 ngày làm việc."}
+{"id": "g188", "dung": 2, "du": 2, "ly_do": "Đúng: thông báo bằng văn bản cho cơ quan văn hóa cấp tỉnh."}
+{"id": "g192", "dung": 2, "du": 2, "ly_do": "Đủ hai ý và ngoại lệ."}
+{"id": "g196", "dung": 2, "du": 2, "ly_do": "Đúng: phải thực hiện chỉ thị."}
+{"id": "g200", "dung": 1, "du": 1, "ly_do": "Sai: thời gian chuẩn bị không quá 15 phút, gốc do người đứng đầu quyết định."}
+{"id": "g204", "dung": 2, "du": 2, "ly_do": "Đúng lý do: gây bất an sản xuất, tổn thất cho nông dân."}
+{"id": "g208", "dung": 2, "du": 2, "ly_do": "Đúng: đường có mật độ giao thông trung bình."}
+{"id": "g212", "dung": 1, "du": 1, "ly_do": "Bỏ sót bước 3 tính trên số người có mặt; khái quát sai."}
+{"id": "g216", "dung": 2, "du": 2, "ly_do": "Đúng: tối thiểu 10 năm, kèm ngoại lệ."}
+{"id": "g220", "dung": 2, "du": 2, "ly_do": "Đúng: không chịu thuế GTGT."}
+{"id": "g224", "dung": 2, "du": 2, "ly_do": "Đúng dấu hiệu riêng, thời gian làm và trường hợp được làm bản sao."}
+{"id": "g228", "dung": 0, "du": 0, "ly_do": "Nhầm sang thẩm quyền kháng nghị; điều kiện phiên tòa TAQS trung ương khác gốc."}
+{"id": "g232", "dung": 2, "du": 2, "ly_do": "Đúng: phải làm thủ tục đến, rời cảng."}
+{"id": "g236", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g240", "dung": 2, "du": 2, "ly_do": "Đủ bốn biện pháp."}
+{"id": "g244", "dung": 2, "du": 2, "ly_do": "Đúng: qua Cổng thông tin điện tử."}
+{"id": "g248", "dung": 1, "du": 1, "ly_do": "Cho rằng đều giải thể; bỏ trường hợp phá sản khi không thuộc Điều 202."}
+{"id": "g252", "dung": 1, "du": 2, "ly_do": "Đúng 01 năm nhưng ghi sai hạng III thay vì hạng II."}
+{"id": "g256", "dung": 2, "du": 1, "ly_do": "Phần biên bản đúng; phần Kiểm sát viên lập thì không trả lời."}
+{"id": "g260", "dung": 2, "du": 2, "ly_do": "Đúng: gần 386.000 ha."}
+{"id": "g264", "dung": 2, "du": 2, "ly_do": "Đúng người nhận, 03 ngày và 15 ngày."}
+{"id": "g268", "dung": 1, "du": 1, "ly_do": "Sai: nói không được bán thấp hơn, gốc là ngoại lệ được phép; phần chiết khấu đúng."}
+{"id": "g272", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g276", "dung": 1, "du": 2, "ly_do": "Đa số dự họp đúng; thêm quy tắc Chủ tịch Ủy ban kiểm toán không có trong gốc."}
+{"id": "g280", "dung": 2, "du": 1, "ly_do": "Đúng Thống đốc và 90 ngày; thiếu ngoại lệ khoản 5 Điều 166, quy mô hoạt động."}
+{"id": "g284", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g288", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g292", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g296", "dung": 2, "du": 2, "ly_do": "Đúng cơ quan phối hợp."}
+{"id": "g300", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g304", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g308", "dung": 2, "du": 2, "ly_do": "Đủ hai ý và ngoại lệ chuyển giao bắt buộc."}
+{"id": "g312", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g316", "dung": 2, "du": 2, "ly_do": "Đúng: tối đa sáu mươi tháng lương tối thiểu."}
+{"id": "g320", "dung": 2, "du": 2, "ly_do": "Đúng: báo cáo đầy đủ ý kiến, trình cấp có thẩm quyền."}
+{"id": "g324", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung trả lời."}
+{"id": "g328", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung trả lời."}
+{"id": "g332", "dung": 2, "du": 1, "ly_do": "Đủ khoản 5 nhưng không nêu nội dung trách nhiệm trung thực, rà soát hồ sơ."}
+{"id": "g336", "dung": 1, "du": 1, "ly_do": "Thẩm quyền gần đúng; điều kiện cơ quan sử dụng nêu sai (biên chế, con dấu, tài khoản)."}
+{"id": "g340", "dung": 2, "du": 1, "ly_do": "Ý chính đúng kèm ngoại lệ; thiếu năng lực xác định theo luật nước quốc tịch."}
+{"id": "g344", "dung": 2, "du": 1, "ly_do": "Đúng yêu cầu đào tạo; bỏ chi tiết ít nhất 01 thành viên."}
+{"id": "g348", "dung": 2, "du": 2, "ly_do": "Đúng: 05 ngày làm việc."}
+{"id": "g352", "dung": 2, "du": 0, "ly_do": "Quá chung chung; thiếu các công cụ tham khảo và ba cơ quan ban hành định mức."}
+{"id": "g356", "dung": 2, "du": 2, "ly_do": "Đúng: qua Cổng thông tin điện tử."}
+{"id": "g360", "dung": 2, "du": 2, "ly_do": "Đúng: theo nguyên tắc giới thiệu như các bước."}
+{"id": "g364", "dung": 1, "du": 1, "ly_do": "Điều kiện cơ quan sử dụng nêu sai, không phải biên chế, con dấu, tài khoản."}
+{"id": "g368", "dung": 2, "du": 1, "ly_do": "Đúng theo Điều 355; thiếu trường hợp có đơn xin xét vắng mặt."}
+{"id": "g372", "dung": 2, "du": 2, "ly_do": "Đúng: đăng ký theo khoản 1."}
+{"id": "g376", "dung": 2, "du": 1, "ly_do": "Đúng nhiệm kỳ, bằng cấp; thiếu ngoại lệ Điều lệ quy định cao hơn."}
+{"id": "g380", "dung": 2, "du": 2, "ly_do": "Đúng nội dung công bố và thông báo."}
+{"id": "g384", "dung": 2, "du": 2, "ly_do": "Đủ hai ý."}
+{"id": "g388", "dung": 1, "du": 1, "ly_do": "Danh mục hồ sơ lệch gốc; phần xử lý gian lận đúng."}
+{"id": "g392", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g396", "dung": 2, "du": 2, "ly_do": "Đúng: không được thể hiện thuế GTGT."}
+{"id": "g400", "dung": 2, "du": 2, "ly_do": "Đúng: xử lý theo pháp luật liên quan."}
+{"id": "g404", "dung": 1, "du": 1, "ly_do": "Sai: nói không được bán thấp hơn, gốc là trường hợp được phép; điều kiện chiết khấu đúng."}
+{"id": "g408", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g412", "dung": 2, "du": 2, "ly_do": "Đúng: gửi người mua và cơ quan thuế chậm nhất ngày làm việc tiếp theo."}
+{"id": "g416", "dung": 2, "du": 1, "ly_do": "Phần bồi dưỡng đúng; nhiệm vụ Liên đoàn chỉ nêu 1/4 (thiếu cấp Thẻ, kiểm tra tập sự)."}
+{"id": "g420", "dung": 2, "du": 2, "ly_do": "Đúng: không tính là thu nhập kinh doanh chịu thuế."}
+{"id": "g424", "dung": 2, "du": 2, "ly_do": "Đúng lý do theo gốc."}
+{"id": "g428", "dung": 2, "du": 2, "ly_do": "Đúng: nội dung pháp luật không cho phép ủy quyền."}
+{"id": "g432", "dung": 2, "du": 2, "ly_do": "Đúng: tối đa sáu mươi tháng lương tối thiểu."}
+{"id": "g436", "dung": 2, "du": 2, "ly_do": "Đúng: người đứng đầu cơ quan, tổ chức, đơn vị."}
+{"id": "g440", "dung": 2, "du": 2, "ly_do": "Đúng: báo cáo cơ quan, tổ chức có thẩm quyền."}
+{"id": "g444", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ trưởng Bộ Tài chính."}
+{"id": "g448", "dung": 2, "du": 2, "ly_do": "Đúng: từ thời điểm nghĩa vụ khai thuế được cập nhật."}
+{"id": "g452", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g456", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ Thông tin và Truyền thông."}
+{"id": "g460", "dung": 2, "du": 2, "ly_do": "Đủ hai ý."}
+{"id": "g464", "dung": 2, "du": 2, "ly_do": "Đủ hai ý kèm ngoại lệ."}
+{"id": "g468", "dung": 2, "du": 2, "ly_do": "Đúng: lộ trình, tiến độ, rút kinh nghiệm."}
+{"id": "g472", "dung": 2, "du": 2, "ly_do": "Đúng: 01 phiếu, tính 01 người."}
+{"id": "g476", "dung": 2, "du": 2, "ly_do": "Đủ bốn điều kiện."}
+{"id": "g480", "dung": 1, "du": 1, "ly_do": "Danh mục hồ sơ lệch gốc; phần xử lý gian lận đúng."}
+{"id": "g484", "dung": 2, "du": 2, "ly_do": "Đúng đầy đủ các nội dung tham mưu."}
+{"id": "g488", "dung": 2, "du": 1, "ly_do": "Công cụ tham khảo khá đủ; thẩm quyền định mức chung chung, thiếu vai trò Bộ Xây dựng."}
+{"id": "g492", "dung": 2, "du": 2, "ly_do": "Đúng cả hai trường hợp, Chánh án/Phó Chánh án ra quyết định mới."}
+{"id": "g496", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g500", "dung": 2, "du": 2, "ly_do": "Đúng nguyên văn kèm ngoại lệ."}
+{"id": "g504", "dung": 2, "du": 2, "ly_do": "Kết luận đúng: không chịu thuế GTGT."}
+{"id": "g508", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ trưởng Bộ Tài chính."}
+{"id": "g512", "dung": 2, "du": 2, "ly_do": "Đủ đơn vị được giám định và bốn điều kiện."}
+{"id": "g516", "dung": 2, "du": 2, "ly_do": "Đúng kênh kết nối, chia sẻ dữ liệu."}
+{"id": "g520", "dung": 1, "du": 1, "ly_do": "Thiếu trình Thủ tướng xem xét; nói Bộ Tài chính hướng dẫn xử lý, lệch gốc."}
+{"id": "g524", "dung": 0, "du": 0, "ly_do": "Nêu thông báo tiếp nhận 15 phút, không phải chấp nhận/không chấp nhận 01 ngày làm việc."}
+{"id": "g528", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g532", "dung": 2, "du": 2, "ly_do": "Đúng: phối hợp theo dõi, kiểm tra sản xuất, kinh doanh."}
+{"id": "g536", "dung": 2, "du": 2, "ly_do": "Đúng: không phải chịu trách nhiệm."}
+{"id": "g540", "dung": 2, "du": 2, "ly_do": "Đúng thời điểm hiệu lực."}
+{"id": "g544", "dung": 1, "du": 1, "ly_do": "Nêu nội dung công bố khi chuyển địa điểm; gốc dẫn quy định khoản 3 Điều 4 và Thống đốc."}
+{"id": "g548", "dung": 2, "du": 2, "ly_do": "Đúng: Hội nghị tập thể lãnh đạo lần 1."}
+{"id": "g552", "dung": 2, "du": 2, "ly_do": "Đúng đầy đủ nội dung và thời hạn công bố."}
+{"id": "g556", "dung": 2, "du": 2, "ly_do": "Đúng: phối hợp Sở Tài chính."}
+{"id": "g560", "dung": 2, "du": 2, "ly_do": "Đúng: mỗi năm 01 tháng, ít nhất 02 tháng lương."}
+{"id": "g564", "dung": 2, "du": 2, "ly_do": "Đúng: không tính vào ngày nghỉ hằng năm."}
+{"id": "g568", "dung": 2, "du": 1, "ly_do": "Đúng quy ước thôn bản; thiếu ý địa phương bố trí kinh phí."}
+{"id": "g572", "dung": 2, "du": 2, "ly_do": "Có đủ các căn cứ của gốc; phần thêm không mâu thuẫn."}
+{"id": "g576", "dung": 2, "du": 2, "ly_do": "Đúng: có thể nhiều người cùng bảo vệ."}
+{"id": "g580", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g584", "dung": 1, "du": 0, "ly_do": "Nói về hoàn trả khi không được cấp giấy chứng nhận; thiếu ý trừ chi phí hợp pháp rồi chuyển trả."}
+{"id": "g588", "dung": 2, "du": 2, "ly_do": "Đúng: Hội nghị tập thể lãnh đạo lần 1."}
+{"id": "g592", "dung": 2, "du": 2, "ly_do": "Đúng phần mềm và cách gửi."}
+{"id": "g596", "dung": 2, "du": 2, "ly_do": "Đúng: yêu cầu đưa ra, từ chối thì khám xét."}
+{"id": "g600", "dung": 0, "du": 0, "ly_do": "Câu trả lời rỗng."}
+{"id": "g604", "dung": 2, "du": 2, "ly_do": "Đúng: theo pháp luật hàng không dân dụng và hàng hải."}
+{"id": "g608", "dung": 0, "du": 0, "ly_do": "Chỉ nêu số điều, không có nội dung trả lời."}
+{"id": "g612", "dung": 2, "du": 2, "ly_do": "Trích đúng: không phải phê duyệt lại."}
+{"id": "g616", "dung": 2, "du": 2, "ly_do": "Đúng: từ 65% trở lên."}
+{"id": "g620", "dung": 1, "du": 2, "ly_do": "Ghi sai 'làm thủ tục hải quan' thay vì dừng làm thủ tục; các biện pháp khác đúng."}
+{"id": "g624", "dung": 2, "du": 2, "ly_do": "Đúng: cấp ủy đảng đơn vị nơi viên chức công tác."}
+{"id": "g628", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g632", "dung": 2, "du": 2, "ly_do": "Đủ hai ý theo gốc."}
+{"id": "g636", "dung": 2, "du": 2, "ly_do": "Đủ ba khoản doanh thu không tính."}
+{"id": "g640", "dung": 2, "du": 2, "ly_do": "Đúng: không tính vào ngày nghỉ hằng năm."}
+{"id": "g644", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g648", "dung": 2, "du": 2, "ly_do": "Đúng hai phần ba, đa số, Chủ tịch quyết khi ngang."}
+{"id": "g652", "dung": 2, "du": 2, "ly_do": "Đúng: Bộ Thông tin và Truyền thông."}
+{"id": "g656", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g660", "dung": 2, "du": 1, "ly_do": "Đúng địa điểm và 06 tháng; thiếu ngoại lệ Điều lệ quy định khác."}
+{"id": "g664", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g668", "dung": 0, "du": 0, "ly_do": "Từ chối trả lời dù gốc có đáp án."}
+{"id": "g672", "dung": 1, "du": 2, "ly_do": "Thêm điều kiện không đối lập quyền lợi, gốc không có."}
+{"id": "g676", "dung": 2, "du": 2, "ly_do": "Trả lời đúng nguyên văn."}
+{"id": "g680", "dung": 2, "du": 2, "ly_do": "Đúng: theo pháp luật hàng không dân dụng và hàng hải."}

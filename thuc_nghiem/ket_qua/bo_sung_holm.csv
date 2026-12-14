@@ -1,0 +1,19 @@
+ho,so_sanh,diem,doi_chung,p,p_holm
+bộ kiểm tra 170 câu,A·goc so với B,0.2294,0.5824,0.0,0.0
+bộ kiểm tra 170 câu,B+·goc so với B,0.4588,0.5824,0.0005,0.003
+bộ kiểm tra 170 câu,AH·goc so với B,0.5059,0.5824,0.041,0.2048
+bộ kiểm tra 170 câu,DH·goc so với B,0.5706,0.5824,0.8555,1.0
+bộ kiểm tra 170 câu,KS·P1 so với B,0.5882,0.5824,1.0,1.0
+bộ kiểm tra 170 câu,KS·P1N so với B,0.6059,0.5824,0.424,1.0
+bộ kiểm tra 170 câu,KS·N so với B,0.6235,0.5824,0.0654,0.2617
+bộ chính 110 câu (mục 4.3),A so với A gắn nhãn,0.2091,0.4455,0.0,0.0
+bộ chính 110 câu (mục 4.3),A so với B bỏ nhãn,0.2091,0.2545,0.3323,0.4202
+bộ chính 110 câu (mục 4.3),A gắn nhãn so với B,0.4455,0.5364,0.0755,0.2265
+bộ chính 110 câu (mục 4.3),B bỏ nhãn so với B,0.2545,0.5364,0.0,0.0
+bộ chính 110 câu (mục 4.3),A so với B,0.2091,0.5364,0.0,0.0
+bộ chính 110 câu (mục 4.3),C so với B,0.1727,0.5364,0.0,0.0
+bộ chính 110 câu (mục 4.3),C gắn nhãn so với B,0.4364,0.5364,0.0433,0.1732
+bộ chính 110 câu (mục 4.3),C so với C gắn nhãn,0.1727,0.4364,0.0,0.0
+bộ chính 110 câu (mục 4.3),D so với B,0.1909,0.5364,0.0,0.0
+bộ chính 110 câu (mục 4.3),D gắn nhãn so với B,0.4818,0.5364,0.2101,0.4202
+bộ chính 110 câu (mục 4.3),D so với D gắn nhãn,0.1909,0.4818,0.0,0.0

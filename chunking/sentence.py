@@ -22,7 +22,9 @@ RE_NHAN_DAU = re.compile(r"\s*\"?(?:(?:Điều|Chương|Mục|Phần|Tiểu mụ
 # nhãn mở bằng dấu nháy ở giữa câu (văn bản sửa đổi trích nguyên văn): ... như sau: "3. Nội dung", ... Điều 41 "Điều 41. Tên"
 RE_NHAN_NHAY = re.compile(r"\"(?:Điều\s+\d+[a-zđ]?|Chương\s+[\dIVXLCDM]+|Mục\s+\d+|[IVXLCDM]+|\d+[a-zđ]?(?:\.\d+[a-zđ]?)*|[a-zđ])$")
 # ứng viên kết câu: . ? ! … (có thể lặp, có thể kèm nháy/ngoặc đóng) rồi khoảng trắng
-RE_KET = re.compile(r"(?:\.{3}|…|[.?!])+[\"')\]»”]*(?=\s)")
+# [.?!…]+ thay cho (?:\.{3}|…|[.?!])+: khớp đúng cùng tập chuỗi nhưng không quay lui theo hàm mũ trên dòng toàn dấu chấm
+# (ô điền "......" của biểu mẫu) — kết quả trên 80 văn bản của kho không đổi.
+RE_KET = re.compile(r"[.?!…]+[\"')\]»”]*(?=\s)")
 
 
 def _la_ket_cau(dong: str, m: re.Match, dau_cau: int = 0) -> bool:
