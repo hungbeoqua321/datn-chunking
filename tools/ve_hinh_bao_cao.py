@@ -1,4 +1,4 @@
-"""Vẽ hình 3.1, 3.2 và 4.3 của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
+"""Vẽ hình 3.1, 3.2, 3.3, 4.3 và 4.4 của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
 from pathlib import Path
 
 import matplotlib
@@ -11,8 +11,17 @@ RA = Path(__file__).resolve().parent.parent / "results/local_gpu/hinh"
 DEN = "#222222"
 
 
-def hop(ax, x, y, w, h):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1", fc="white", ec=DEN, lw=1.1))
+def hop(ax, x, y, w, h, ls="-"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1", fc="white", ec=DEN, lw=1.1, ls=ls))
+
+
+def o_chu(ax, x, y, w, h, tieu_de, dong=(), ls="-"):
+    """Hộp có tiêu đề in đậm và vài dòng mô tả, căn giữa."""
+    hop(ax, x, y, w, h, ls)
+    n = len(dong)
+    ax.text(x + w / 2, y + h / 2 + 2.1 * n, tieu_de, fontsize=12.5, weight="bold", ha="center", va="center", color=DEN)
+    for i, d in enumerate(dong):
+        ax.text(x + w / 2, y + h / 2 + 2.1 * n - 4.2 * (i + 1), d, fontsize=11.5, ha="center", va="center", color=DEN)
 
 
 def mui_ten(ax, x0, y0, x1, y1):
@@ -83,5 +92,61 @@ def hinh_4_3():
     fig.tight_layout(); fig.savefig(RA / "bao_cao_hinh_4_3.png", dpi=200); plt.close(fig)
 
 
+def hinh_3_3():
+    """Sơ đồ xử lý của phương án E (chunking/hybrid.py)."""
+    cao = 6.15
+    fig, ax = khung(cao)
+    H = cao / 6.1 * 100
+    y = H - 11
+    o_chu(ax, 15, y, 70, 9, "Đơn vị pháp lý sau ba tầng của B", ["(Điều, khoản hoặc điểm)"])
+    mui_ten(ax, 50, y, 50, y - 5)
+    y -= 15
+    o_chu(ax, 25, y, 50, 10, "Dài hơn 350 từ?")
+    ax.plot([25, 12], [y + 5, y + 5], color=DEN, lw=1.1); mui_ten(ax, 12, y + 5, 12, y - 55)
+    ax.text(17, y + 7.2, "không", fontsize=11.5, style="italic", ha="center", color=DEN)
+    mui_ten(ax, 50, y, 50, y - 5)
+    ax.text(53, y - 2.6, "có", fontsize=11.5, style="italic", va="center", color=DEN)
+    y -= 16
+    o_chu(ax, 22, y, 70, 11, "Tách câu, nhúng cụm 3 câu quanh mỗi câu", ["tính khoảng cách cosine giữa hai câu liền kề"])
+    mui_ten(ax, 57, y, 57, y - 5)
+    y -= 18
+    o_chu(ax, 22, y, 70, 13, "Cắt ở chỗ khoảng cách vượt phân vị p", ["phân vị tính trong đơn vị đang cắt,", "câu bản lề thuộc mảnh trên hoặc mảnh dưới"])
+    mui_ten(ax, 57, y, 57, y - 5)
+    y -= 16
+    o_chu(ax, 22, y, 70, 11, "Mảnh quá dài tách tiếp, mảnh quá ngắn gộp lại", ["không mảnh nào vượt ra ngoài khoản, điểm"])
+    mui_ten(ax, 57, y, 57, y - 5)
+    y -= 22
+    o_chu(ax, 5, y, 90, 17, "Ghép chunk", ["tiền tố: số hiệu, Điều, khoản, điểm", "+ câu dẫn của Điều, khoản cha (công tắc lặp câu dẫn)",
+                                            "+ nhãn \"phần i/n\" (công tắc nhãn mảnh)"])
+    fig.savefig(RA / "bao_cao_hinh_3_3.png", dpi=200); plt.close(fig)
+
+
+def hinh_4_4():
+    """Xử lý dẫn chiếu và hiệu lực: nét liền là phần đồ án đã cài, nét đứt là phần đề xuất chưa cài."""
+    cao = 6.3
+    fig, ax = khung(cao)
+    H = cao / 6.1 * 100
+    y = H - 10
+    o_chu(ax, 20, y, 60, 8, "Câu hỏi")
+    mui_ten(ax, 50, y, 50, y - 5)
+    y -= 15
+    o_chu(ax, 15, y, 70, 10, "Truy hồi chunk theo Điều, khoản", ["tiền tố mang số hiệu, Điều, khoản"])
+    mui_ten(ax, 50, y, 50, y - 5)
+    y -= 17
+    o_chu(ax, 10, y, 80, 12, "Lọc theo hiệu lực", ["ngày ban hành, ngày hiệu lực, trạng thái; ưu tiên bản hợp nhất,", "bỏ hoặc hạ hạng bản đã hết hiệu lực"], ls="--")
+    mui_ten(ax, 50, y, 50, y - 5)
+    y -= 17
+    o_chu(ax, 10, y, 80, 12, "Theo dẫn chiếu", ["dò \"khoản x Điều y\", \"Điều y của Luật z\"; kéo đơn vị đích vào", "ngữ cảnh (E3, một bước); kiểm hiệu lực của đơn vị đích"])
+    mui_ten(ax, 50, y, 50, y - 5)
+    y -= 15
+    o_chu(ax, 20, y, 60, 10, "Mọi căn cứ còn hiệu lực?", ls="--")
+    for x, t, m, ch_ in ((3, "Trả lời kèm trích dẫn", "có", 30), (52, "Trả lời kèm cảnh báo", "không rõ hoặc không", 74)):
+        mui_ten(ax, ch_, y, ch_, y - 7)
+        ax.text(ch_ + 1.5, y - 3.3, m, fontsize=11, style="italic", va="center", color=DEN)
+        o_chu(ax, x, y - 19, 45, 12, t, [] if x == 3 else ["chưa xác định được hiệu lực"], ls="-" if x == 3 else "--")
+    ax.text(50, 2, "Nét liền: đã cài trong đồ án.  Nét đứt: đề xuất, chưa cài.", fontsize=11, ha="center", color=DEN)
+    fig.savefig(RA / "bao_cao_hinh_4_4.png", dpi=200); plt.close(fig)
+
+
 if __name__ == "__main__":
-    hinh_3_1(); hinh_3_2(); hinh_4_3()
+    hinh_3_1(); hinh_3_2(); hinh_3_3(); hinh_4_3(); hinh_4_4()
