@@ -240,7 +240,7 @@ def bm25() -> None:
 
 # ─────────────────────────────── kho rộng (5.1) ───────────────────────────────
 # vbpl.vn đã đổi giao diện nên crawl/vbpl.py không tải thêm được; dùng mọi văn bản đã tải và chuẩn hoá sẵn trong
-# data/clean mà không nằm trong kho 80 (132 văn bản, mọi loại kể cả văn bản hành chính, như một kho thật).
+# data/clean mà không nằm trong kho 80 (125 văn bản sau khi bỏ văn bản rỗng và trùng số hiệu, mọi loại kể cả văn bản hành chính, như một kho thật).
 NGUON_R = {pp: (RONG / "index", f"{pp}_R_s0") for pp in ("A", "B", "C", "D", "KS")}
 
 
