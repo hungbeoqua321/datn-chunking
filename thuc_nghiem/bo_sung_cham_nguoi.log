@@ -1,0 +1,6 @@
+{'bien': 'B·goc', 'muc': 'dieu', 'n': 38, 'diem': 0.5, 'tu_choi': 0.2368}
+{'bien': 'B·goc', 'muc': 'khoan', 'n': 38, 'diem': 0.4474, 'tu_choi': 0.2368}
+{'bien': 'AH·goc', 'muc': 'dieu', 'n': 38, 'diem': 0.4211, 'tu_choi': 0.2632, 'so_voi_B': -0.0789, 'ci': '[-0.263; +0.105]', 'p': 0.5811}
+{'bien': 'AH·goc', 'muc': 'khoan', 'n': 38, 'diem': 0.2895, 'tu_choi': 0.2632, 'so_voi_B': -0.1579, 'ci': '[-0.342; +0.026]', 'p': 0.1796}
+{'bien': 'KS·N', 'muc': 'dieu', 'n': 38, 'diem': 0.5, 'tu_choi': 0.2368, 'so_voi_B': 0.0, 'ci': '[+0.000; +0.000]', 'p': 1.0}
+{'bien': 'KS·N', 'muc': 'khoan', 'n': 38, 'diem': 0.4474, 'tu_choi': 0.2368, 'so_voi_B': 0.0, 'ci': '[+0.000; +0.000]', 'p': 1.0}

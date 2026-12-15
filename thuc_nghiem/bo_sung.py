@@ -10,6 +10,8 @@
     python -m thuc_nghiem.bo_sung sinh_4bkm      # như trên nhưng Qwen3-4B Q4_K_M (cùng kiểu lượng tử hoá với 8B)
     python -m thuc_nghiem.bo_sung cham           # chấm trích dẫn mọi lượt sinh bổ sung → ket_qua/bo_sung_sinh.csv
     python -m thuc_nghiem.bo_sung hieu_chinh     # Holm cho họ so sánh chính → ket_qua/bo_sung_holm.csv
+    python -m thuc_nghiem.bo_sung nguoi_truy_hoi # bộ câu hỏi viết theo tình huống (eval/cau_hoi_nguoi): truy hồi + trùng từ
+    python -m thuc_nghiem.bo_sung sinh_nguoi     # sinh B, A gắn nhãn, KS·N trên bộ đó (cần llama-server Q4_0)
     python -m thuc_nghiem.bo_sung noi_dung       # gộp điểm đúng/đủ do Claude chấm + độ khớp với người → bo_sung_noi_dung.csv
 
 Chỉ mục KS nằm ở thư mục của quét tổng: export CHUNKS_DIR=/e/tach_thu_nghiem/chunks INDEX_DIR=/e/tach_thu_nghiem/index
@@ -145,12 +147,12 @@ def _ghi(ten: str, dong: list[dict]) -> None:
         print(d)
 
 
-def _bang_truy_hoi(kq: dict[tuple[str, str], list[list[dict]]], ten_tep: str, goc="B") -> None:
+def _bang_truy_hoi(kq: dict[tuple[str, str], list[list[dict]]], ten_tep: str, goc="B", bo=None) -> None:
     """kq[(bộ, phương pháp)] = danh sách top-50 chunk từng câu → bảng R@5, R@600t, MRR theo bộ và nhóm, hiệu so với `goc`."""
     from eval import cham
     from eval.chay_truy_hoi import _do, _td_cho
     van_ban, so_hieu, dv, cap = _chuan()
-    bo = _bo_cau_hoi()
+    bo = bo or _bo_cau_hoi()
     dong = []
     for tb, ds in bo.items():
         td = [_td_cho(x["gold"], van_ban, so_hieu, dv, cap, bool(x.get("phien_ban"))) for x in ds]
@@ -379,6 +381,73 @@ def _85() -> list[dict]:
         x = sorted((q for q in _170() if q["loai"] == n), key=lambda q: q["qid"])
         ra += rng.sample(x, (len(x) + 1) // 2)
     return sorted(ra, key=lambda q: q["qid"])
+
+
+def _nguoi() -> list[dict]:
+    """Bộ câu hỏi viết theo tình huống đời thường trên 40 đoạn gold mới (eval/cau_hoi_nguoi/mau.csv), bỏ dòng trống."""
+    from chunking.base import nap_van_ban
+    vb = {d.doc_id: d for d in nap_van_ban()}
+    ra = []
+    for r in csv.DictReader(open(ch.GOC / "eval/cau_hoi_nguoi/mau.csv", encoding="utf-8-sig")):
+        if not r["cau_hoi"].strip():
+            continue
+        m = re.match(r"(?:khoản (\d+) )?Điều (\d+)", r["vi_tri"])
+        g = {"so_hieu": r["so_hieu"], "dieu": int(m[2]) if m else None, "khoan": int(m[1]) if m and m[1] else None,
+             "diem": None, "doc_id": r["doc_id"], "start": int(r["start"]), "end": int(r["end"])}
+        ra.append({"qid": r["id"], "question": r["cau_hoi"].strip(), "gold": [g], "phien_ban": False, "phien_ban_cu": [],
+                   "loai": "khoan" if m else "khong_co_dieu", "bo": "tinh_huong", "nguyen_van": vb[r["doc_id"]].text[g["start"]:g["end"]]})
+    return ra
+
+
+def _trung_tu(q: str, doan: str) -> float:
+    """Tỷ lệ từ của câu hỏi (≥ 2 ký tự) xuất hiện trong đoạn gold."""
+    t = [w for w in re.findall(r"\w+", q.lower()) if len(w) > 1]
+    d = _tu(doan)
+    return sum(w in d for w in t) / max(len(t), 1)
+
+
+def nguoi_truy_hoi() -> None:
+    from rag import nhung
+    from chunking.base import nap_van_ban
+    ds = _nguoi()
+    vb = {d.doc_id: d.text for d in nap_van_ban()}
+    bo = {"viết theo tình huống": ds, "170 câu (LLM viết)": _170()}
+    for tb, x in bo.items():
+        tl = [_trung_tu(q["question"], "\n".join(vb[g["doc_id"]][g["start"]:g["end"]] for g in q["gold"])) for q in x]
+        print(f"trùng từ {tb}: {np.mean(tl):.3f} (n = {len(x)})")
+    kq = {}
+    for tb, x in bo.items():
+        v = nhung.nhung([q["question"] for q in x])
+        for pp in ("A gắn nhãn", "B", "KS"):
+            m, cs = _nap(*NGUON[pp])
+            kq[tb, pp] = [[cs[i] for i in np.argsort(-r)[:ch.K_UNG_VIEN]] for r in v @ m.T]
+            m25, cs25 = _bm(pp)
+            kq[tb, f"{pp} (BM25)"] = [[cs25[i] for i in m25.tim(q["question"], ch.K_UNG_VIEN)] for q in x]
+    _bang_truy_hoi(kq, "bo_sung_nguoi_truy_hoi.csv", goc=lambda pp: "B (BM25)" if "BM25" in pp else "B", bo=bo)
+
+
+def sinh_nguoi() -> None:
+    _sinh("bo_sung_sinh_nguoi.jsonl", ["B·goc", "AH·goc", "KS·N"], _nguoi(), _tim_dense(NGUON))
+
+
+def cham_nguoi() -> None:
+    from eval import cham as cb
+    _nap_so_hieu()
+    rows = _doc(RA / "bo_sung_sinh_nguoi.jsonl")
+    S = _diem(rows)
+    loai = {x["qid"]: x["loai"] for x in _nguoi()}
+    dong = []
+    for (b, m), d in S.items():
+        q = sorted(d)
+        x = [d[i] for i in q]
+        ra = {"bien": b, "muc": m, "n": len(q), "diem": round(float(np.mean(x)), 4),
+              "tu_choi": round(float(np.mean([("Không đủ căn cứ" in r["tra_loi"]) for r in rows if r["bien"] == b])), 4)}
+        if b != "B·goc":
+            y = [S["B·goc", m][i] for i in q]
+            h, lo, hi = cb.bootstrap_hieu(y, x, nhom=[loai[i] for i in q])
+            ra |= {"so_voi_B": round(h, 4), "ci": f"[{lo:+.3f}; {hi:+.3f}]", "p": round(cb.mcnemar(y, x), 4)}
+        dong.append(ra)
+    _ghi("bo_sung_nguoi_sinh.csv", dong)
 
 
 def sinh_bm25() -> None:

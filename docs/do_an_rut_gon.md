@@ -308,6 +308,10 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu người chấm 50 câu: chờ.
 
+- Bộ 38 câu viết theo tình huống đời thường (Claude viết, không phải người; `eval/cau_hoi_nguoi/mau.csv`): trùng từ với
+  gold 0,51 (bộ 170: 0,70). Recall@5 của B: truy hồi dày 0,763 (≈ 0,747), BM25 tụt còn 0,658 (từ 0,806). Trích dẫn
+  mức Điều: B 0,500, KS·N 0,500, A gắn nhãn 0,421; tỷ lệ "không đủ căn cứ" 24–26%.
+
 Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
 ## 6. Hạn chế

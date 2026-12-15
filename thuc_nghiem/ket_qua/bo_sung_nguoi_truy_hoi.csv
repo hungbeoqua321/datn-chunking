@@ -1,0 +1,181 @@
+tap,n,pp,do_do,gia_tri,so_voi,hieu,ci_duoi,ci_tren
+viết theo tình huống,38,A gắn nhãn,R@5,0.7105,B,-0.0526,-0.2105,0.1053
+viết theo tình huống,38,A gắn nhãn,R@600t,0.3947,B,-0.1842,-0.3421,-0.0263
+viết theo tình huống,38,A gắn nhãn,MRR,0.5118,B,-0.0477,-0.1803,0.0914
+viết theo tình huống,38,A gắn nhãn (BM25),R@5,0.7632,B (BM25),0.1053,-0.0263,0.2368
+viết theo tình huống,38,A gắn nhãn (BM25),R@600t,0.2895,B (BM25),-0.1842,-0.3421,-0.0263
+viết theo tình huống,38,A gắn nhãn (BM25),MRR,0.4535,B (BM25),-0.0288,-0.1647,0.1048
+viết theo tình huống,38,B,R@5,0.7632,B,0.0,0.0,0.0
+viết theo tình huống,38,B,R@600t,0.5789,B,0.0,0.0,0.0
+viết theo tình huống,38,B,MRR,0.5595,B,0.0,0.0,0.0
+viết theo tình huống,38,B (BM25),R@5,0.6579,B (BM25),0.0,0.0,0.0
+viết theo tình huống,38,B (BM25),R@600t,0.4737,B (BM25),0.0,0.0,0.0
+viết theo tình huống,38,B (BM25),MRR,0.4823,B (BM25),0.0,0.0,0.0
+viết theo tình huống,38,KS,R@5,0.7105,B,-0.0526,-0.1053,0.0
+viết theo tình huống,38,KS,R@600t,0.5789,B,0.0,-0.0789,0.0789
+viết theo tình huống,38,KS,MRR,0.5145,B,-0.045,-0.1053,0.0219
+viết theo tình huống,38,KS (BM25),R@5,0.6053,B (BM25),-0.0526,-0.1053,0.0
+viết theo tình huống,38,KS (BM25),R@600t,0.4474,B (BM25),-0.0263,-0.1053,0.0526
+viết theo tình huống,38,KS (BM25),MRR,0.436,B (BM25),-0.0463,-0.1034,0.0132
+viết theo tình huống · khoan,33,A gắn nhãn,R@5,0.6667,B,-0.0606,-0.2424,0.1212
+viết theo tình huống · khoan,33,A gắn nhãn,R@600t,0.3636,B,-0.2121,-0.3939,-0.0303
+viết theo tình huống · khoan,33,A gắn nhãn,MRR,0.4783,B,-0.0549,-0.2101,0.0941
+viết theo tình huống · khoan,33,A gắn nhãn (BM25),R@5,0.7273,B (BM25),0.1212,-0.0303,0.2727
+viết theo tình huống · khoan,33,A gắn nhãn (BM25),R@600t,0.2121,B (BM25),-0.2121,-0.3939,-0.0303
+viết theo tình huống · khoan,33,A gắn nhãn (BM25),MRR,0.3934,B (BM25),-0.0306,-0.1944,0.1317
+viết theo tình huống · khoan,33,B,R@5,0.7273,B,0.0,0.0,0.0
+viết theo tình huống · khoan,33,B,R@600t,0.5758,B,0.0,0.0,0.0
+viết theo tình huống · khoan,33,B,MRR,0.5332,B,0.0,0.0,0.0
+viết theo tình huống · khoan,33,B (BM25),R@5,0.6061,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,33,B (BM25),R@600t,0.4242,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,33,B (BM25),MRR,0.424,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,33,KS,R@5,0.7273,B,0.0,0.0,0.0
+viết theo tình huống · khoan,33,KS,R@600t,0.5758,B,0.0,0.0,0.0
+viết theo tình huống · khoan,33,KS,MRR,0.5281,B,-0.0051,-0.0152,0.0
+viết theo tình huống · khoan,33,KS (BM25),R@5,0.6061,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,33,KS (BM25),R@600t,0.4242,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,33,KS (BM25),MRR,0.4263,B (BM25),0.0022,0.0,0.006
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn,R@5,1.0,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn,R@600t,0.6,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn,MRR,0.7333,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),R@600t,0.8,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),MRR,0.85,B (BM25),-0.0167,-0.05,0.0
+viết theo tình huống · khong_co_dieu,5,B,R@5,1.0,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,B,R@600t,0.6,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,B,MRR,0.7333,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,B (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,B (BM25),R@600t,0.8,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,B (BM25),MRR,0.8667,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,5,KS,R@5,0.6,B,-0.4,-0.8,0.0
+viết theo tình huống · khong_co_dieu,5,KS,R@600t,0.6,B,0.0,-0.6,0.6
+viết theo tình huống · khong_co_dieu,5,KS,MRR,0.425,B,-0.3083,-0.8,0.2
+viết theo tình huống · khong_co_dieu,5,KS (BM25),R@5,0.6,B (BM25),-0.4,-0.8,0.0
+viết theo tình huống · khong_co_dieu,5,KS (BM25),R@600t,0.6,B (BM25),-0.2,-0.8,0.4
+viết theo tình huống · khong_co_dieu,5,KS (BM25),MRR,0.5,B (BM25),-0.3667,-0.8,0.0667
+170 câu (LLM viết),170,A gắn nhãn,R@5,0.7353,B,-0.0118,-0.0706,0.0529
+170 câu (LLM viết),170,A gắn nhãn,R@600t,0.4588,B,-0.1353,-0.2118,-0.0647
+170 câu (LLM viết),170,A gắn nhãn,MRR,0.5759,B,0.0082,-0.0445,0.0583
+170 câu (LLM viết),170,A gắn nhãn (BM25),R@5,0.7941,B (BM25),-0.0118,-0.0647,0.0412
+170 câu (LLM viết),170,A gắn nhãn (BM25),R@600t,0.4824,B (BM25),-0.1529,-0.2235,-0.0824
+170 câu (LLM viết),170,A gắn nhãn (BM25),MRR,0.6187,B (BM25),-0.0209,-0.0666,0.0262
+170 câu (LLM viết),170,B,R@5,0.7471,B,0.0,0.0,0.0
+170 câu (LLM viết),170,B,R@600t,0.5941,B,0.0,0.0,0.0
+170 câu (LLM viết),170,B,MRR,0.5676,B,0.0,0.0,0.0
+170 câu (LLM viết),170,B (BM25),R@5,0.8059,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết),170,B (BM25),R@600t,0.6353,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết),170,B (BM25),MRR,0.6397,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết),170,KS,R@5,0.7765,B,0.0294,0.0,0.0647
+170 câu (LLM viết),170,KS,R@600t,0.6941,B,0.1,0.0588,0.1471
+170 câu (LLM viết),170,KS,MRR,0.5903,B,0.0227,-0.0096,0.0563
+170 câu (LLM viết),170,KS (BM25),R@5,0.7941,B (BM25),-0.0118,-0.0412,0.0176
+170 câu (LLM viết),170,KS (BM25),R@600t,0.6882,B (BM25),0.0529,0.0118,0.0941
+170 câu (LLM viết),170,KS (BM25),MRR,0.6571,B (BM25),0.0174,-0.0077,0.0444
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn,R@5,0.2105,B,-0.1579,-0.3684,0.0526
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn,R@600t,0.0,B,-0.2632,-0.4737,-0.0526
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn,MRR,0.0895,B,-0.0764,-0.1588,-0.0033
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn (BM25),R@5,0.2632,B (BM25),-0.1579,-0.3684,0.0
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn (BM25),R@600t,0.0,B (BM25),-0.2105,-0.4211,-0.0526
+170 câu (LLM viết) · dan_chieu,19,A gắn nhãn (BM25),MRR,0.1095,B (BM25),-0.0706,-0.1272,-0.0197
+170 câu (LLM viết) · dan_chieu,19,B,R@5,0.3684,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,B,R@600t,0.2632,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,B,MRR,0.1659,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,B (BM25),R@5,0.4211,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,B (BM25),R@600t,0.2105,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,B (BM25),MRR,0.1801,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS,R@5,0.3684,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS,R@600t,0.2632,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS,MRR,0.1659,B,0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS (BM25),R@5,0.4211,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS (BM25),R@600t,0.2105,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dan_chieu,19,KS (BM25),MRR,0.1801,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn,R@5,0.68,B,0.12,-0.08,0.32
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn,R@600t,0.24,B,-0.2,-0.36,-0.04
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn,MRR,0.4035,B,-0.035,-0.1639,0.0901
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn (BM25),R@5,0.72,B (BM25),0.16,-0.04,0.32
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn (BM25),R@600t,0.32,B (BM25),-0.16,-0.36,0.04
+170 câu (LLM viết) · dieu_dai,25,A gắn nhãn (BM25),MRR,0.4584,B (BM25),0.0121,-0.1499,0.1698
+170 câu (LLM viết) · dieu_dai,25,B,R@5,0.56,B,0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,B,R@600t,0.44,B,0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,B,MRR,0.4385,B,0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,B (BM25),R@5,0.56,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,B (BM25),R@600t,0.48,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,B (BM25),MRR,0.4464,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · dieu_dai,25,KS,R@5,0.6,B,0.04,0.0,0.12
+170 câu (LLM viết) · dieu_dai,25,KS,R@600t,0.48,B,0.04,0.0,0.12
+170 câu (LLM viết) · dieu_dai,25,KS,MRR,0.4317,B,-0.0068,-0.024,0.01
+170 câu (LLM viết) · dieu_dai,25,KS (BM25),R@5,0.52,B (BM25),-0.04,-0.12,0.0
+170 câu (LLM viết) · dieu_dai,25,KS (BM25),R@600t,0.4,B (BM25),-0.08,-0.2,0.0
+170 câu (LLM viết) · dieu_dai,25,KS (BM25),MRR,0.4364,B (BM25),-0.01,-0.0467,0.024
+170 câu (LLM viết) · don_gian,50,A gắn nhãn,R@5,0.86,B,-0.02,-0.14,0.1
+170 câu (LLM viết) · don_gian,50,A gắn nhãn,R@600t,0.56,B,-0.24,-0.42,-0.06
+170 câu (LLM viết) · don_gian,50,A gắn nhãn,MRR,0.7019,B,-0.0253,-0.1415,0.0914
+170 câu (LLM viết) · don_gian,50,A gắn nhãn (BM25),R@5,0.96,B (BM25),-0.02,-0.1,0.04
+170 câu (LLM viết) · don_gian,50,A gắn nhãn (BM25),R@600t,0.64,B (BM25),-0.26,-0.4,-0.12
+170 câu (LLM viết) · don_gian,50,A gắn nhãn (BM25),MRR,0.7817,B (BM25),-0.0823,-0.163,0.0
+170 câu (LLM viết) · don_gian,50,B,R@5,0.88,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,B,R@600t,0.8,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,B,MRR,0.7272,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,B (BM25),R@5,0.98,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,B (BM25),R@600t,0.9,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,B (BM25),MRR,0.864,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,KS,R@5,0.88,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,KS,R@600t,0.8,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,KS,MRR,0.7267,B,-0.0005,-0.0014,0.0
+170 câu (LLM viết) · don_gian,50,KS (BM25),R@5,0.98,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,KS (BM25),R@600t,0.9,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_gian,50,KS (BM25),MRR,0.864,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn,R@5,0.8,B,0.0333,-0.1,0.1667
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn,R@600t,0.5667,B,0.1,-0.0667,0.2667
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn,MRR,0.6738,B,0.141,0.0308,0.2515
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn (BM25),R@5,0.8,B (BM25),-0.0667,-0.2333,0.1
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn (BM25),R@600t,0.4667,B (BM25),-0.1333,-0.3,0.0
+170 câu (LLM viết) · don_vi_dai,30,A gắn nhãn (BM25),MRR,0.6216,B (BM25),-0.0149,-0.1061,0.08
+170 câu (LLM viết) · don_vi_dai,30,B,R@5,0.7667,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,B,R@600t,0.4667,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,B,MRR,0.5328,B,0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,B (BM25),R@5,0.8667,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,B (BM25),R@600t,0.6,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,B (BM25),MRR,0.6365,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · don_vi_dai,30,KS,R@5,0.8667,B,0.1,-0.0667,0.2667
+170 câu (LLM viết) · don_vi_dai,30,KS,R@600t,0.8333,B,0.3667,0.1667,0.5667
+170 câu (LLM viết) · don_vi_dai,30,KS,MRR,0.6517,B,0.1189,-0.0466,0.2778
+170 câu (LLM viết) · don_vi_dai,30,KS (BM25),R@5,0.8667,B (BM25),0.0,-0.1333,0.1333
+170 câu (LLM viết) · don_vi_dai,30,KS (BM25),R@600t,0.7667,B (BM25),0.1667,0.0333,0.3333
+170 câu (LLM viết) · don_vi_dai,30,KS (BM25),MRR,0.7111,B (BM25),0.0746,-0.0365,0.1964
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn,R@5,0.9048,B,0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn,R@600t,0.7619,B,0.0476,0.0,0.1429
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn,MRR,0.7857,B,0.0357,0.0,0.1071
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn (BM25),R@600t,0.7143,B (BM25),0.0476,0.0,0.1429
+170 câu (LLM viết) · khong_co_dieu,21,A gắn nhãn (BM25),MRR,0.8571,B (BM25),0.0397,0.0,0.0952
+170 câu (LLM viết) · khong_co_dieu,21,B,R@5,0.9048,B,0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,B,R@600t,0.7143,B,0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,B,MRR,0.75,B,0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,B (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,B (BM25),R@600t,0.6667,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,B (BM25),MRR,0.8175,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · khong_co_dieu,21,KS,R@5,0.9524,B,0.0476,0.0,0.1429
+170 câu (LLM viết) · khong_co_dieu,21,KS,R@600t,0.9524,B,0.2381,0.0476,0.4286
+170 câu (LLM viết) · khong_co_dieu,21,KS,MRR,0.7778,B,0.0278,-0.123,0.1786
+170 câu (LLM viết) · khong_co_dieu,21,KS (BM25),R@5,0.9524,B (BM25),-0.0476,-0.1429,0.0
+170 câu (LLM viết) · khong_co_dieu,21,KS (BM25),R@600t,0.9524,B (BM25),0.2857,0.0952,0.4762
+170 câu (LLM viết) · khong_co_dieu,21,KS (BM25),MRR,0.8639,B (BM25),0.0465,-0.0686,0.1684
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn,R@5,0.72,B,-0.08,-0.24,0.08
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn,R@600t,0.44,B,-0.2,-0.4,0.0
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn,MRR,0.572,B,0.0004,-0.137,0.164
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn (BM25),R@5,0.76,B (BM25),0.0,-0.16,0.16
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn (BM25),R@600t,0.52,B (BM25),-0.08,-0.32,0.16
+170 câu (LLM viết) · xuyen_khoan,25,A gắn nhãn (BM25),MRR,0.6364,B (BM25),0.0484,-0.1196,0.218
+170 câu (LLM viết) · xuyen_khoan,25,B,R@5,0.8,B,0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,B,R@600t,0.64,B,0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,B,MRR,0.5717,B,0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,B (BM25),R@5,0.76,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,B (BM25),R@600t,0.6,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,B (BM25),MRR,0.588,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS,R@5,0.8,B,0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS,R@600t,0.64,B,0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS,MRR,0.5677,B,-0.004,-0.012,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS (BM25),R@5,0.76,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS (BM25),R@600t,0.6,B (BM25),0.0,0.0,0.0
+170 câu (LLM viết) · xuyen_khoan,25,KS (BM25),MRR,0.588,B (BM25),0.0,0.0,0.0
