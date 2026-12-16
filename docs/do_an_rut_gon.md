@@ -298,12 +298,14 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 | Gốc (halong, Qwen3-4B Q4_0, 80 VB) | 170 | 0,582 | 0,459 | 0,506 | 0,624 |
 | Truy hồi BM25 [10] | 170 | 0,618 | – | 0,553 | 0,629 |
 | Kho 205 VB (thêm 125 văn bản đã tải sẵn) | 170 | 0,541 | 0,406 | – | 0,553 |
+| Kho 400 VB (thêm tiếp 195 VBQPPL trung ương) | 170 | 0,547 | 0,394 | – | 0,559 |
 | Gốc | 87 | 0,563 | 0,494 | 0,460 | 0,586 |
 | Qwen3-4B Q4_K_M | 87 | 0,540 | 0,471 | 0,448 | 0,552 |
 | Qwen3-8B Q4_K_M | 87 | 0,540 | 0,402 | 0,402 | 0,552 |
 
-- B+ kém B ở mọi điều kiện (kho rộng −0,135, 8B −0,138, khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
-- Kho rộng làm mọi phương pháp giảm 0,02–0,04 Recall@5/MRR, thứ tự không đổi. BM25 cho Recall@5 cao hơn truy hồi dày.
+- B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138; khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
+- Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80, thứ tự theo MRR không đổi. 195 văn bản thêm lấy từ
+  bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi dày.
 - Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu người chấm 50 câu: chờ.
@@ -316,7 +318,7 @@ Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
 ## 6. Hạn chế
 
-- Kho 80 văn bản (kiểm thêm kho 205 văn bản ở 5.6). Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
+- Kho 80 văn bản (kiểm thêm kho 205 và 400 văn bản ở 5.6). Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
 - Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt. Bộ trích xuất trích
   dẫn có độ khớp 0,825.
 - Chưa xử lý dẫn chiếu chéo và hiệu lực theo thời gian. Nhóm dẫn chiếu: B chỉ trích dẫn đúng 1/9 câu.

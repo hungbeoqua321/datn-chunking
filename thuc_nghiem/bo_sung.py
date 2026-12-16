@@ -3,6 +3,7 @@
     python -m thuc_nghiem.bo_sung mau            # hai tệp cho NGƯỜI điền: eval/cau_hoi_nguoi/mau.csv, eval/cham_nguoi/mau.csv
     python -m thuc_nghiem.bo_sung bm25           # truy hồi bằng BM25 [10] thay halong → ket_qua/bo_sung_bm25.csv
     python -m thuc_nghiem.bo_sung sinh_bm25      # sinh B, A gắn nhãn, KS·N trên 170 câu với ngữ cảnh BM25
+    python -m crawl.nguon_hf && python -m thuc_nghiem.bo_sung kho_400   # kho 205 + 195 văn bản; rồi danh_gia_400, sinh_400
     python -m thuc_nghiem.bo_sung kho_rong       # thêm văn bản vào kho làm nhiễu, dựng chỉ mục *_R
     python -m thuc_nghiem.bo_sung danh_gia_rong  # truy hồi trên kho rộng → ket_qua/bo_sung_kho_rong.csv
     python -m thuc_nghiem.bo_sung sinh_rong      # sinh B, B+, KS·N trên 170 câu với kho rộng
@@ -264,20 +265,39 @@ def _them() -> list:
     return ra
 
 
-def kho_rong() -> None:
+# Kho 400: kho 205 cộng 195 VBQPPL trung ương lấy bằng crawl/nguon_hf.py (nhiều ngành, từ 2010).
+NGUON_R2 = {pp: (RONG / "index", f"{pp}_R2_s0") for pp in NGUON_R}
+
+
+def _them2() -> list:
+    from chunking.base import Document
+    ra = []
+    for m in csv.DictReader(open(RONG / "van_ban_them2.csv", encoding="utf-8")):
+        ra.append(Document(doc_id=m["id"], so_hieu=m["so_hieu"], loai_van_ban=m["loai_van_ban"], trich_yeu=m["trich_yeu"],
+                           text=(RONG / "them2" / "clean" / f"{m['id']}.txt").read_text(encoding="utf-8"),
+                           nhom="them2", meta=m))
+    return ra
+
+
+def kho_400() -> None:
+    kho_rong(_them2(), NGUON_R, NGUON_R2, None)
+
+
+def kho_rong(docs=None, nen=None, dich=NGUON_R, ghi="van_ban_them.csv") -> None:
     from chunking import fixed, hybrid, semantic, sentence, structural
     from chunking.sentence import tach_cau
     from chunking.semantic import cum_cau
     from rag import chi_muc
     from thuc_nghiem import quet_tong as qt
-    docs = _them()
+    docs, nen = docs or _them(), nen or NGUON
     print(f"thêm {len(docs)} văn bản, {sum(len(d.text.split()) for d in docs)} từ", flush=True)
     (RONG / "index").mkdir(parents=True, exist_ok=True)
-    with open(RONG / "van_ban_them.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["doc_id", "so_hieu", "loai_van_ban", "hieu_luc", "so_tu"])
-        for d in docs:
-            w.writerow([d.doc_id, d.so_hieu, d.loai_van_ban, d.meta.get("hieu_luc"), len(d.text.split())])
+    if ghi:
+        with open(RONG / ghi, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["doc_id", "so_hieu", "loai_van_ban", "hieu_luc", "so_tu"])
+            for d in docs:
+                w.writerow([d.doc_id, d.so_hieu, d.loai_van_ban, d.meta.get("hieu_luc"), len(d.text.split())])
     semantic.GIOI_HAN_GIAY = None
     semantic.chuan_bi(docs)
     cum = set()                       # KS: cụm 3 câu của đơn vị > 350 từ và của văn bản không chia Điều
@@ -297,12 +317,12 @@ def kho_rong() -> None:
             "D": lambda: [c for d in docs for c in semantic.chunk(d, 0)],
             "KS": lambda: qt.chunk_cau_hinh("KS", docs)}
     for pp, f in dung.items():
-        thu, ten = NGUON_R[pp]
+        thu, ten = dich[pp]
         if (thu / ten / "emb.f32").exists():
             print("có rồi:", ten)
             continue
         moi = [c.dict() for c in f()]
-        m0, cs0 = _nap(*NGUON[pp])
+        m0, cs0 = _nap(*nen[pp])
         idx = chi_muc.nhung_bo_dem([c["text"] for c in moi])
         bo = np.memmap(chi_muc.CACHE, dtype=np.float32, mode="r").reshape(-1, chi_muc.DIM)
         m1 = np.stack([bo[idx[chi_muc.sha(c["text"])]] for c in moi])
@@ -313,6 +333,20 @@ def kho_rong() -> None:
                                                encoding="utf-8")
         np.concatenate([m0, m1]).astype(np.float32).tofile(thu / ten / "emb.f32")
         print(f"{ten}: {len(cs0)} + {len(cs1)} chunk", flush=True)
+
+
+def danh_gia_400() -> None:
+    """Ba cỡ kho 80, 205, 400 trên cùng câu hỏi; hiệu so với B cùng cỡ kho."""
+    from rag import nhung
+    kq = {}
+    for tb, ds in _bo_cau_hoi().items():
+        v = nhung.nhung([x["question"] for x in ds])
+        for co, kho in ((80, NGUON), (205, NGUON_R), (400, NGUON_R2)):
+            for pp in NGUON_R:
+                m, cs = _nap(*kho[pp])
+                s = v @ m.T
+                kq[tb, f"{pp}|{co}"] = [[cs[i] for i in np.argsort(-r)[:ch.K_UNG_VIEN]] for r in s]
+    _bang_truy_hoi(kq, "bo_sung_kho_400.csv", goc=lambda pp: "B|" + pp.split("|")[1])
 
 
 def danh_gia_rong() -> None:
@@ -458,6 +492,12 @@ def sinh_rong() -> None:
     _sinh("bo_sung_sinh_rong.jsonl", ["B·goc", "B+·goc", "KS·N"], _170(), _tim_dense(NGUON_R))
 
 
+def sinh_400() -> None:
+    from rag import truy_hoi
+    truy_hoi._VAN_BAN.update({d.doc_id: d.text for d in _them2()})      # B+ mở rộng lên Điều cần nguyên văn
+    _sinh("bo_sung_sinh_400.jsonl", ["B·goc", "B+·goc", "KS·N"], _170(), _tim_dense(NGUON_R2))
+
+
 def sinh_8b() -> None:
     _sinh("bo_sung_sinh_8b.jsonl", list(BIEN), _85(), _tim_dense(NGUON))
 
@@ -467,7 +507,7 @@ def sinh_4bkm() -> None:
 
 
 # ─────────────────────────────── chấm trích dẫn ───────────────────────────────
-TEP_SINH = {"BM25": "bo_sung_sinh_bm25.jsonl", "kho rộng": "bo_sung_sinh_rong.jsonl",
+TEP_SINH = {"BM25": "bo_sung_sinh_bm25.jsonl", "kho rộng": "bo_sung_sinh_rong.jsonl", "kho 400": "bo_sung_sinh_400.jsonl",
             "Qwen3-8B Q4_K_M": "bo_sung_sinh_8b.jsonl", "Qwen3-4B Q4_K_M": "bo_sung_sinh_4bkm.jsonl"}
 
 
@@ -477,7 +517,7 @@ def _doc(p: Path) -> list[dict]:
 
 def _nap_so_hieu() -> None:
     from eval import cham_trich_dan as ct, trich_dan
-    for thu, ten in list(NGUON.values()) + list(NGUON_R.values()):
+    for thu, ten in list(NGUON.values()) + list(NGUON_R.values()) + list(NGUON_R2.values()):
         if not (thu / ten / "chunks.jsonl").exists():
             continue
         for c in _doc(thu / ten / "chunks.jsonl"):
