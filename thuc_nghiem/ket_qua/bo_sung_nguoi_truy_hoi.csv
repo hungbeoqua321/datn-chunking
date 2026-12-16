@@ -1,58 +1,58 @@
 tap,n,pp,do_do,gia_tri,so_voi,hieu,ci_duoi,ci_tren
-viết theo tình huống,38,A gắn nhãn,R@5,0.7105,B,-0.0526,-0.2105,0.1053
-viết theo tình huống,38,A gắn nhãn,R@600t,0.3947,B,-0.1842,-0.3421,-0.0263
-viết theo tình huống,38,A gắn nhãn,MRR,0.5118,B,-0.0477,-0.1803,0.0914
-viết theo tình huống,38,A gắn nhãn (BM25),R@5,0.7632,B (BM25),0.1053,-0.0263,0.2368
-viết theo tình huống,38,A gắn nhãn (BM25),R@600t,0.2895,B (BM25),-0.1842,-0.3421,-0.0263
-viết theo tình huống,38,A gắn nhãn (BM25),MRR,0.4535,B (BM25),-0.0288,-0.1647,0.1048
-viết theo tình huống,38,B,R@5,0.7632,B,0.0,0.0,0.0
-viết theo tình huống,38,B,R@600t,0.5789,B,0.0,0.0,0.0
-viết theo tình huống,38,B,MRR,0.5595,B,0.0,0.0,0.0
-viết theo tình huống,38,B (BM25),R@5,0.6579,B (BM25),0.0,0.0,0.0
-viết theo tình huống,38,B (BM25),R@600t,0.4737,B (BM25),0.0,0.0,0.0
-viết theo tình huống,38,B (BM25),MRR,0.4823,B (BM25),0.0,0.0,0.0
-viết theo tình huống,38,KS,R@5,0.7105,B,-0.0526,-0.1053,0.0
-viết theo tình huống,38,KS,R@600t,0.5789,B,0.0,-0.0789,0.0789
-viết theo tình huống,38,KS,MRR,0.5145,B,-0.045,-0.1053,0.0219
-viết theo tình huống,38,KS (BM25),R@5,0.6053,B (BM25),-0.0526,-0.1053,0.0
-viết theo tình huống,38,KS (BM25),R@600t,0.4474,B (BM25),-0.0263,-0.1053,0.0526
-viết theo tình huống,38,KS (BM25),MRR,0.436,B (BM25),-0.0463,-0.1034,0.0132
-viết theo tình huống · khoan,33,A gắn nhãn,R@5,0.6667,B,-0.0606,-0.2424,0.1212
-viết theo tình huống · khoan,33,A gắn nhãn,R@600t,0.3636,B,-0.2121,-0.3939,-0.0303
-viết theo tình huống · khoan,33,A gắn nhãn,MRR,0.4783,B,-0.0549,-0.2101,0.0941
-viết theo tình huống · khoan,33,A gắn nhãn (BM25),R@5,0.7273,B (BM25),0.1212,-0.0303,0.2727
-viết theo tình huống · khoan,33,A gắn nhãn (BM25),R@600t,0.2121,B (BM25),-0.2121,-0.3939,-0.0303
-viết theo tình huống · khoan,33,A gắn nhãn (BM25),MRR,0.3934,B (BM25),-0.0306,-0.1944,0.1317
-viết theo tình huống · khoan,33,B,R@5,0.7273,B,0.0,0.0,0.0
-viết theo tình huống · khoan,33,B,R@600t,0.5758,B,0.0,0.0,0.0
-viết theo tình huống · khoan,33,B,MRR,0.5332,B,0.0,0.0,0.0
-viết theo tình huống · khoan,33,B (BM25),R@5,0.6061,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khoan,33,B (BM25),R@600t,0.4242,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khoan,33,B (BM25),MRR,0.424,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khoan,33,KS,R@5,0.7273,B,0.0,0.0,0.0
-viết theo tình huống · khoan,33,KS,R@600t,0.5758,B,0.0,0.0,0.0
-viết theo tình huống · khoan,33,KS,MRR,0.5281,B,-0.0051,-0.0152,0.0
-viết theo tình huống · khoan,33,KS (BM25),R@5,0.6061,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khoan,33,KS (BM25),R@600t,0.4242,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khoan,33,KS (BM25),MRR,0.4263,B (BM25),0.0022,0.0,0.006
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn,R@5,1.0,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn,R@600t,0.6,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn,MRR,0.7333,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),R@600t,0.8,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,A gắn nhãn (BM25),MRR,0.85,B (BM25),-0.0167,-0.05,0.0
-viết theo tình huống · khong_co_dieu,5,B,R@5,1.0,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,B,R@600t,0.6,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,B,MRR,0.7333,B,0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,B (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,B (BM25),R@600t,0.8,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,B (BM25),MRR,0.8667,B (BM25),0.0,0.0,0.0
-viết theo tình huống · khong_co_dieu,5,KS,R@5,0.6,B,-0.4,-0.8,0.0
-viết theo tình huống · khong_co_dieu,5,KS,R@600t,0.6,B,0.0,-0.6,0.6
-viết theo tình huống · khong_co_dieu,5,KS,MRR,0.425,B,-0.3083,-0.8,0.2
-viết theo tình huống · khong_co_dieu,5,KS (BM25),R@5,0.6,B (BM25),-0.4,-0.8,0.0
-viết theo tình huống · khong_co_dieu,5,KS (BM25),R@600t,0.6,B (BM25),-0.2,-0.8,0.4
-viết theo tình huống · khong_co_dieu,5,KS (BM25),MRR,0.5,B (BM25),-0.3667,-0.8,0.0667
+viết theo tình huống,40,A gắn nhãn,R@5,0.875,B,0.05,-0.075,0.175
+viết theo tình huống,40,A gắn nhãn,R@600t,0.525,B,-0.175,-0.35,0.025
+viết theo tình huống,40,A gắn nhãn,MRR,0.6688,B,-0.0036,-0.1441,0.1411
+viết theo tình huống,40,A gắn nhãn (BM25),R@5,0.8,B (BM25),0.0,-0.15,0.125
+viết theo tình huống,40,A gắn nhãn (BM25),R@600t,0.575,B (BM25),0.0,-0.15,0.15
+viết theo tình huống,40,A gắn nhãn (BM25),MRR,0.6682,B (BM25),0.0623,-0.0525,0.1782
+viết theo tình huống,40,B,R@5,0.825,B,0.0,0.0,0.0
+viết theo tình huống,40,B,R@600t,0.7,B,0.0,0.0,0.0
+viết theo tình huống,40,B,MRR,0.6724,B,0.0,0.0,0.0
+viết theo tình huống,40,B (BM25),R@5,0.8,B (BM25),0.0,0.0,0.0
+viết theo tình huống,40,B (BM25),R@600t,0.575,B (BM25),0.0,0.0,0.0
+viết theo tình huống,40,B (BM25),MRR,0.6059,B (BM25),0.0,0.0,0.0
+viết theo tình huống,40,KS,R@5,0.825,B,0.0,0.0,0.0
+viết theo tình huống,40,KS,R@600t,0.775,B,0.075,0.025,0.125
+viết theo tình huống,40,KS,MRR,0.6974,B,0.025,-0.0375,0.0708
+viết theo tình huống,40,KS (BM25),R@5,0.8,B (BM25),0.0,0.0,0.0
+viết theo tình huống,40,KS (BM25),R@600t,0.575,B (BM25),0.0,-0.075,0.075
+viết theo tình huống,40,KS (BM25),MRR,0.6025,B (BM25),-0.0034,-0.0606,0.0488
+viết theo tình huống · khoan,34,A gắn nhãn,R@5,0.8529,B,0.0588,-0.0882,0.2059
+viết theo tình huống · khoan,34,A gắn nhãn,R@600t,0.5294,B,-0.2059,-0.4118,0.0588
+viết theo tình huống · khoan,34,A gắn nhãn,MRR,0.6668,B,0.0031,-0.154,0.1839
+viết theo tình huống · khoan,34,A gắn nhãn (BM25),R@5,0.7647,B (BM25),0.0,-0.1471,0.1471
+viết theo tình huống · khoan,34,A gắn nhãn (BM25),R@600t,0.5294,B (BM25),0.0,-0.2059,0.1765
+viết theo tình huống · khoan,34,A gắn nhãn (BM25),MRR,0.6292,B (BM25),0.0733,-0.0572,0.2061
+viết theo tình huống · khoan,34,B,R@5,0.7941,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,B,R@600t,0.7353,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,B,MRR,0.6636,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,B (BM25),R@5,0.7647,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,34,B (BM25),R@600t,0.5294,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,34,B (BM25),MRR,0.556,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS,R@5,0.7941,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS,R@600t,0.7353,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS,MRR,0.6636,B,0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS (BM25),R@5,0.7647,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS (BM25),R@600t,0.5294,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khoan,34,KS (BM25),MRR,0.5558,B (BM25),-0.0001,-0.004,0.0031
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn,R@5,1.0,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn,R@600t,0.5,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn,MRR,0.6806,B,-0.0417,-0.125,0.0
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn (BM25),R@600t,0.8333,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,A gắn nhãn (BM25),MRR,0.8889,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B,R@5,1.0,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B,R@600t,0.5,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B,MRR,0.7222,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B (BM25),R@600t,0.8333,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,B (BM25),MRR,0.8889,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,KS,R@5,1.0,B,0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,KS,R@600t,1.0,B,0.5,0.1667,0.8333
+viết theo tình huống · khong_co_dieu,6,KS,MRR,0.8889,B,0.1667,-0.2222,0.4722
+viết theo tình huống · khong_co_dieu,6,KS (BM25),R@5,1.0,B (BM25),0.0,0.0,0.0
+viết theo tình huống · khong_co_dieu,6,KS (BM25),R@600t,0.8333,B (BM25),0.0,-0.5,0.5
+viết theo tình huống · khong_co_dieu,6,KS (BM25),MRR,0.8667,B (BM25),-0.0222,-0.4,0.3333
 170 câu (LLM viết),170,A gắn nhãn,R@5,0.7353,B,-0.0118,-0.0706,0.0529
 170 câu (LLM viết),170,A gắn nhãn,R@600t,0.4588,B,-0.1353,-0.2118,-0.0647
 170 câu (LLM viết),170,A gắn nhãn,MRR,0.5759,B,0.0082,-0.0445,0.0583

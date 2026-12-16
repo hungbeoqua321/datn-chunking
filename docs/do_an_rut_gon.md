@@ -308,11 +308,12 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
   bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi dày.
 - Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
-  (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu người chấm 50 câu: chờ.
+  (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu một người chấm trên 50 câu:
+  khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89; 4 câu là điểm tạm, 9 câu đã trao đổi trước).
 
-- Bộ 38 câu viết theo tình huống đời thường (Claude viết, không phải người; `eval/cau_hoi_nguoi/mau.csv`): trùng từ với
-  gold 0,51 (bộ 170: 0,70). Recall@5 của B: truy hồi dày 0,763 (≈ 0,747), BM25 tụt còn 0,658 (từ 0,806). Trích dẫn
-  mức Điều: B 0,500, KS·N 0,500, A gắn nhãn 0,421; tỷ lệ "không đủ căn cứ" 24–26%.
+- Bộ 40 câu người làm đồ án viết theo tình huống đời thường (`eval/cau_hoi_nguoi/mau.csv`; bản nháp 38 câu của Claude ở
+  `ban_nhap_claude.csv`): trùng từ với gold 0,56 (bộ 170: 0,70). Recall@5 của B: truy hồi dày 0,825, BM25 0,800. Trích dẫn
+  mức Điều: KS·N 0,550, B 0,500, A gắn nhãn 0,475; mức khoản A gắn nhãn kém B 0,175 [−0,325; −0,050].
 
 Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
