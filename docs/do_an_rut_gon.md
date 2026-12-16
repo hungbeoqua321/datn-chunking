@@ -309,7 +309,7 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 - Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu một người chấm trên 50 câu:
-  khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89; 4 câu là điểm tạm, 9 câu đã trao đổi trước).
+  khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89; 9 câu đã trao đổi trước).
 
 - Bộ 40 câu người làm đồ án viết theo tình huống đời thường (`eval/cau_hoi_nguoi/mau.csv`; bản nháp 38 câu của Claude ở
   `ban_nhap_claude.csv`): trùng từ với gold 0,56 (bộ 170: 0,70). Recall@5 của B: truy hồi dày 0,825, BM25 0,800. Trích dẫn
