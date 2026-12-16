@@ -9,6 +9,9 @@
     python -m thuc_nghiem.bo_sung sinh_rong      # sinh B, B+, KS·N trên 170 câu với kho rộng
     python -m thuc_nghiem.bo_sung sinh_8b        # llama-server chạy Qwen3-8B; 85 câu đại diện
     python -m thuc_nghiem.bo_sung sinh_4bkm      # như trên nhưng Qwen3-4B Q4_K_M (cùng kiểu lượng tử hoá với 8B)
+    python -m thuc_nghiem.bo_sung tai_bge        # tải BAAI/bge-m3 (2,3 GB) vào models/bge_m3, kiểm sha256
+    NHUNG_DEVICE=cuda python -m thuc_nghiem.bo_sung nhung_bge   # nhúng lại đúng các chunk cũ bằng BGE-M3 → ket_qua/bo_sung_bge.csv
+    python -m thuc_nghiem.bo_sung sinh_bge       # sinh B, B+, A gắn nhãn, KS·N trên 170 câu với ngữ cảnh BGE-M3
     python -m thuc_nghiem.bo_sung cham           # chấm trích dẫn mọi lượt sinh bổ sung → ket_qua/bo_sung_sinh.csv
     python -m thuc_nghiem.bo_sung hieu_chinh     # Holm cho họ so sánh chính → ket_qua/bo_sung_holm.csv
     python -m thuc_nghiem.bo_sung nguoi_truy_hoi # bộ câu hỏi viết theo tình huống (eval/cau_hoi_nguoi): truy hồi + trùng từ
@@ -241,6 +244,89 @@ def bm25() -> None:
     _bang_truy_hoi(kq, "bo_sung_halong.csv")
 
 
+# ─────────────────────────────── mô hình nhúng thứ hai: BGE-M3 (5.4) ───────────────────────────────
+# Chunk giữ nguyên (D và P10 vẫn cắt theo halong), chỉ đổi mô hình nhúng lúc truy hồi. Giới hạn 512 token như halong;
+# hai mô hình cùng bộ tách từ XLM-R nên phần bị cắt của mỗi chunk cũng như nhau.
+BGE = {"repo": "BAAI/bge-m3", "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+       "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"}
+BGE_MODEL = ch.GOC / "models" / "bge_m3"
+BGE_INDEX = Path("E:/bge_m3")
+
+
+def tai_bge() -> None:
+    import hashlib
+    from huggingface_hub import snapshot_download
+    snapshot_download(BGE["repo"], revision=BGE["revision"], local_dir=BGE_MODEL,
+                      allow_patterns=["*.json", "*.model", "pytorch_model.bin"], ignore_patterns=["onnx/*"])
+    with open(BGE_MODEL / "pytorch_model.bin", "rb") as fh:
+        h = hashlib.file_digest(fh, "sha256").hexdigest()
+    assert h == BGE["sha256"], f"sai sha256: {h}"
+    print("ok sha256")
+
+
+def _mo_hinh_bge():
+    import os
+    import torch
+    from sentence_transformers import SentenceTransformer
+    tb = os.environ.get("NHUNG_DEVICE", "cpu")
+    m = SentenceTransformer(str(BGE_MODEL), device=tb, model_kwargs={"dtype": torch.float16 if tb == "cuda" else torch.float32})
+    m.max_seq_length = 512
+    return m
+
+
+def _nhung_bge(m, t: list[str], lo: int = 16) -> np.ndarray:
+    return m.encode(t, batch_size=lo, convert_to_numpy=True, normalize_embeddings=True,
+                    show_progress_bar=len(t) > 1000).astype(np.float32)
+
+
+def _nap_bge(pp: str):
+    _, cs = _nap(*NGUON[pp])
+    m = np.load(BGE_INDEX / f"{NGUON[pp][1]}.npy")
+    assert len(m) == len(cs)
+    return m, cs
+
+
+def _cau_hoi_bge() -> dict[str, np.ndarray]:
+    d = np.load(BGE_INDEX / "cau_hoi.npz")
+    return dict(zip(d["q"].tolist(), d["v"]))
+
+
+def nhung_bge() -> None:
+    BGE_INDEX.mkdir(exist_ok=True)
+    m, bo, hoi = _mo_hinh_bge(), {}, _bo_cau_hoi()
+    for pp, (_, ten) in NGUON.items():
+        tep = BGE_INDEX / f"{ten}.npy"
+        t = [c["text"] for c in _nap(*NGUON[pp])[1]]
+        if tep.exists():
+            bo.update(zip(t, np.load(tep)))
+            continue
+        moi = [x for x in dict.fromkeys(t) if x not in bo]
+        print(f"{pp}: {len(t)} chunk, nhúng mới {len(moi)}", flush=True)
+        if moi:
+            bo.update(zip(moi, _nhung_bge(m, moi)))
+        np.save(tep, np.stack([bo[x] for x in t]))
+    q = list(dict.fromkeys(x["question"] for ds in [*hoi.values(), _nguoi()] for x in ds))
+    np.savez(BGE_INDEX / "cau_hoi.npz", q=np.array(q), v=_nhung_bge(m, q))
+    danh_gia_bge()
+
+
+def danh_gia_bge() -> None:
+    v, kq = _cau_hoi_bge(), {}
+    bo = _bo_cau_hoi() | {"40 câu": _nguoi()}
+    for pp in NGUON:
+        m, cs = _nap_bge(pp)
+        for tb, ds in bo.items():
+            kq[tb, pp] = [[cs[i] for i in np.argsort(-(m @ v[x["question"]]))[:ch.K_UNG_VIEN]] for x in ds]
+    _bang_truy_hoi(kq, "bo_sung_bge.csv", bo=bo)
+
+
+def sinh_bge() -> None:
+    from rag import truy_hoi
+    v = _cau_hoi_bge()
+    truy_hoi.nhung_cau_hoi = v.__getitem__
+    _sinh("bo_sung_sinh_bge.jsonl", list(BIEN), _170(), _tim_dense(NGUON, _nap_bge))
+
+
 # ─────────────────────────────── kho rộng (5.1) ───────────────────────────────
 # vbpl.vn đã đổi giao diện nên crawl/vbpl.py không tải thêm được; dùng mọi văn bản đã tải và chuẩn hoá sẵn trong
 # data/clean mà không nằm trong kho 80 (125 văn bản sau khi bỏ văn bản rỗng và trùng số hiệu, mọi loại kể cả văn bản hành chính, như một kho thật).
@@ -367,13 +453,13 @@ def danh_gia_rong() -> None:
 BIEN = {"B·goc": "B", "B+·goc": "B", "AH·goc": "A gắn nhãn", "KS·N": "KS"}
 
 
-def _tim_dense(nguon: dict):
+def _tim_dense(nguon: dict, nap=None):
     cache = {}
 
     def tim(idx: str, v, k: int = 10):
         pp = idx.removesuffix("_s0")
         if pp not in cache:
-            cache[pp] = _nap(*nguon[BIEN_PP[pp]])
+            cache[pp] = nap(BIEN_PP[pp]) if nap else _nap(*nguon[BIEN_PP[pp]])
         m, cs = cache[pp]
         s = m @ v
         top = np.argpartition(-s, min(k, len(s) - 1))[:k]
@@ -507,7 +593,7 @@ def sinh_4bkm() -> None:
 
 
 # ─────────────────────────────── chấm trích dẫn ───────────────────────────────
-TEP_SINH = {"BM25": "bo_sung_sinh_bm25.jsonl", "kho rộng": "bo_sung_sinh_rong.jsonl", "kho 400": "bo_sung_sinh_400.jsonl",
+TEP_SINH = {"BM25": "bo_sung_sinh_bm25.jsonl", "BGE-M3": "bo_sung_sinh_bge.jsonl", "kho rộng": "bo_sung_sinh_rong.jsonl", "kho 400": "bo_sung_sinh_400.jsonl",
             "Qwen3-8B Q4_K_M": "bo_sung_sinh_8b.jsonl", "Qwen3-4B Q4_K_M": "bo_sung_sinh_4bkm.jsonl"}
 
 

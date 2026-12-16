@@ -297,15 +297,19 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 |---|---|---|---|---|---|
 | Gốc (halong, Qwen3-4B Q4_0, 80 VB) | 170 | 0,582 | 0,459 | 0,506 | 0,624 |
 | Truy hồi BM25 [10] | 170 | 0,618 | – | 0,553 | 0,629 |
+| Nhúng bằng BGE-M3 [39] | 170 | 0,553 | 0,465 | 0,524 | 0,565 |
 | Kho 205 VB (thêm 125 văn bản đã tải sẵn) | 170 | 0,541 | 0,406 | – | 0,553 |
 | Kho 400 VB (thêm tiếp 195 VBQPPL trung ương) | 170 | 0,547 | 0,394 | – | 0,559 |
 | Gốc | 87 | 0,563 | 0,494 | 0,460 | 0,586 |
 | Qwen3-4B Q4_K_M | 87 | 0,540 | 0,471 | 0,448 | 0,552 |
 | Qwen3-8B Q4_K_M | 87 | 0,540 | 0,402 | 0,402 | 0,552 |
 
-- B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138; khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
+- B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138, BGE-M3 −0,088; khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
 - Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80, thứ tự theo MRR không đổi. 195 văn bản thêm lấy từ
-  bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi dày.
+  bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi bằng halong.
+- BGE-M3 (đa ngữ, 1.024 chiều; chunk giữ nguyên): 170 câu, R@5/MRR A 0,747/0,535; B 0,800/0,586; C 0,765/0,531; D 0,794/0,566;
+  KS 0,794/0,626. 110 câu: B hơn A 0,100 Recall@5 [+0,027; +0,164]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
+  so với halong (−0,029 [−0,088; +0,029]).
 - Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu một người chấm trên 50 câu:
@@ -326,6 +330,6 @@ Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
 ## Tài liệu tham khảo dùng ở bản này
 
-Đánh số theo danh mục 38 mục của quyển: [2] Dahl và cộng sự 2024; [3] Lewis và cộng sự 2020; [4] Magesh và cộng
+Đánh số theo danh mục 39 mục của quyển: [2] Dahl và cộng sự 2024; [3] Lewis và cộng sự 2020; [4] Magesh và cộng
 sự 2025; [10] Robertson và Zaragoza 2009; [11] Gao và cộng sự 2023; [23] Nguyễn Lê Minh Hoàng, LawRetrieval DSC 2026; [32] LangChain
-SemanticChunker; [33] halong_embedding; [35] llama.cpp; [36] Voorhees 1999; [37] Efron 1979.
+SemanticChunker; [33] halong_embedding; [35] llama.cpp; [36] Voorhees 1999; [37] Efron 1979; [39] Chen và cộng sự 2024 (BGE-M3).
