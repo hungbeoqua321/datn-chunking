@@ -19,7 +19,7 @@ bản tham chiếu [23] ở chỗ nào?
 
 | Thành phần | Giá trị |
 |---|---|
-| Kho | 80 VBQPPL từ vbpl.vn, khoảng 1,54 triệu từ |
+| Kho | 80 văn bản từ vbpl.vn (trong đó 10 văn bản hành chính), khoảng 1,54 triệu từ |
 | Câu hỏi | 110 câu chính (5 nhóm) và 35 câu "chunk con" |
 | Nhúng | halong_embedding [33], cosine, 50 ứng viên |
 | Sinh | Qwen3-4B-Instruct Q4_0 qua llama.cpp [35], nhiệt độ 0, ngữ cảnh tối đa 1.200 từ |
@@ -78,9 +78,9 @@ pháp lý (số hiệu, Điều, khoản).
 
 | # | Chỗ yếu (của [23] hoặc B) | Cải tiến | Bộ chính | Bộ 170 câu mới | Kết luận |
 |---|---|---|---|---|---|
-| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Điều dài chiếm hết 1.200 từ ngữ cảnh, nhãn khoản chìm trong khối chữ | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | Chưa đo B+ | **Giữ** (bộ chính) |
+| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Điều dài chiếm hết 1.200 từ ngữ cảnh, nhãn khoản chìm trong khối chữ | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | 0,459 → 0,582, **+0,124 [+0,065; +0,182]** | **Giữ**, lặp lại trên câu mới |
 | 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% mảnh cắt ngang câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] (đo cùng P1) | **Cùng chiều**, chưa đủ câu để loại 0 |
-| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** (đo cùng P1) | **Giữ** trên câu mới |
+| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** (đo cùng P1); KS·N với lời nhắc gốc 0 → 0,095 | **Dấu hiệu**: chỉ 2–4 câu, và là văn bản hành chính ngoài phạm vi VBQPPL |
 | — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041] (KS·P1 so với B); nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
 | — | Muốn "giữ nguyên Điều" | Nâng ngưỡng tách lên 400–500 từ (X450) | MRR +0,068 nhưng trích dẫn 0,518 < B | — | **Loại**: vượt 512 token của mô hình nhúng, ngữ cảnh ít ứng viên |
 
@@ -305,14 +305,15 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 | Qwen3-8B Q4_K_M | 87 | 0,540 | 0,402 | 0,402 | 0,552 |
 
 - B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138, BGE-M3 −0,088; khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
-- Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80, thứ tự theo MRR không đổi. 195 văn bản thêm lấy từ
+- Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80 (bộ 110 câu: 0,02–0,07), thứ tự theo MRR trên bộ 170 câu không đổi. 195 văn bản thêm lấy từ
   bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi bằng halong.
 - BGE-M3 (đa ngữ, 1.024 chiều; chunk giữ nguyên): 170 câu, R@5/MRR A 0,747/0,535; B 0,800/0,586; C 0,765/0,531; D 0,794/0,566;
   KS 0,794/0,626. 110 câu: B hơn A 0,100 Recall@5 [+0,027; +0,164]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
   so với halong (−0,029 [−0,088; +0,029]).
-- Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không.
+- Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không; trên 170 câu, A gắn nhãn so với B có p = 0,041 nhưng sau Holm là 0,20.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
-  (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782. Đối chiếu một người chấm trên 50 câu:
+  (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782.
+  Chỉ khớp một phần với tầng trích dẫn: B+ và KS·N chưa khác B về nội dung. Đối chiếu một người chấm trên 50 câu:
   khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89; 9 câu đã trao đổi trước).
 
 - Bộ 40 câu người làm đồ án viết theo tình huống đời thường (`eval/cau_hoi_nguoi/mau.csv`; bản nháp 38 câu của Claude ở
@@ -326,6 +327,10 @@ Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 - Kho 80 văn bản (kiểm thêm kho 205 và 400 văn bản ở 5.6). Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
 - Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt. Bộ trích xuất trích
   dẫn có độ khớp 0,825.
+- Cả khâu viết câu hỏi lẫn khâu chấm đều chưa có người có chuyên môn pháp luật tham gia.
+- P10 được chọn trên chính 21 câu dùng để đo, nên mới là dấu hiệu. Trên bộ 110 câu, KS hơn B rõ nhất ở nhóm văn bản không chia
+  Điều (MRR +0,223), tức ngoài phạm vi VBQPPL; trên bộ 170 câu chỉ còn +0,028, khoảng tin cậy chứa 0.
+- Câu trả lời của hệ thống chỉ để tham khảo, không thay cho tư vấn pháp lý.
 - Chưa xử lý dẫn chiếu chéo và hiệu lực theo thời gian. Nhóm dẫn chiếu: B chỉ trích dẫn đúng 1/9 câu.
 
 ## Tài liệu tham khảo dùng ở bản này
