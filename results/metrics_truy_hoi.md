@@ -4,7 +4,7 @@ Sinh bằng `python -m eval.chay_truy_hoi`, **39 giây**. Số liệu thô: `res
 
 Bộ chính **110 câu**, manh_con **35 câu**. τ = 0.5; Recall@W đếm cả tiền tố, lấy chunk nguyên; bootstrap ghép cặp 1000 lần, phân tầng theo nhóm câu hỏi.
 
-**Đây là độ đo TẦNG TRUY HỒI.** Độ chính xác trích dẫn chưa có — phần gán nhãn tay 120 câu trả lời chưa xong.
+**Đây là độ đo TẦNG TRUY HỒI.** Độ chính xác trích dẫn ở `metrics_trich_dan.md`. Đây là bộ số chạy trên VPS, chỉ để kiểm tái lập; bộ số chính của quyển ở `results/local_gpu/`.
 
 ## 1. Bộ chính — A, C, D, B
 

@@ -37,7 +37,7 @@ Tài liệu LangChain ghi rõ lớp này lấy từ notebook của **Greg Kamrad
 
 Cho văn bản tách thành dãy câu `s₁…sₙ` (bộ tách của phương pháp C).
 
-**(1) Nhúng câu.** `vᵢ = E(sᵢ)`, với `E` = `halong_embedding`, vector đã chuẩn hoá L2 (‖vᵢ‖ = 1).
+**(1) Nhúng câu.** `vᵢ = E(sᵢ₋₁ sᵢ sᵢ₊₁)` (cụm 3 câu quanh câu i), với `E` = `halong_embedding`, vector đã chuẩn hoá L2 (‖vᵢ‖ = 1).
 
 **(2) Khoảng cách hai câu liền nhau** (cosine = tích vô hướng vì đã chuẩn hoá):
 
@@ -87,11 +87,11 @@ Chạy trên 80 văn bản, so với ba phương pháp còn lại (số từ tí
 | B — cấu trúc | 12.718 | 97 | 372 | 3 | 44 (0,3%) | 0 |
 
 ### Thành quả
-- **Chạy được trên toàn kho, không mất ký tự nào** (ký tự không phủ = 0) và **không có
-  fallback** (0,0%) — tức thuật toán áp được cho mọi nhóm văn bản, kể cả văn bản không chia Điều.
-- **Hầu như không vượt trần nhúng:** chỉ 5/7.718 chunk (0,1%) quá 512 token — thấp ngang A và C,
+- **Chạy được trên toàn kho, không mất ký tự nào** (ký tự không phủ = 0) và chỉ 6 văn
+  bản dưới 20 câu (8 chunk) phải chuyển sang cách gom của C.
+- **Hầu như không vượt trần nhúng:** chỉ 7/7.673 chunk (0,1%) quá 512 token — thấp ngang A và C,
   tốt hơn B (44 chunk). Nghĩa là gần như toàn bộ nội dung chunk thực sự được mô hình đọc.
-- **Nằm giữa A và B về độ mịn** (trung vị 198 từ, so với A 300 và B 97): đúng vai trò một
+- **Nằm giữa A và B về độ mịn** (trung vị 199 từ, so với A 300 và B 97): đúng vai trò một
   baseline trung gian giữa "cắt mù theo độ dài" và "cắt theo cấu trúc".
 - Ràng buộc kích thước (sàn 50, trần 385) do luận văn thêm **có tác dụng**: kéo trung vị từ phân bố tự do về
   dải so sánh được với A/C, nhờ đó bốn phương pháp đọ được trên cùng ngân sách từ.
@@ -109,7 +109,7 @@ Chạy trên 80 văn bản, so với ba phương pháp còn lại (số từ tí
 
 **Ba loại vượt trần, bản chất khác hẳn nhau — không được gộp chung:**
 
-**① Đơn vị pháp lý thật (B).** 16 chunk là một Điều trọn vẹn, vượt nhiều nhất 22 từ vì dòng tiêu đề
+**① Đơn vị pháp lý thật (B).** 16 chunk là một Điều hoặc một khoản trọn vẹn, vượt nhiều nhất 22 từ vì dòng tiêu đề
 Chương/Mục được gắn vào đầu chunk nhưng không tính vào ngưỡng. Cắt đôi để ép trần sẽ phá chính định
 nghĩa của B, nên **miễn trừ có chủ đích**, đếm và ghi chú.
 

@@ -87,7 +87,7 @@ python -m rag.kiem_chi_muc      # lệch là mã thoát 1, DỪNG, không đánh
 ```
 
 Kiểm mỗi tệp `data/chunks/*.jsonl` so với `data/index/<tên>/`: số chunk, **vân nội dung**
-(chunk đầu/giữa/cuối — bắt được trường hợp dựng lại chunk mà số dòng tình cờ không đổi) và
+(toàn bộ chunk theo đúng thứ tự — bắt được trường hợp dựng lại chunk mà số dòng tình cờ không đổi) và
 kích thước `emb.f32`. Tệp cố ý không nhúng khai báo tường minh trong `KHONG_NHUNG`
 (hiện là `B_s1..3`: B không phụ thuộc seed, chỉ nhúng seed 0).
 

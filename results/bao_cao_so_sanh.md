@@ -10,7 +10,7 @@ Lượt bị *cắt trần* (chạm 384 token) và lượt *từ chối* vẫn n
 Năm phương pháp phân đoạn được so sánh:
 
 - **A**: cửa sổ cố định 300 từ.
-- **C**: cửa sổ trượt.
+- **C**: gom câu nguyên tới 300 từ, không chồng lấn.
 - **D**: phân đoạn ngữ nghĩa.
 - **B**: phân đoạn theo cấu trúc Điều → khoản → điểm, mỗi chunk có tiền tố đường dẫn.
 - **E**: B cộng ba thành phần bù ngữ cảnh — câu dẫn, nhãn mảnh và tầng cuối cắt ngữ nghĩa.
@@ -85,8 +85,8 @@ B không thắng ở `khong_co_dieu` và `dan_chieu` (mục 4).
    - **q093.** Gold: Điều 52 khoản 1 và Điều 49. B trích đúng Điều 52 khoản 1, nhưng trích thừa Điều 48 của Bộ luật Tố tụng dân sự 24/2004/QH11 và thiếu Điều 49.
 
    Ở truy hồi, A và B ngang nhau trong nhóm này (R@5 0,333 cả hai). Lỗi nằm ở chỗ câu trả lời phải nêu đủ cả nguồn lẫn đích của dẫn chiếu, không phải ở cách cắt B. E3, theo dẫn chiếu một bước, mới đạt 0,222 (mục 5).
-2. **`khong_co_dieu` (15 câu): cả tám phương pháp đều 0,000.** Văn bản không chia Điều (thông báo, chỉ thị), vậy mà mô hình vẫn *bịa số Điều*, ví dụ q139 trích *"Điều 5 khoản 2 của 05/TB-VPCP"*. Với B, 15 trong 15 Điều được trích ở nhóm này là Điều tự đoán. Lỗi nằm ở lời nhắc, không nằm ở cách phân đoạn: thêm quy tắc P1 thì B lên 0,133 (mục 6).
-3. **Truy hồi so với C.** B − C ở R@5 là +0,036 [−0,027; +0,100], MRR +0,015 [−0,050; +0,084], đều chưa có ý nghĩa. Cửa sổ trượt C truy hồi gần bằng B; C chỉ thua ở trích dẫn (mục 3a).
+2. **`khong_co_dieu` (15 câu): bảy phương pháp đều 0,000, riêng E3 đạt 0,067 (1 câu).** Văn bản không chia Điều (thông báo, chỉ thị), vậy mà mô hình vẫn *bịa số Điều*, ví dụ q139 trích *"Điều 5 khoản 2 của 05/TB-VPCP"*. Với B, 15 trong 15 Điều được trích ở nhóm này là Điều tự đoán. Lỗi nằm ở lời nhắc, không nằm ở cách phân đoạn: thêm quy tắc P1 thì B lên 0,133 (mục 6).
+3. **Truy hồi so với C.** B − C ở R@5 là +0,036 [−0,027; +0,100], MRR +0,015 [−0,050; +0,084], đều chưa có ý nghĩa. Cách gom câu C truy hồi gần bằng B; C chỉ thua ở trích dẫn (mục 3a).
 4. **MRR của `xuyen_khoan`:** A 0,577, B 0,417. Câu cần nhiều khoản làm hạng của *khoản gold đầu tiên* trong B kém hơn, vì mỗi khoản là một chunk riêng cạnh tranh nhau. Recall@5 và trích dẫn của B vẫn cao hơn.
 5. **E nhỉnh hơn B nhưng chưa có ý nghĩa thống kê.** Khớp hoàn toàn của E là 0,564, của B là 0,536 (+0,027 [−0,009; +0,073]). Mức này không đủ để nói E thay được B.
 
@@ -123,7 +123,7 @@ Bảng thành phần (khoi_so.md, khối 6) cho thấy:
 - **Tắt tầng cuối ngữ nghĩa (Etat_s)** là thay đổi duy nhất làm E xấu đi có ý nghĩa: khớp hoàn toàn 0,171, so với E đầy đủ là −0,114 [−0,229; −0,029] và so với B cũng −0,114 [−0,229; −0,029].
 - **Chỉ giữ tầng cuối ngữ nghĩa (Echi_s, không bù câu dẫn và nhãn mảnh)** cho số cao nhất: 0,343, hơn B +0,057 [−0,057; +0,200]. Khoảng tin cậy vẫn chứa 0.
 
-Trên 35 câu, chưa thành phần nào thắng B có ý nghĩa. Phần bù câu dẫn cũng không cho thấy tác dụng: E đầy đủ và Echi_s gần nhau.
+Trên 35 câu, chưa thành phần nào thắng B có ý nghĩa. Lặp câu dẫn khoản làm giảm MRR từ 0,217 đến 0,250 trên 15 câu mất câu dẫn; ở trích dẫn, phần bù câu dẫn cũng không cho thấy tác dụng: E đầy đủ và Echi_s gần nhau.
 
 ## 6. Kết luận
 
@@ -148,4 +148,4 @@ Trên 35 câu, chưa thành phần nào thắng B có ý nghĩa. Phần bù câu
 | E2n (gắn lại nhãn "(Điều N khoản k)" cho từng khoản trong khối mở rộng) | E2n − E2 = **+0,073 [+0,009; +0,136]**. Cứu được 8/10 câu "B đúng, E2 dẫn sai". `dieu_dai` từ 0,316 lên 0,684. Vẫn chưa hơn B: −0,027 [−0,091; +0,045] |
 | bỏ cụm sáo khỏi chuỗi nhúng (Bloc) | Không tác dụng: R@5 +0,000, MRR −0,001 [−0,005; +0,002] |
 
-Hai cải tiến có ý nghĩa thống kê là P1 trên B và E, và E2n so với E2. Cả hai đều sửa ở *cách trình bày nhãn cho mô hình sinh*, không sửa ở truy hồi. Điều này khớp với cơ chế ở mục 3: nút thắt của trích dẫn pháp luật nằm ở chỗ nhãn Điều/khoản có đến được mô hình đúng chỗ hay không.
+Trên 110 câu, hai thay đổi có khoảng tin cậy không chứa 0 là P1 trên B và E, và E2n so với E2; riêng P1 không lặp lại trên bộ 170 câu (+0,006) nên không coi là cải tiến. Cả hai đều sửa ở *cách trình bày nhãn cho mô hình sinh*, không sửa ở truy hồi. Điều này khớp với cơ chế ở mục 3: nút thắt của trích dẫn pháp luật nằm ở chỗ nhãn Điều/khoản có đến được mô hình đúng chỗ hay không.

@@ -144,6 +144,9 @@ def tap_nguoi_doc(thay: str) -> set[tuple]:
                 ra.add((sh, dieu, khoan, d))
         else:
             ra.add((sh, dieu, khoan, None))
+        # "Điều 64 khoản 1 điểm d và khoản 2" → khoản 2 là một trích dẫn riêng
+        for so in re.findall(r"và\s+khoản\s+(\d+)", phan[mk.end():] if mk else "", re.I):
+            ra.add((sh, dieu, int(so), None))
         # "Điều 2, 3, 10 của X" trong chuỗi người đọc → mỗi số một trích dẫn
         for so in re.findall(r"(?:,|và)\s*(\d+)(?!\s*\d)", phan[md.end():]):
             if not re.search(r"(khoản|điểm)", phan[md.end():phan.index(so, md.end())], re.I):

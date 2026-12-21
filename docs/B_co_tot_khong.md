@@ -11,7 +11,7 @@ Một phép đo **được chạy mới** cho tài liệu này: ba chỉ mục �
 `python -m eval.doi_chung` (27 giây, không gọi mô hình sinh) → [results/local_gpu/doi_chung_tien_to.md].
 Mọi số khác đều đọc ra từ tệp kết quả đã có.
 
-Ký hiệu: **A** cửa sổ cố định 300 từ; **C** cửa sổ trượt; **D** phân chia ngữ nghĩa;
+Ký hiệu: **A** cửa sổ cố định 300 từ; **C** gom câu nguyên tới 300 từ; **D** phân chia ngữ nghĩa;
 **B** phân chia theo Điều → khoản → điểm, mỗi chunk mang tiền tố đường dẫn; **E** là B cộng ba
 thành phần bù ngữ cảnh; **B+**, **E2**, **E3** mở rộng khối truy hồi lên cả Điều cha
 [results/bao_cao_so_sanh.md].
@@ -43,7 +43,7 @@ chiều `C − B` và `D − B`; hai dòng dưới đã đổi dấu.*
 Đọc bảng: khoảng cách lớn nằm ở tầng trích xuất, không nằm ở tầng truy hồi. Ở trích xuất khớp hoàn
 toàn, B hơn cả ba đường cơ sở từ +0,3273 đến +0,3636, mọi khoảng tin cậy đều không chứa 0. Ở truy
 hồi, B hơn A và D một lượng nhỏ, còn **B không hơn C một cách đo được**: R@5 +0,0364 và MRR +0,0148
-đều có khoảng tin cậy chứa 0. Cửa sổ trượt C truy hồi gần ngang B nhưng trích xuất kém hơn B
+đều có khoảng tin cậy chứa 0. Cách gom câu C truy hồi gần ngang B nhưng trích xuất kém hơn B
 +0,3636.
 
 ### Gold dựng theo Điều thì B thắng là đương nhiên?
@@ -83,8 +83,8 @@ ranh giới chunk nào của B — và **76 câu gold trùng ranh giới** [resu
 nó còn **lớn hơn** trên tập trùng ranh giới (+0,4412 so với +0,2763). Đây là bằng chứng chính chống
 lại nghi vấn "gold thiên vị B". Mặt khác, trên tập trung lập thì **truy hồi của B không hơn A một
 cách đo được** (R@5 +0,1176, khoảng tin cậy chạm 0), và **C truy hồi tốt nhất trong cả bốn** với
-R@5 0,9412. Nói cách khác: ranh giới gold có giúp B ở tầng truy hồi, nhưng phần lợi thế lớn ở tầng
-trích xuất thì không phụ thuộc vào cách dựng gold.
+R@5 0,9412. Nói cách khác: không thấy dấu hiệu ranh giới gold giúp B ở tầng truy hồi (B hơn A +0,118 trên gold trung lập, +0,092 trên
+gold trùng ranh giới), và lợi thế ở tầng trích xuất cũng không giảm trên gold trung lập.
 
 ### Theo seed
 
@@ -208,11 +208,11 @@ câu chữ**: lợi thế truy hồi +0,1000 chỉ bằng khoảng một phần 
 "nguồn lợi thế của B" ở tầng truy hồi và ở tầng trích xuất là hai câu hỏi khác nhau, phải trả lời
 riêng.
 
-### Tầng trích xuất: vẫn chưa đo cho ba đối chứng
+### Tầng trích xuất: đã đo cho A_H và B−, chưa đo A+
 
-Ba chỉ mục A_H, A+ và B− **chưa có câu trả lời sinh ra**, nên tầng trích xuất của chúng vẫn
-**chưa đo**. Muốn đo thì phải sinh 110 câu trả lời cho mỗi cấu hình, tức ba lượt sinh nữa, rồi chấm
-bằng bộ bóc trích dẫn. Đây là phép đo còn thiếu để đóng hẳn câu hỏi 3b.
+A_H và B− đã được sinh và chấm trên 110 câu, mức Điều: A gắn nhãn 0,445, B bỏ nhãn 0,255, so với A 0,209
+và B 0,536 [thuc_nghiem/ket_qua/phan_bien_nhan.csv]. Phần lớn lợi thế trích xuất đi theo nhãn; phần của
+ranh giới nhỏ hơn và chưa chắc chắn (B hơn A gắn nhãn 0,091, McNemar p = 0,076). A+ vẫn chưa đo.
 
 Phần nói được bằng số đã có, ở tầng trích xuất:
 
@@ -282,8 +282,8 @@ hai câu hỏi khác nhau, không được gộp thành một câu. Và cơ ch�
 câu trích dẫn — vốn không hứa hẹn gì ở tầng nhúng, nên kết quả truy hồi này **xác nhận** giả thuyết
 cũ chứ không bác bỏ nó.
 
-Hai chỗ còn thiếu. Thứ nhất, tầng trích xuất của A_H, A+ và B− **chưa đo**: `cau_hinh.py` chỉ sinh
-câu trả lời cho A, B và B+, nên +0,3273 vẫn là hiệu của *cả hai* thay đổi cộng lại. Thứ hai, ngay ở
+Hai chỗ còn thiếu. Thứ nhất, tầng trích xuất của A+ **chưa đo**; A_H và B− thì đã đo
+(0,445 và 0,255, so với A 0,209 và B 0,536) [thuc_nghiem/ket_qua/phan_bien_nhan.csv]. Thứ hai, ngay ở
 tầng truy hồi, **tỉ lệ** giữa hai trục chưa chốt được — bootstrap tỉ số ra [0,50; 1,27] ở R@5, và
 trên 34 câu gold trung lập thì tiền tố đi xa đúng bằng ranh giới (A_H = B− = 0,8529).
 
@@ -329,7 +329,7 @@ nghĩa thống kê [results/bao_cao_so_sanh.md].
 Cấu trúc Điều–khoản–điểm đã tự chia nhỏ văn bản tới mức chỉ còn **58.791 / 1.540.178 = 3,8%** số từ
 nằm trong đơn vị phải cắt mù [results/phuong_phap_E_bu_ngu_canh.md]. Tầng cuối của E thay cửa sổ cố định
 bằng cắt ngữ nghĩa có chặn trong phạm vi khoản, áp dụng cho **107 đơn vị**
-[results/phuong_phap_E_bu_ngu_canh.md]; trong bộ câu hỏi có **16 câu** mà gold nằm trong 107 đơn vị đó
+[results/phuong_phap_E_bu_ngu_canh.md]; trong bộ câu hỏi có **21 câu** mà gold nằm trong 107 đơn vị đó
 [results/phuong_phap_E_bu_ngu_canh.md].
 
 ### 21 câu tầng cuối của bộ manh_con
@@ -472,19 +472,19 @@ phép so (`eval/cham.py:196`, dùng ở `eval/bang_day_du.py:318` và `eval/cham
 | Độ đo **"gold nằm trọn trong một chunk"** (ngưỡng 0,9) | **Viết ra nhưng không báo cáo** | Độ đo này thiên về B theo thiết kế; mã có ghi rõ điều đó ngay trong docstring (`eval/cham.py:80`). Dùng nó sẽ là tự cho điểm |
 | **k cố định** thay vì ngân sách từ | **Bỏ** | Trung vị chunk của B là 97 từ, của A là 300 [results/local_gpu/khoi_so.md]. Cùng k nghĩa là B được đọc ít chữ hơn hẳn; ngân sách từ mới so công bằng |
 | Đếm ngân sách theo **ký tự** | **Bỏ, đếm theo từ, kể cả tiền tố** | Tiền tố chiếm chỗ thật trong prompt; không đếm nó là tự cho B thêm ngân sách |
-| **Lời nhắc P1** cấm tự đặt số Điều | **Có tác dụng, giữ làm thử nghiệm riêng** | B +0,064 [+0,018; +0,118] [results/bao_cao_so_sanh.md] |
+| **Lời nhắc P1** cấm tự đặt số Điều | **Bỏ: có tác dụng trên 110 câu nhưng không lặp lại trên bộ 170 câu (+0,006)** | B +0,064 [+0,018; +0,118] [results/bao_cao_so_sanh.md] |
 | **E2n** gắn lại nhãn khoản trong khối mở rộng | **Có tác dụng, chưa hơn B** | E2n − E2 = +0,073 [+0,009; +0,136]; so với B vẫn −0,027 [−0,091; +0,045], chưa có ý nghĩa thống kê [results/bao_cao_so_sanh.md] |
 | **Mô hình 8B** thay 4B | **Không giúp** | B: −0,0545 [−0,1364; +0,0273], chưa có ý nghĩa thống kê; E3: −0,1182 [−0,1909; −0,0455], xấu đi có ý nghĩa [results/nhat_ky_sua_loi.md] |
 | **Ngân sách** 600 / 1.800 / 2.400 từ | **Không đổi có ý nghĩa** | B·2.400 − B·1.200 = −0,018 [−0,082; +0,036] [results/bao_cao_so_sanh.md] |
 | **Bloc** bỏ cụm sáo khỏi chuỗi đem nhúng | **Không tác dụng** | R@5 +0,000; MRR −0,001 [−0,005; +0,002] [results/bao_cao_so_sanh.md] |
-| **Rerank** và **tinh chỉnh mô hình nhúng** | **Chưa đo trên bộ chính** | Chỉ có số rerank trong thí nghiệm độ dài chunk ngoài thiết kế gốc [thuc_nghiem/ket_qua/metrics.md] |
+| **Rerank** và **tinh chỉnh mô hình nhúng** | **Rerank: đã thử ở tầng truy hồi trên 110 câu, thứ tự A và B đổi theo mô hình xếp hạng lại; tinh chỉnh mô hình nhúng: chưa làm** | Chỉ có số rerank trong thí nghiệm độ dài chunk ngoài thiết kế gốc [thuc_nghiem/ket_qua/metrics.md] |
 
 ### Làm như thế nào
 
 1. Dựng chunk cho từng cách phân chia, ghi ra `data/chunks/`.
 2. Nhúng thành chỉ mục trong `data/index/`, một thư mục một cấu hình.
 3. **Chốt chặn chỉ mục** trước mọi lần đánh giá: `python -m rag.kiem_chi_muc` so từng tệp chunk với
-   chỉ mục tương ứng theo số chunk, vân nội dung chunk đầu/giữa/cuối và kích thước `emb.f32`; lệch
+   chỉ mục tương ứng theo số chunk, vân nội dung của toàn bộ chunk theo đúng thứ tự và kích thước `emb.f32`; lệch
    là thoát mã 1 và dừng [docs/do-an.md]. Chốt chặn này có vì đã từng xảy ra chuyện sửa cài đặt làm
    tệp chunk đổi mà chỉ mục vẫn là bản cũ, trong khi lệnh vẫn báo thành công.
 4. Truy hồi 110 câu, chấm bằng các công thức ở trên.
@@ -552,15 +552,15 @@ seed của A, với E − A từ +0,3182 đến +0,3545 [results/local_gpu/thu_t
 Có 34 câu gold cố ý không trùng ranh giới chunk nào của B. Trên tập đó B hơn A +0,4412 [+0,3235;
 +0,5588] ở trích xuất, **lớn hơn** mức +0,2763 trên 76 câu gold trùng ranh giới
 [results/local_gpu/metrics_trich_dan.csv]. Nếu gold thiên vị B thì khoảng cách phải co lại, không phải nới
-ra. Đổi lại, ở tầng truy hồi nghi vấn có cơ sở: trên tập trung lập, R@5 của B hơn A +0,1176 với
-khoảng tin cậy chạm 0, tức chưa có ý nghĩa thống kê [results/local_gpu/metrics_truy_hoi.csv].
+ra. Ở tầng truy hồi số liệu cũng không ủng hộ nghi vấn: trên tập trung lập, R@5 của B hơn A +0,1176, không ít hơn mức +0,0921
+trên gold trùng ranh giới; khoảng tin cậy chạm 0 vì chỉ có 34 câu [results/local_gpu/metrics_truy_hoi.csv].
 
 **3. Vậy B thắng nhờ ranh giới hay nhờ tiền tố nhãn?**
 Tách được một nửa. Ở **tầng truy hồi**, ba chỉ mục đối chứng đã được chấm ngày 27/11
 (`python -m eval.doi_chung`): đổi ranh giới mà không thêm tiền tố đã được +0,2091 [+0,1182; +0,3000]
 ở R@600t, còn đạt 0,05 sau Holm; tác dụng của tiền tố thì chưa đo được, B − B− ở R@5 chỉ là +0,0091
 tức một câu trên 110, McNemar p = 1,000 [results/local_gpu/doi_chung_tien_to.md]. Ở **tầng trích
-xuất** thì vẫn chưa tách được, vì ba cấu hình đó chưa có câu trả lời sinh ra. Đừng nói "tiền tố vô
+xuất** thì chủ yếu nhờ nhãn: gắn nhãn cho A thì 0,209 lên 0,445, bỏ nhãn của B thì 0,536 còn 0,255; phần B còn hơn A gắn nhãn là 0,091, chưa chắc chắn (p = 0,076). Đừng nói "tiền tố vô
 dụng": ở ngân sách 600 từ nó có hại đo được, và trên 34 câu gold trung lập nó đi xa đúng bằng ranh
 giới (A_H = B− = 0,8529).
 
@@ -568,7 +568,7 @@ giới (A_H = B− = 0,8529).
 Ở truy hồi thì **không**: R@5 +0,0364 [−0,0273; +0,1000] và MRR +0,0148 [−0,0497; +0,0839], cả hai
 chưa có ý nghĩa thống kê [results/local_gpu/metrics_truy_hoi.csv]. Ở trích xuất thì có, +0,3636 [+0,2636;
 +0,4545] [results/local_gpu/metrics_trich_dan.csv]. Trên 34 câu gold trung lập, C còn truy hồi tốt hơn B,
-R@5 0,9412 so với 0,8824 [results/local_gpu/metrics_truy_hoi.csv]. Cửa sổ trượt lấy đúng đoạn gần bằng B;
+R@5 0,9412 so với 0,8824 [results/local_gpu/metrics_truy_hoi.csv]. Cách gom câu lấy đúng đoạn gần bằng B;
 nó chỉ không nói được đoạn đó là Điều nào.
 
 **5. Chỗ nào B thua?**

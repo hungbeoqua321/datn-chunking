@@ -1,4 +1,5 @@
-"""Vẽ hình 3.1, 3.2, 3.3, 4.3, 4.4 và công thức (3-6) của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
+"""Vẽ hình 3.1, 3.2, 3.3, 4.1, 4.3, 4.4 và công thức (3-6) của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
+import json
 from pathlib import Path
 
 import matplotlib
@@ -86,6 +87,24 @@ def hinh_3_2():
     fig.savefig(RA / "bao_cao_hinh_3_2.png", dpi=200); plt.close(fig)
 
 
+def hinh_4_1():
+    """Truy hồi của A, C, D, B trên 110 câu, tính thẳng từ chi_tiet_cau.jsonl."""
+    rows = [json.loads(x) for x in open(RA.parent / "chi_tiet_cau.jsonl", encoding="utf-8")]
+    fig, ax = plt.subplots(figsize=(8.6, 4.2))
+    for j, (k, ten) in enumerate((("R@5", "Recall@5"), ("R@1200t", "Recall@1200 từ"), ("MRR", "MRR"))):
+        for i, pp in enumerate("ACDB"):
+            v = [r[k] for r in rows if r["bo"] == "chinh" and r["pp"] == pp]
+            m = sum(v) / len(v)
+            mau = ("#2d5c88", "#6a8fb5", "#a9bfd6") if pp == "B" else ("#595959", "#8c8c8c", "#bdbdbd")
+            ax.bar(i + (j - 1) * .26, m, .26, color=mau[j], label=ten if i == 0 else None)
+            ax.text(i + (j - 1) * .26, m + .012, f"{m:.3f}".replace(".", ","), ha="center", fontsize=9.5)
+    ax.set_xticks(range(4), ["A\ncố định", "C\ndấu câu", "D\nngữ nghĩa", "B\ncấu trúc"])
+    ax.set_yticks([0, .2, .4, .6, .8], ["0,0", "0,2", "0,4", "0,6", "0,8"])
+    ax.set_ylim(0, 1); ax.set_ylabel("giá trị"); ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, ncols=3, loc="upper left", fontsize=10)
+    fig.tight_layout(); fig.savefig(RA / "bao_cao_hinh_4_1.png", dpi=200); plt.close(fig)
+
+
 def hinh_4_3():
     """MRR lấy từ bảng 4.7 của báo cáo."""
     ten = ["B", "E đầy đủ", "E bỏ lặp câu dẫn khoản", "E bỏ chia ngữ nghĩa", "E chỉ chia ngữ nghĩa"]
@@ -118,7 +137,7 @@ def hinh_3_3():
     mui_ten(ax, 50, y, 50, y - 5)
     ax.text(53, y - 2.6, "có", fontsize=11.5, style="italic", va="center", color=DEN)
     y -= 16
-    o_chu(ax, 22, y, 70, 11, "Tách câu, nhúng cụm 3 câu quanh mỗi câu", ["tính khoảng cách cosine giữa hai câu liền kề"])
+    o_chu(ax, 22, y, 70, 11, "Tách câu, nhúng cụm 3 câu quanh mỗi câu", ["tính khoảng cách cosine giữa hai cụm liền kề"])
     mui_ten(ax, 57, y, 57, y - 5)
     y -= 18
     o_chu(ax, 22, y, 70, 13, "Cắt ở chỗ khoảng cách vượt phân vị p", ["phân vị tính trong đơn vị đang cắt,", "câu bản lề thuộc mảnh trên hoặc mảnh dưới"])
@@ -134,7 +153,7 @@ def hinh_3_3():
 
 def hinh_4_4():
     """Xử lý dẫn chiếu và hiệu lực: nét liền là phần đồ án đã cài, nét đứt là phần đề xuất chưa cài."""
-    cao = 6.3
+    cao = 6.5
     fig, ax = khung(cao)
     H = cao / 6.1 * 100
     y = H - 10
@@ -144,10 +163,11 @@ def hinh_4_4():
     o_chu(ax, 15, y, 70, 10, "Truy hồi chunk theo Điều, khoản", ["tiền tố mang số hiệu, Điều, khoản"])
     mui_ten(ax, 50, y, 50, y - 5)
     y -= 17
-    o_chu(ax, 10, y, 80, 12, "Lọc theo hiệu lực", ["ngày ban hành, ngày hiệu lực, trạng thái; ưu tiên bản hợp nhất,", "bỏ hoặc hạ hạng bản đã hết hiệu lực"], ls="--")
+    o_chu(ax, 10, y - 2, 80, 14, "Lọc theo hiệu lực", ["ngày ban hành, ngày hiệu lực, trạng thái; ưu tiên bản hợp nhất,", "bỏ hoặc hạ hạng bản đã hết hiệu lực"], ls="--")
+    y -= 2
     mui_ten(ax, 50, y, 50, y - 5)
-    y -= 17
-    o_chu(ax, 10, y, 80, 12, "Theo dẫn chiếu", ["dò \"khoản x Điều y\", \"Điều y của Luật z\"; kéo đơn vị đích vào", "ngữ cảnh (E3, một bước); kiểm hiệu lực của đơn vị đích"])
+    y -= 19
+    o_chu(ax, 10, y, 80, 14, "Theo dẫn chiếu", ["dò \"khoản x Điều y\", \"Điều y của văn bản số z\";", "kéo đơn vị đích vào ngữ cảnh (E3, một bước)"])
     mui_ten(ax, 50, y, 50, y - 5)
     y -= 15
     o_chu(ax, 20, y, 60, 10, "Mọi căn cứ còn hiệu lực?", ls="--")
@@ -160,4 +180,4 @@ def hinh_4_4():
 
 
 if __name__ == "__main__":
-    hinh_3_1(); hinh_3_2(); hinh_3_3(); hinh_4_3(); hinh_4_4(); cong_thuc_3_6()
+    hinh_3_1(); hinh_3_2(); hinh_3_3(); hinh_4_1(); hinh_4_3(); hinh_4_4(); cong_thuc_3_6()

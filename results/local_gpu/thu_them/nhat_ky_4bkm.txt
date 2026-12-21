@@ -156,11 +156,11 @@ Traceback (most recent call last):
     conn.request(
   File "E:\WEB\datn-chunking\.venv\Lib\site-packages\urllib3\connection.py", line 567, in request
     self.endheaders()
-  File "C:\Users\phamq\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1353, in endheaders
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1353, in endheaders
     self._send_output(message_body, encode_chunked=encode_chunked)
-  File "C:\Users\phamq\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1113, in _send_output
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1113, in _send_output
     self.send(msg)
-  File "C:\Users\phamq\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1057, in send
+  File "C:\Users\<user>\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\Lib\http\client.py", line 1057, in send
     self.connect()
   File "E:\WEB\datn-chunking\.venv\Lib\site-packages\urllib3\connection.py", line 398, in connect
     self.sock = self._new_conn()

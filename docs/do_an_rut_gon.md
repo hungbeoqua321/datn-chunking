@@ -2,7 +2,7 @@
 
 Bản này bám đề cương của quyển (Google Doc). Nó giữ lại các thử nghiệm cần cho kết luận và tách riêng phần
 em tự làm được. Số liệu lấy từ `results/local_gpu/` (bộ số chính của quyển) và `thuc_nghiem/ket_qua/`.
-Mọi hiệu số lấy phương pháp đang xét trừ B (số âm là kém B), trừ bảng tóm tắt ở mục 5 lấy sau khi sửa trừ trước khi sửa.
+Mọi hiệu số lấy phương pháp đang xét trừ B (số âm là kém B), trừ bảng tóm tắt ở mục 5, mục 5.1 và bảng 5.4 lấy sau khi sửa trừ trước khi sửa.
 Khoảng tin cậy 95% bằng bootstrap ghép cặp 1.000 lần, phân tầng theo nhóm câu hỏi [37]. Khoảng chứa 0 thì **không kết luận**.
 
 ---
@@ -21,12 +21,12 @@ bản tham chiếu [23] ở chỗ nào?
 | Thành phần | Giá trị |
 |---|---|
 | Kho | 80 văn bản từ vbpl.vn (trong đó 10 văn bản hành chính), khoảng 1,54 triệu từ |
-| Câu hỏi | 110 câu chính (5 nhóm) và 35 câu "chunk con" |
+| Câu hỏi | 110 câu chính (5 nhóm; chốt từ 183 câu nháp, trợ lý AI gợi ý viết lại, người duyệt tay) và 35 câu "chunk con" |
 | Nhúng | halong_embedding [33], cosine, 50 ứng viên |
 | Sinh | Qwen3-4B-Instruct Q4_0 qua llama.cpp [35], nhiệt độ 0, ngữ cảnh tối đa 1.200 từ |
-| Độ đo truy hồi | Recall@k, Recall@W từ, MRR [36]; "trúng" khi phủ ≥ 0,5 gold |
+| Độ đo truy hồi | Recall@k, Recall@W từ, MRR trong 10 chunk đầu [36]; "trúng" khi phủ ≥ 0,5 gold, câu có hai đoạn gold thì cả hai đều phải đạt |
 | Độ đo sinh | Trích dẫn đúng: tập Điều được dẫn trùng khớp gold, không thiếu, không thừa; mẫu số là toàn bộ câu hỏi nên từ chối và cắt cụt đều tính chưa đúng. Mức khoản đòi trùng khớp cả tập khoản |
-| Bộ trích xuất trích dẫn | So với nhãn tay 120 câu: khớp cả câu 0,825; F1 theo từng trích dẫn 0,992 (Điều), 0,993 (khoản), 0,922 (điểm) |
+| Bộ trích xuất trích dẫn | So với nhãn tay 120 câu: khớp cả câu 0,825; F1 theo từng trích dẫn 0,992 (Điều), 0,989 (khoản), 0,919 (điểm) |
 
 Chỉ **cách phân chia** thay đổi giữa các phương pháp.
 
@@ -37,7 +37,7 @@ Chỉ **cách phân chia** thay đổi giữa các phương pháp.
 | A | Cửa sổ cố định 300 từ | Đường cơ sở |
 | C | Gom câu tới 300 từ | Đường cơ sở |
 | D | Ngữ nghĩa, phân vị 95 [32] | Đường cơ sở |
-| B+ | Điều → khoản → điểm; khi sinh mở rộng lên Điều cha | **Bản tham chiếu** [23] |
+| B+ | Điều → khoản → điểm; khi sinh mở rộng lên Điều cha | **Bản tham chiếu**: hai bước của [23], do đồ án ghép và cài lại |
 | **B** | Điều → khoản → điểm, tiền tố số hiệu và tên Điều; đưa thẳng chunk cho mô hình sinh | **Phương pháp của đồ án** |
 
 **Không đưa vào phần kết luận** (giữ ở phụ lục làm nhật ký): các biến thể E, E2, E2n, E3, E3b, mô hình 8B, ngân sách 600–2.400 từ, thay seed. Lý do: không biến thể nào hơn B với khoảng tin cậy không chứa 0
@@ -52,7 +52,7 @@ ghi lại một dòng.
 |---|---:|---:|---|
 | A | 0,691 | 0,486 | −0,100 [−0,164; −0,036] |
 | C | 0,755 | 0,564 | −0,036 [−0,091; +0,018], *chưa kết luận* |
-| D | 0,709 | 0,550 | −0,082 [−0,154; −0,009] |
+| D | 0,709 | 0,550 | −0,082 [−0,155; −0,009] |
 | **B** | **0,791** | **0,579** | — |
 
 **Trích dẫn đúng, 110 câu**
@@ -83,8 +83,8 @@ từ đầu tiên của chunk, nên chunk vắt qua nhiều Điều chỉ mang n
 
 | # | Chỗ yếu (của [23] hoặc B) | Cải tiến | Bộ chính | Bộ 170 câu mới | Kết luận |
 |---|---|---|---|---|---|
-| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Điều dài chiếm hết 1.200 từ ngữ cảnh, nhãn khoản chìm trong khối chữ | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | 0,459 → 0,582, **+0,124 [+0,065; +0,182]** | **Giữ**, lặp lại trên câu mới |
-| 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% mảnh cắt ngang câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] (đo cùng P1) | **Cùng chiều**, chưa đủ câu để loại 0 |
+| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Khối mở rộng chỉ còn nhãn ở cấp Điều, mất nhãn khoản, nên mô hình dễ dẫn nhầm Điều | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | 0,459 → 0,582, **+0,124 [+0,065; +0,182]** | **Giữ**, lặp lại trên câu mới |
+| 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% chỗ cắt rơi giữa câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] (đo cùng P1) | **Cùng chiều**, chưa đủ câu để loại 0 |
 | 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** (đo cùng P1); KS·N với lời nhắc gốc 0 → 0,095 | **Dấu hiệu**: chỉ 2–4 câu, và là văn bản hành chính ngoài phạm vi VBQPPL |
 | — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041] (KS·P1 so với B); nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
 | — | Muốn "giữ nguyên Điều" | Nâng ngưỡng tách lên 400–500 từ (X450) | MRR +0,068 nhưng trích dẫn 0,518 < B | — | **Loại**: vượt 512 token của mô hình nhúng, ngữ cảnh ít ứng viên |
@@ -103,16 +103,16 @@ Các mục dưới đây trình bày chi tiết từng bước.
 
 ### 5.1 So với bản tham chiếu DSC 2026 [23]
 
-1. Thêm tầng **điểm** dưới khoản. Cửa sổ dự phòng là 300 từ thay vì 256.
+1. Thêm tầng **điểm** dưới khoản. Cửa sổ dự phòng là 300 từ không chồng lấn thay vì 256 từ chồng lấn 25%; không gộp mảnh dưới 32 từ.
 2. **Bỏ bước mở rộng lên Điều cha khi sinh** (B+ → B). Trích dẫn đúng tăng từ 0,436 lên 0,536,
    tức **+0,100 [+0,018; +0,173]**. Ở nhóm Điều dài, mức tăng là 0,316 → 0,737.
-   Nguyên nhân: ngân sách ngữ cảnh cố định. Một Điều dài chiếm hết chỗ của các ứng viên khác, và nhãn khoản
-   chìm giữa khối chữ dài.
+   Nguyên nhân chính là mất nhãn khoản: khối mở rộng chỉ còn nhãn ở cấp Điều, nên mô hình dễ dẫn nhầm sang Điều
+   khác được nhắc trong thân. Nới ngữ cảnh lên 2.400 từ không giúp; gắn lại nhãn khoản (E2n) thì nhóm Điều dài từ 0,316 lên 0,684.
 
 ### 5.2 B gặp đơn vị quá dài thì tách thế nào? (thử nghiệm mới)
 
 **Chỗ yếu của B.** Sau ba tầng Điều, khoản, điểm, vẫn còn **107 đơn vị dài hơn 350 từ** (chiếm 3,8% số từ của
-kho). B cắt các đơn vị này bằng cửa sổ cố định 300 từ, nên 97% số mảnh bị cắt ngang câu. Trên 21 câu có đáp án
+kho). B cắt các đơn vị này bằng cửa sổ cố định 300 từ, nên 97% số chỗ cắt rơi vào giữa câu. Trên 21 câu có đáp án
 nằm trong những đơn vị này, MRR của B chỉ đạt **0,379**, trong khi trên bộ chính là 0,579.
 
 **Cách làm.** Chỉ thay đúng bước cắt này; mọi thứ khác của B giữ nguyên. Không đưa thêm phương pháp mới: dùng
@@ -130,14 +130,14 @@ Kết quả: `thuc_nghiem/ket_qua/tach_doan_dai*.csv`.
 
 **Kết quả truy hồi trên 21 câu đơn vị dài** (các mức tiêu biểu; bảng đầy đủ 24 cấu hình nằm trong CSV)
 
-| Cấu hình | MRR | Hiệu MRR so với W300 | R@5 | R@600 từ | Mảnh < 50 từ | % mảnh cắt ngang câu |
+| Cấu hình | MRR | Hiệu MRR so với W300 | R@5 | R@600 từ | Mảnh < 50 từ | % chỗ cắt rơi giữa câu |
 |---|---:|---|---:|---:|---:|---:|
 | W300 (B gốc) | 0,379 | — | 0,571 | 0,381 | 6 | 97,2 |
 | W100 (đỉnh họ W) | 0,547 | +0,168 [+0,040; +0,318] | 0,667 | 0,619 | 43 | 97,7 |
 | O150 (đỉnh họ O) | 0,456 | +0,077 [−0,005; +0,172] | 0,667 | 0,476 | 0 | 97,3 |
 | S50 | 0,549 | +0,170 [−0,008; +0,378] | 0,571 | 0,667 | 1.064 | 35,2 |
 | S75 | 0,667 | +0,288 [+0,129; +0,477] | 0,714 | 0,762 | 446 | 22,0 |
-| **S100** | 0,623 | **+0,244 [+0,087; +0,425]** | 0,762 | **0,809** | 159 | 12,9 |
+| **S100** | 0,623 | **+0,244 [+0,087; +0,425]** | 0,762 | **0,810** | 159 | 12,9 |
 | S200 | 0,445 | +0,066 [−0,086; +0,229] | 0,571 | 0,476 | 25 | 4,2 |
 | P95 (mức E đã dùng) | 0,474 | +0,095 [−0,058; +0,244] | 0,619 | 0,524 | 4 | 1,1 |
 | P50 | 0,503 | +0,124 [−0,022; +0,278] | 0,762 | 0,571 | 3 | 0,7 |
@@ -149,11 +149,11 @@ Thay đổi chỉ tác động đúng chỗ cần sửa, không làm hỏng ch�
 
 **Đọc đường cong khi nhích tham số:**
 - **W (cửa sổ):** lên xuống thất thường. Cắt ngang câu thì độ dài nào cũng là may rủi.
-- **O (chồng lấn):** gần như không giúp gì.
-- **S (gom câu):** đường cong hình chuông, đỉnh ở 75–100 từ. Nhỏ hơn thì vụn (S50 có 1.064 mảnh dưới 50 từ),
-  lớn hơn thì lại tụt về mức B.
-- **P (ngữ nghĩa):** hạ phân vị từ 95 xuống thì kết quả tăng đều, rồi **đi ngang ở P10–P30**. Mức P95 mà E
-  từng dùng nằm ở vùng kém của đường cong. Vì vậy E trước đây chưa đo ra được lợi ích của việc chia ngữ nghĩa.
+- **O (chồng lấn):** giúp ít; O50, O100 gần như bằng B, O150 có tăng nhưng khoảng tin cậy chứa 0.
+- **S (gom câu):** đỉnh ở 75–100 từ. Nhỏ hơn thì vụn (S50 có 1.064 mảnh dưới 50 từ),
+  lớn hơn thì MRR giảm nhưng vẫn trên mức B.
+- **P (ngữ nghĩa):** gần như đi ngang từ P95 tới P80, sau đó tăng dần và cao nhất ở **P10–P30**. Mức P95 mà E
+  từng dùng nằm ở vùng kém của đường cong. Đây có thể là một lý do E chưa đo ra được lợi ích của việc chia ngữ nghĩa.
 
 **Kiểm ở tầng trích dẫn** (sinh câu trả lời thật, 21 câu, cùng prompt và mô hình)
 
@@ -163,25 +163,25 @@ Thay đổi chỉ tác động đúng chỗ cần sửa, không làm hỏng ch�
 | S100 | 19 / 1 / 1 | 0,333 | +0,095 [−0,143; +0,333] |
 | **P10** | **20 / 1 / 0** | **0,429** | +0,190 [−0,048; +0,429] |
 
-**Kết luận: cách tách tốt nhất là P10.** Đó là chia theo ngữ nghĩa, giữ ranh giới trong khoản, ở phân vị thấp
-(p = 10–30), thay cho cửa sổ 300 từ.
+**Kết luận: chọn P10**, vì trích dẫn đúng cao nhất trong ba cấu hình được sinh, dù MRR còn thấp hơn S75 và S100. Đó là chia theo
+ngữ nghĩa ở phân vị thấp, giữ ranh giới trong đơn vị, thay cho cửa sổ 300 từ.
 - **Truy hồi:** MRR 0,379 → 0,612, hiệu +0,233, khoảng tin cậy **không chứa 0**.
 - **Trích dẫn:** cao nhất, 0,238 → 0,429. Số câu từ chối giảm từ 6 xuống 1. Mẫu 21 câu chưa đủ để khoảng tin
   cậy loại được 0.
-- **Ổn định:** vùng P10–P30 cho kết quả gần như nhau, nên đây không phải một điểm trúng may. Gần như không cắt
-  ngang câu (0,5%) và không tạo mảnh vụn.
+- **Ổn định:** vùng P10–P30 cho kết quả gần như nhau. Gần như không cắt
+  ngang câu và gần như không tạo mảnh vụn.
 - **Phương án đơn giản hơn:** S100, gom nguyên câu tới 100 từ. S100 truy hồi ngang P10 và không cần mô hình
-  nhúng lúc cắt. Đổi lại, đỉnh của S hẹp (S200 đã tụt về mức B) và S100 có 159 mảnh vụn.
+  nhúng lúc cắt. Đổi lại, đỉnh của S hẹp (S200 chỉ còn 0,445) và S100 có 159 mảnh vụn.
 
 **Lưu ý trung thực:** cấu hình tốt nhất được chọn trên chính 21 câu dùng để đo, nên con số có thể hơi lạc quan.
-Bằng chứng chính là **hình dạng đường cong** (P tăng đều rồi đi ngang; S hình chuông), không phải một con số
+Bằng chứng chính là **hình dạng đường cong** (P cao nhất ở P10–P30; S có đỉnh ở 75–100 từ), không phải một con số
 đơn lẻ.
 
 ### 5.3 Quét tổng: nhích mọi tham số còn lại để tìm cấu hình tốt nhất
 
 Sau 5.2, đổi tiếp **từng trục một**, giữ mọi thứ khác như B. Đo truy hồi trước, rồi sinh câu trả lời thật cho
 các cấu hình dẫn đầu để kiểm trích dẫn. Mã nguồn: `thuc_nghiem/quet_tong.py` (truy hồi, 19 cấu hình) và
-`thuc_nghiem/sinh_tong.py` (trích dẫn, 9 biến thể × 131 câu). Kết quả: `thuc_nghiem/ket_qua/quet_tong.csv` và
+`thuc_nghiem/sinh_tong.py` (trích dẫn, 10 biến thể × 131 câu). Kết quả: `thuc_nghiem/ket_qua/quet_tong.csv` và
 `sinh_tong.csv`. Kiểm trùng khít: T350W tái tạo đúng B gốc, T350P tái tạo đúng P10. B·goc và B·P1 cho đúng
 0,536 và 0,600 như bảng chính, nên lượt sinh tất định.
 
@@ -210,7 +210,7 @@ các cấu hình dẫn đầu để kiểm trích dẫn. Mã nguồn: `thuc_nghi
 | X450 | 0,818 | 0,647 [+0,029; +0,107] | 0,551 | 0,875 | 613 |
 | X500 | 0,818 | 0,649 [+0,028; +0,113] | 0,468 | 0,875 | 738 |
 
-Ngưỡng dưới 350 làm vụn (T200: 6.915 mảnh < 50 từ) nên giảm. Ngưỡng cao hơn thì truy hồi tăng trên bộ chính
+Ngưỡng dưới 350 làm vụn (T200: 6.915 mảnh < 50 từ) nên Recall@5 giảm. Ngưỡng cao hơn thì truy hồi tăng trên bộ chính
 nhưng giảm trên đơn vị dài.
 
 **Trích dẫn đúng** (sinh thật; hiệu so với B·goc)
@@ -226,7 +226,7 @@ nhưng giảm trên đơn vị dài.
 | X400·P1N | 0,545 [−0,055; +0,082] | 0,476 | 2/15 | 9/108 |
 | X450·P1N | 0,518 [−0,073; +0,046] | 0,333 | 1/15 | 8/115 |
 
-**Cấu hình tốt nhất: KS·P1N**
+**Cấu hình cao nhất trên bộ dùng để chọn: KS·P1N (chưa phải khuyến nghị, xem mục 5.5)**
 - Chunk: ngưỡng 350 từ; đơn vị còn dài thì P10; văn bản không chia Điều thì gom câu ≤ 100 từ.
 - Lời nhắc P1, có nhãn nguồn N.
 - Chỉ KS·P1 và KS·P1N hơn B với khoảng tin cậy không chứa 0 trên **cả hai** bộ. Số của KS·P1N:
@@ -236,7 +236,7 @@ nhưng giảm trên đơn vị dài.
 - Nhãn N chỉ thêm 1 câu so với KS·P1, nên KS·P1 là phương án gọn hơn mà gần như ngang.
 
 **Truy hồi và trích dẫn cho kết luận ngược nhau ở trục ngưỡng.** X450 có MRR cao nhất (+0,068) nhưng trích dẫn
-thấp hơn B. Lý do: ngân sách 1.200 từ cố định, chunk dài hơn nên ngữ cảnh chứa ít ứng viên hơn. Thêm vào đó,
+thấp hơn B. Nguyên nhân chưa kiểm riêng; có thể vì ngân sách 1.200 từ cố định, chunk dài hơn nên ngữ cảnh chứa ít ứng viên hơn. Thêm vào đó,
 mô hình nhúng chỉ nhận 512 token (≈ 400 từ): ở T500, 4,6% chunk bị cắt khi nhúng. Vì vậy ngưỡng giữ ở 350.
 Cấu hình được chọn theo trích dẫn, vì đó là mục tiêu của bài toán.
 
@@ -244,9 +244,9 @@ Cấu hình được chọn theo trích dẫn, vì đó là mục tiêu của b�
 
 | # | Lỗi | Bằng chứng | Khắc phục | Sau khắc phục |
 |---|---|---|---|---|
-| 1 | Lúc sinh mở rộng lên cả Điều cha: Điều dài chiếm hết ngân sách ngữ cảnh, nhãn khoản chìm trong khối chữ | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
-| 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% mảnh cắt ngang câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,429 (0,524 khi ghép P1) |
-| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều | Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15; 8/15 câu chép đúng "Điều 5 khoản 2" trong ví dụ của lời nhắc | Gom câu ≤ 100 từ (KS) + quy tắc P1 + nhãn N | MRR nhóm 0,652 → 0,875; trích dẫn 0 → 2/15 |
+| 1 | Lúc sinh mở rộng lên cả Điều cha: khối chỉ còn nhãn ở cấp Điều, mất nhãn khoản, nên mô hình dễ dẫn nhầm Điều | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
+| 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% chỗ cắt rơi giữa câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,429 (0,524 khi ghép P1) |
+| 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều | Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15; 13/15 câu tự ghi số Điều, trong đó 4 câu chép đúng "Điều 5 khoản 2" trong ví dụ của lời nhắc | Gom câu ≤ 100 từ (KS) + quy tắc P1 + nhãn N | MRR nhóm 0,652 → 0,875; trích dẫn 0 → 2/15 |
 | 4 | Nâng ngưỡng để "giữ nguyên Điều" vượt giới hạn 512 token của mô hình nhúng, và làm ngữ cảnh ít ứng viên hơn | X450: MRR tăng nhưng trích dẫn giảm | Giữ ngưỡng 350 | — |
 
 Lỗi 3 mới **giảm**, chưa hết: mô hình 4B vẫn tự đặt số Điều ở 8/10 lượt trích của nhóm này. Đây là giới hạn
@@ -289,12 +289,12 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
   trên câu mới (0 → 0,190), nhưng chỉ dựa trên 4 câu (McNemar p = 0,125). P10 cho đơn vị dài vẫn tăng cùng chiều (+0,100 trích dẫn, +0,119 MRR) nhưng 30 câu
   chưa đủ để loại 0.
 - **Không giữ được.** Lời nhắc P1 trên bộ chính cho +0,064, trên câu mới chỉ +0,006. Ở nhóm dẫn chiếu, P1 còn
-  làm giảm. Có thể do quy tắc "không tự đặt số Điều" khiến mô hình bỏ trích Điều được dẫn tới (chưa kiểm). Mức tăng tổng từ +0,064
+  làm giảm. Ở hai câu bị mất, câu trả lời không còn ghi căn cứ mà chỉ nhắc lại Điều được dẫn tới trong lời văn. Mức tăng tổng từ +0,064
   (bộ chính) còn **+0,024, chưa kết luận** trên câu mới. Đúng như lưu ý ở 5.3: con số chọn trên bộ đo có phần lạc quan.
 - **Kết luận sửa lại:** cải tiến có bằng chứng là **bỏ mở rộng lên Điều cha (B)**, và B là phương pháp được khuyến nghị. P10 cho đơn vị dài,
   gom câu kèm nhãn nguồn cho văn bản không chia Điều, và bản gộp KS·N mới là dấu hiệu: KS·N hơn B 0,041 nhưng p sau Holm là 0,26 và được
-  chọn sau khi đã xem bộ này. Không coi P1 là cải tiến. Trên câu mới chỉ sinh B, KS·P1 và KS·P1N, nên đóng góp
-  riêng của P10 hay của KS + N ở tầng trích dẫn chưa tách được khỏi P1.
+  chọn sau khi đã xem bộ này. Không coi P1 là cải tiến. KS·N đã được sinh trên bộ này với lời nhắc gốc (0,624) nên không lẫn P1;
+  nhưng P10 và KS + N được đo gộp, chưa tách được phần của từng bản sửa trên cả 170 câu.
 
 ### 5.6 Độ bền của kết luận và chấm nội dung (theo phản biện)
 
@@ -311,13 +311,13 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 | Qwen3-4B Q4_K_M | 87 | 0,540 | 0,471 | 0,448 | 0,552 |
 | Qwen3-8B Q4_K_M | 87 | 0,540 | 0,402 | 0,402 | 0,552 |
 
-- B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138, BGE-M3 −0,088; khoảng tin cậy không chứa 0). KS·N chỉ hơn B ~0,01.
+- B+ kém B ở mọi điều kiện đã đo (kho 205 −0,135, kho 400 −0,153, 8B −0,138, BGE-M3 −0,088, khoảng tin cậy không chứa 0; riêng 4B Q4_K_M thì chạm 0). Khi đổi điều kiện, KS·N chỉ hơn B ~0,01, khoảng tin cậy đều chứa 0.
 - Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80 (bộ 110 câu: 0,02–0,07), thứ tự theo MRR trên bộ 170 câu không đổi. 195 văn bản thêm lấy từ
-  bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi bằng halong.
+  bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. Trên bộ 170 câu, BM25 cho Recall@5 cao hơn truy hồi bằng halong; trên bộ 110 câu thì Recall@5 của B giảm.
 - BGE-M3 (đa ngữ, 1.024 chiều; chunk giữ nguyên): 170 câu, R@5/MRR A 0,747/0,535; B 0,800/0,586; C 0,765/0,531; D 0,794/0,566;
-  KS 0,794/0,626. 110 câu: A kém B về Recall@5, hiệu −0,100 [−0,164; −0,027]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
+  KS 0,794/0,627. 110 câu: A kém B về Recall@5, hiệu −0,100 [−0,164; −0,027]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
   so với halong (−0,029 [−0,088; +0,029]).
-- Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không; trên 170 câu, A gắn nhãn so với B có p = 0,041 nhưng sau Holm là 0,20.
+- Holm: A, C, D, B bỏ nhãn (110 câu) và B+ (170 câu) so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không; trên 170 câu, A gắn nhãn so với B có p = 0,041 nhưng sau Holm là 0,20.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782.
   Chỉ khớp một phần với tầng trích dẫn: B+ và KS·N chưa khác B về nội dung. Đối chiếu một người chấm trên 50 câu:

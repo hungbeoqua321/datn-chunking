@@ -37,12 +37,12 @@
 
 | Bước | Làm gì | Mã nguồn |
 |---|---|---|
-| 1 Thu thập | Tải HTML và metadata (số hiệu, trích yếu, cây cấu trúc) của 80 VBQPPL từ vbpl.vn, khoảng 1,54 triệu từ | `crawl/vbpl.py`, `crawl/thu_thap.py` |
+| 1 Thu thập | Tải HTML và metadata (số hiệu, trích yếu, cây cấu trúc) của 80 văn bản từ vbpl.vn (trong đó 10 văn bản hành chính), khoảng 1,54 triệu từ | `crawl/vbpl.py`, `crawl/thu_thap.py` |
 | 2 Chuẩn hoá | Chỉ xuống dòng ở thẻ khối; gộp tiêu đề Điều bị ngắt dòng; Unicode NFC, sửa "Ð"→"Đ"; bỏ "Căn cứ…" ở đầu, "Nơi nhận" và chữ ký ở cuối | `crawl/chuan_hoa.py` |
 | 3 Phân đoạn | Biến số duy nhất của thực nghiệm (mục 3) | `chunking/*.py` |
 | 4 Nhúng | Mỗi chunk thành một vector 768 chiều, chuẩn hoá L2, lưu memmap | `rag/nhung.py`, `rag/chi_muc.py` |
 | 5–6 Truy hồi | Nhúng câu hỏi (không thêm tiền tố), tích vô hướng với ma trận chunk, lấy 50 ứng viên | `rag/truy_hoi.py: tim` |
-| 7 Dựng ngữ cảnh | Lấy **chunk nguyên** theo thứ hạng cho tới khi chunk kế tiếp không còn vừa 1.200 từ. Không cắt dở chunk nào. Mọi phương pháp nhận cùng lượng chữ | `rag/truy_hoi.py: ngu_canh` |
+| 7 Dựng ngữ cảnh | Lấy **chunk nguyên** theo thứ hạng cho tới khi chunk kế tiếp không còn vừa 1.200 từ. Không cắt dở chunk nào. Mọi phương pháp có cùng giới hạn số từ | `rag/truy_hoi.py: ngu_canh` |
 | 8 Sinh | Gọi LLM qua API tương thích OpenAI (mục 4) | `rag/sinh.py` |
 | 9 Chấm | Bóc "Điều X khoản Y của <số hiệu>" bằng regex (khớp nhãn tay 0,825), so với gold | `eval/trich_dan.py`, `eval/cham_trich_dan.py` |
 
@@ -64,10 +64,10 @@
 |---|---|---|
 | Nhúng (chunk, câu hỏi, cụm câu của D/P) | **halong_embedding** [33]: tinh chỉnh từ multilingual-e5-base (XLM-RoBERTa), cho tiếng Việt | 768 chiều, mean pooling, chuẩn hoá L2, **tối đa 512 token**; không tiền tố "query:/passage:" |
 | Sinh câu trả lời | **Qwen3-4B-Instruct-2507**, lượng tử Q4_0 (GGUF) | Chạy bằng llama.cpp `llama-server` [35]; n_ctx 4.096; nhiệt độ 0; seed 42; tối đa 384 token trả lời; không cache prompt |
-| (Thử thêm) | Qwen3-8B Q4_K_M; 4B Q4_K_M | Không tốt hơn 4B Q4_0 (Bảng 4.14 của quyển) |
+| (Thử thêm) | Qwen3-8B Q4_K_M; 4B Q4_K_M | Không tốt hơn 4B Q4_0 (Bảng 4.15 của quyển) |
 
 Phần cứng thực nghiệm: RTX 2050 4 GB (toàn bộ 37 lớp của 4B lên GPU), khoảng 4,2 giây một câu.
-Bản triển khai: VPS CPU, `deploy/datn-llm.service` và `deploy/datn-web.service` (FastAPI, `web/app.py`).
+Hệ thống thử nghiệm (FastAPI, `web/app.py`) chạy tại chỗ trên máy cá nhân, theo README; `deploy/` là cấu hình dịch vụ nếu muốn chạy trên VPS.
 
 ## 5. LLM xử lý thế nào
 
@@ -75,7 +75,7 @@ Bản triển khai: VPS CPU, `deploy/datn-llm.service` và `deploy/datn-web.serv
    - chỉ trả lời dựa trên NGỮ CẢNH;
    - mỗi ý ghi căn cứ "Điều X khoản Y của <số hiệu>", số hiệu chép nguyên văn từ dòng `[Nguồn: …]`;
    - không đủ căn cứ thì trả lời đúng một câu từ chối.
-   - (P1, dùng trong cấu hình tốt nhất) chỉ ghi số Điều khi chính đoạn đó có chữ "Điều X"; đoạn không có
+   - (P1, chỉ dùng khi thử nghiệm, không giữ vì không lặp lại trên bộ 170 câu) chỉ ghi số Điều khi chính đoạn đó có chữ "Điều X"; đoạn không có
      Điều thì chỉ ghi số hiệu (`eval/thu_them.py: HE_THONG_P1`).
    - (N) chunk của văn bản không chia Điều được thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số
      hiệu.)" ngay trên thân. Dòng này chỉ thêm khi sinh, chuỗi nhúng không đổi.

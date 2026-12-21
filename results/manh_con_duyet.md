@@ -1,6 +1,6 @@
 # Duyệt bộ câu hỏi `manh_con` (nháp)
 
-Bộ RIÊNG để đo phương pháp E, **không gộp vào 112 câu của bảng chính**.
+Bộ RIÊNG để đo phương pháp E, **không gộp vào 110 câu của bảng chính**.
 
 Tổng **35 câu** · tập **mất câu dẫn: 15** · tập **tầng cuối: 21** · trong đó **nhắm bản lề trên/dưới: 5** · gold trung lập: 16
 

@@ -6,7 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GOC="$(pwd)"
 DATN_HOST="$(grep -E '^DATN_HOST=' .env | cut -d= -f2-)"
-kiem() { for h in em.134-185-85-25.sslip.io bienban.134-185-85-25.sslip.io 134-185-85-25.sslip.io bantincophieu.com www.bantincophieu.com; do
+# SITE_KHAC: các tên miền khác trên cùng máy cần đối chiếu, cách nhau bằng dấu cách (bỏ trống thì không kiểm)
+kiem() { for h in ${SITE_KHAC:-}; do
   printf "  %-36s %s\n" "$h" "$(curl -s -o /dev/null -m 20 -w '%{http_code}' https://$h/ || echo lỗi)"; done; }
 echo "== các site cũ TRƯỚC khi cài"; kiem
 install -m 644 deploy/datn-web.service /etc/systemd/system/datn-web.service

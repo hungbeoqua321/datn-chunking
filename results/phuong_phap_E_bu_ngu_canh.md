@@ -1,6 +1,6 @@
 # Phương pháp E — bù ngữ cảnh cho mảnh con khi cắt theo cấu trúc
 
-Đóng góp đề xuất của đồ án. Code: `chunking/hybrid.py`. So trực tiếp với B, **không sửa B**.
+Phương án cải tiến đặt ra trước khi đo; kết quả không hơn B một cách đo được nên không được khuyến nghị. Code: `chunking/hybrid.py`. So trực tiếp với B, **không sửa B**.
 
 > B là baseline của bảng chính theo đề cương, và gần trùng repo DSC 2026
 > (Điều → khoản → điểm → cửa sổ cố định). Giữ nguyên B chính là giữ bản gốc để đối chứng,
@@ -99,12 +99,12 @@ Khác biệt nhỏ nhưng có thật, nên vẫn phải đo bằng truy hồi ch
 
 ## 4. Bộ câu hỏi riêng để đo E
 
-Bộ chính 112 câu **không đo được E**: chỉ 16 câu chạm vùng mất câu dẫn và 2 câu chạm đơn vị tầng
-cuối. Vì vậy dựng bộ riêng **`manh_con`, 30 câu**, báo cáo ở mục riêng, **không gộp vào bảng chính**:
+Bộ chính 110 câu **không đo được E**: chỉ 16 câu chạm vùng mất câu dẫn và 2 câu chạm đơn vị tầng
+cuối. Vì vậy dựng bộ riêng **`manh_con`, 35 câu**, báo cáo ở mục riêng, **không gộp vào bảng chính**:
 
 - **15 câu** có gold trong tập 2.013 chunk mất câu dẫn — đo thành phần (1) và (2);
-- **16 câu** có gold trong 107 đơn vị tầng cuối — đo thành phần (3);
-- 1 câu thuộc cả hai tập; **12 câu gold trung lập**.
+- **21 câu** có gold trong 107 đơn vị tầng cuối — đo thành phần (3);
+- 1 câu thuộc cả hai tập; **16 câu gold trung lập**.
 
 Báo cáo tách **hai bảng theo hai tập**, ghi rõ n của từng tập.
 

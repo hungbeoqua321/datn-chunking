@@ -125,7 +125,7 @@ Xem phần [Đọc PDF scan](#tuỳ-chọn-đọc-pdf-scan) bên dưới.
 
 Chỉ cần nếu bạn muốn **hỏi đáp**; chỉ xem kết quả thì bỏ qua bước này.
 
-- **Linux:** `tools/build-llama.sh`
+- **Linux:** cài `cmake` và `ninja`, chạy `git clone --depth 1 --branch b11577 https://github.com/ggml-org/llama.cpp tools/llama.cpp`, rồi `bash tools/build-llama.sh`
 - **Windows:** vào [llama.cpp release `b11577`](https://github.com/ggml-org/llama.cpp/releases/tag/b11577),
   tải `llama-b11577-bin-win-cpu-x64.zip`, giải nén vào `tools/llama.cpp/build/bin/`.
   Có GPU NVIDIA thì tải thêm `llama-b11577-bin-win-cuda-13.4-x64.zip` và `cudart-llama-bin-win-cuda-13.4-x64.zip`,
@@ -137,7 +137,7 @@ Chỉ cần nếu bạn muốn **hỏi đáp**; chỉ xem kết quả thì bỏ 
 
 ```bash
 python -m rag.nhung --kiem     # mong đợi: OK — khớp model card (lệch điểm lớn nhất 0.0000)
-python -m pytest -q            # mong đợi: 140 passed
+python -m pytest               # mong đợi: 140 passed
 python -m rag.kiem_chi_muc     # mong đợi: chỉ mục khớp tệp chunk: 17/17
 ```
 

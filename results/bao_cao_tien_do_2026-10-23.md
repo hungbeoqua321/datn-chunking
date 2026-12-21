@@ -1,5 +1,7 @@
 # Báo cáo tiến độ đồ án tốt nghiệp — 23/10/2026
 
+> Bản chụp ngày 23/10 (cập nhật 28/10), dùng bộ số cũ ở `results/`. Số chính thức xem quyển và `results/local_gpu/`; bản tham chiếu trong quyển là B+, không phải B.
+
 **Đề tài:** Nghiên cứu phương pháp phân đoạn văn bản quy phạm pháp luật cho bài toán RAG.
 
 Em xin báo cáo thầy ba việc: chọn phương pháp nào, hơn phương pháp cũ bao nhiêu, và cải tiến gì

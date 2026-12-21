@@ -10,7 +10,7 @@ chế nêu dưới đây là những gì quan sát được khi áp nó lên vă
 
 ## Cách làm
 
-Tách văn bản thành từng câu, rồi tính **độ giống nhau giữa mỗi câu và câu liền sau**. Chỗ nào độ
+Tách văn bản thành từng câu, rồi tính **độ giống nhau giữa cụm ba câu quanh mỗi câu và cụm quanh câu liền sau**. Chỗ nào độ
 giống **tụt mạnh** thì coi là ý đã chuyển và đặt ranh giới. "Tụt mạnh" không lấy số cứng mà lấy mốc
 **theo phân vị 95 tính riêng trong từng văn bản** — khoảng 5% chỗ tụt sâu nhất thành ranh giới.
 

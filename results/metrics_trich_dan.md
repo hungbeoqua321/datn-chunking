@@ -1,6 +1,6 @@
 # Độ chính xác trích dẫn — 2026-10-28 06:31
 
-Sinh bằng `python -m eval.cham_trich_dan`. Số thô: `results/metrics_trich_dan.csv`.
+Bộ số chạy trên VPS, chỉ để kiểm tái lập; bộ số chính của quyển ở `results/local_gpu/`. Sinh bằng `python -m eval.cham_trich_dan`. Số thô: `results/metrics_trich_dan.csv`.
 
 Bộ bóc trích dẫn đã kiểm với **nhãn tay 120 dòng, độ khớp 0,825** (`results/kiem_regex_trich_dan.md`) — mọi con số dưới đây mang sẵn sai số đó.
 
