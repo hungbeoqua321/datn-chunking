@@ -7,7 +7,8 @@ Bộ bóc đã được kiểm với nhãn tay 120 dòng, độ khớp **0,825**
 
 Hai mức so khớp, báo cả hai:
   **Điều** — chỉ cần đúng số hiệu + số Điều;
-  **khoản** — đúng cả khoản (gold không nêu khoản thì mức này bằng mức Điều).
+  **khoản** — tập (số hiệu, Điều, khoản) được dẫn phải trùng khớp gold. Gold là trọn một Điều (không nêu
+  khoản) mà câu trả lời dẫn riêng một khoản của Điều đó thì ở mức này tính là SAI.
 
 Ba độ đo trên từng câu, rồi lấy trung bình:
   đúng toàn phần — tập trích dẫn phủ HẾT gold và không thừa đơn vị nào;

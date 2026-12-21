@@ -1,4 +1,4 @@
-"""Vẽ hình 3.1, 3.2, 3.3, 4.3 và 4.4 của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
+"""Vẽ hình 3.1, 3.2, 3.3, 4.3, 4.4 và công thức (3-6) của báo cáo. Chạy: python tools/ve_hinh_bao_cao.py"""
 from pathlib import Path
 
 import matplotlib
@@ -32,6 +32,17 @@ def khung(cao):
     fig, ax = plt.subplots(figsize=(6.1, cao))
     ax.set_position([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, cao / 6.1 * 100); ax.axis("off")
     return fig, ax
+
+
+def cong_thuc_3_6():
+    """Trích dẫn đúng: tập được dẫn phải BẰNG tập gold, đúng như `toan_phan` ở eval/cham_trich_dan.py."""
+    with plt.rc_context({"font.family": "DejaVu Serif", "mathtext.fontset": "dejavuserif"}):
+        fig = plt.figure(figsize=(6.3, 0.62))
+        fig.text(0.5, 0.5, r"$\mathrm{Acc}_{cite}=\dfrac{1}{|Q|}\sum_{q\in Q}\mathbf{1}\left[\mathrm{gold}(q)=\mathrm{cite}(a_q)\right]$",
+                 fontsize=13, ha="center", va="center", color=DEN)
+        fig.text(0.99, 0.5, "(3-6)", fontsize=13, ha="right", va="center", color=DEN)
+        fig.savefig(RA / "bao_cao_cong_thuc_3_6.png", dpi=300)
+        plt.close(fig)
 
 
 def hinh_3_1():
@@ -149,4 +160,4 @@ def hinh_4_4():
 
 
 if __name__ == "__main__":
-    hinh_3_1(); hinh_3_2(); hinh_3_3(); hinh_4_3(); hinh_4_4()
+    hinh_3_1(); hinh_3_2(); hinh_3_3(); hinh_4_3(); hinh_4_4(); cong_thuc_3_6()

@@ -209,6 +209,27 @@ Thử trên PDF mẫu có sẵn trong git (không cần `pdf.zip`):
 
 **Xong khi:** in ra JSON có `"so_trang": 3, "trang_ocr": 3`.
 
+## Dữ liệu và kết quả nằm ở đâu
+
+| Thứ cần tìm | Ở đâu |
+|---|---|
+| Bộ chính 110 câu, kèm gold | [`eval/questions.jsonl`](eval/questions.jsonl) |
+| Bộ chunk con 35 câu | [`eval/manh_con.draft.jsonl`](eval/manh_con.draft.jsonl) (câu hỏi và gold) |
+| Bộ giữ lại 170 câu (thư mục mang tên cũ) | [`eval/kiem_tra_doc_lap/`](eval/kiem_tra_doc_lap/) (kèm lý do duyệt từng câu) |
+| 40 câu người viết, 50 câu người chấm | [`eval/cau_hoi_nguoi/`](eval/cau_hoi_nguoi/), [`eval/cham_nguoi/`](eval/cham_nguoi/) |
+| Kết quả từng câu của thực nghiệm chính | [`results/local_gpu/`](results/local_gpu/) (`chi_tiet_cau.jsonl` và các tệp `*tra_loi*.jsonl`) |
+| Kết quả các thử nghiệm thêm | [`thuc_nghiem/ket_qua/`](thuc_nghiem/ket_qua/) |
+| Kho văn bản, chunk, chỉ mục | Release [`du-lieu`](https://github.com/hungbeoqua321/datn-chunking/releases/tag/du-lieu) |
+
+Các phép kiểm khi rà soát báo cáo (lấy mẫu theo văn bản, F1 của bộ trích xuất trích dẫn, số Điều trùng giữa các bộ câu hỏi):
+`python -m thuc_nghiem.ra_soat cum`, `bo_boc`, `trung_dieu`.
+
+## Giấy phép
+
+Mã nguồn, bộ câu hỏi, gold và kết quả trong kho này theo giấy phép [MIT](LICENSE). Giấy phép này không áp cho phần của bên khác:
+văn bản pháp luật lấy từ vbpl.vn; 195 văn bản thêm ở kho 400 lấy từ `th1nhng0/vietnamese-legal-documents` (CC BY 4.0);
+các mô hình (halong_embedding, BGE-M3, Qwen3) và llama.cpp giữ giấy phép riêng của chúng.
+
 ## 4. Lỗi thường gặp
 
 | Bạn thấy | Vì sao | Cách sửa |

@@ -2,7 +2,8 @@
 
 Bản này bám đề cương của quyển (Google Doc). Nó giữ lại các thử nghiệm cần cho kết luận và tách riêng phần
 em tự làm được. Số liệu lấy từ `results/local_gpu/` (bộ số chính của quyển) và `thuc_nghiem/ket_qua/`.
-Hiệu số đi kèm khoảng tin cậy 95% bằng bootstrap ghép cặp 1.000 lần [37]. Khoảng chứa 0 thì **không kết luận**.
+Mọi hiệu số lấy phương pháp đang xét trừ B (số âm là kém B), trừ bảng tóm tắt ở mục 5 lấy sau khi sửa trừ trước khi sửa.
+Khoảng tin cậy 95% bằng bootstrap ghép cặp 1.000 lần, phân tầng theo nhóm câu hỏi [37]. Khoảng chứa 0 thì **không kết luận**.
 
 ---
 
@@ -24,7 +25,8 @@ bản tham chiếu [23] ở chỗ nào?
 | Nhúng | halong_embedding [33], cosine, 50 ứng viên |
 | Sinh | Qwen3-4B-Instruct Q4_0 qua llama.cpp [35], nhiệt độ 0, ngữ cảnh tối đa 1.200 từ |
 | Độ đo truy hồi | Recall@k, Recall@W từ, MRR [36]; "trúng" khi phủ ≥ 0,5 gold |
-| Độ đo sinh | Trích dẫn đúng: đúng số hiệu và Điều, không thừa (bộ trích xuất khớp nhãn tay 0,825) |
+| Độ đo sinh | Trích dẫn đúng: tập Điều được dẫn trùng khớp gold, không thiếu, không thừa; mẫu số là toàn bộ câu hỏi nên từ chối và cắt cụt đều tính chưa đúng. Mức khoản đòi trùng khớp cả tập khoản |
+| Bộ trích xuất trích dẫn | So với nhãn tay 120 câu: khớp cả câu 0,825; F1 theo từng trích dẫn 0,992 (Điều), 0,993 (khoản), 0,922 (điểm) |
 
 Chỉ **cách phân chia** thay đổi giữa các phương pháp.
 
@@ -46,11 +48,11 @@ ghi lại một dòng.
 
 **Truy hồi, 110 câu**
 
-| PP | Recall@5 | MRR | B − PP (R@5) |
+| PP | Recall@5 | MRR | PP − B (R@5) |
 |---|---:|---:|---|
-| A | 0,691 | 0,486 | +0,100 [+0,036; +0,164] |
-| C | 0,755 | 0,564 | +0,036 [−0,018; +0,091], *chưa kết luận* |
-| D | 0,709 | 0,550 | +0,082 [+0,009; +0,154] |
+| A | 0,691 | 0,486 | −0,100 [−0,164; −0,036] |
+| C | 0,755 | 0,564 | −0,036 [−0,091; +0,018], *chưa kết luận* |
+| D | 0,709 | 0,550 | −0,082 [−0,154; −0,009] |
 | **B** | **0,791** | **0,579** | — |
 
 **Trích dẫn đúng, 110 câu**
@@ -61,8 +63,11 @@ ghi lại một dòng.
 | B+ (tham chiếu) | 0,436 | −0,100 [−0,173; −0,018] |
 | **B** | **0,536** | — |
 
-Ở tầng truy hồi, B ngang C. Ở tầng trích dẫn, B hơn mọi cách khác rõ rệt, vì mỗi chunk mang sẵn "địa chỉ"
-pháp lý (số hiệu, Điều, khoản).
+Ở tầng truy hồi, chưa thấy khác biệt giữa B và C; mức B hơn A cũng không bền khi dời điểm bắt đầu cửa sổ. Trên 34 câu gold trung lập, A
+kém B 0,118, không ít hơn mức 0,092 trên gold trùng ranh giới, nên không có dấu hiệu B thắng nhờ cách định nghĩa đáp án.
+Ở tầng trích dẫn, B hơn A, C, D rõ rệt, phần lớn vì mỗi chunk mang sẵn "địa chỉ" pháp lý (số hiệu, Điều, khoản). Khi gắn nhãn cho
+A, C, D thì ở mức Điều chênh lệch không còn chắc chắn, còn ở mức khoản cả ba vẫn kém B từ 0,109 đến 0,182. Nhãn lấy theo Điều chứa
+từ đầu tiên của chunk, nên chunk vắt qua nhiều Điều chỉ mang nhãn của Điều đầu.
 
 ## 5. Phần em cải tiến được
 
@@ -250,11 +255,12 @@ của mô hình sinh, không phải của cách chia.
 **Lưu ý trung thực:** cấu hình được chọn trên chính các câu dùng để đo. Bộ đơn vị dài chỉ có 21 câu và nhóm
 không Điều chỉ có 15 câu, nên khoảng tin cậy rộng. Mục 5.5 kiểm lại trên bộ câu mới.
 
-### 5.5 Kiểm lại trên bộ câu hỏi độc lập (170 câu mới)
+### 5.5 Kiểm lại trên bộ câu hỏi giữ lại (170 câu mới)
 
 **Bộ câu hỏi:**
 - 170 câu mới, cùng kho 80 văn bản. Câu hỏi chạm tới 61 văn bản, bộ chính chỉ chạm 42.
-- Không đoạn đáp án nào chồng lên bộ chính hay bộ chunk con.
+- Không đoạn đáp án nào chồng lên bộ chính hay bộ chunk con, nhưng 25 câu có đáp án thuộc 16 Điều mà hai bộ đó đã hỏi tới. Vì vậy gọi là
+  bộ giữ lại (held-out), không gọi là bộ độc lập. Bỏ 25 câu này thì B+ vẫn kém B: −0,103 [−0,172; −0,034].
 - Sáu nhóm: đơn giản 50, quy tắc kèm ngoại lệ 25, dẫn chiếu 19, Điều dài 25, không chia Điều 21, đơn vị dài 30.
 
 **Cách tạo:**
@@ -279,14 +285,15 @@ Mã chạy: `thuc_nghiem/kiem_tra_doc_lap.py`. Kết quả: `thuc_nghiem/ket_qua
 Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị dài 0,533 → 0,652.
 
 **Đọc kết quả:**
-- **Giữ được.** Sửa văn bản không chia Điều (KS + nhãn N) là thay đổi duy nhất có khoảng tin cậy không chứa 0
-  trên câu mới (0 → 0,190). P10 cho đơn vị dài vẫn tăng cùng chiều (+0,100 trích dẫn, +0,119 MRR) nhưng 30 câu
+- **Còn cùng chiều.** Sửa văn bản không chia Điều (KS + nhãn N) là thay đổi duy nhất có khoảng tin cậy không chứa 0
+  trên câu mới (0 → 0,190), nhưng chỉ dựa trên 4 câu (McNemar p = 0,125). P10 cho đơn vị dài vẫn tăng cùng chiều (+0,100 trích dẫn, +0,119 MRR) nhưng 30 câu
   chưa đủ để loại 0.
 - **Không giữ được.** Lời nhắc P1 trên bộ chính cho +0,064, trên câu mới chỉ +0,006. Ở nhóm dẫn chiếu, P1 còn
   làm giảm. Có thể do quy tắc "không tự đặt số Điều" khiến mô hình bỏ trích Điều được dẫn tới (chưa kiểm). Mức tăng tổng từ +0,064
   (bộ chính) còn **+0,024, chưa kết luận** trên câu mới. Đúng như lưu ý ở 5.3: con số chọn trên bộ đo có phần lạc quan.
-- **Kết luận sửa lại:** cải tiến đáng tin là **chia đúng chỗ B yếu**: đơn vị dài bằng P10, văn bản không chia Điều
-  bằng gom câu kèm nhãn nguồn. Không nên coi P1 là cải tiến. Trên câu mới chỉ sinh B, KS·P1 và KS·P1N, nên đóng góp
+- **Kết luận sửa lại:** cải tiến có bằng chứng là **bỏ mở rộng lên Điều cha (B)**, và B là phương pháp được khuyến nghị. P10 cho đơn vị dài,
+  gom câu kèm nhãn nguồn cho văn bản không chia Điều, và bản gộp KS·N mới là dấu hiệu: KS·N hơn B 0,041 nhưng p sau Holm là 0,26 và được
+  chọn sau khi đã xem bộ này. Không coi P1 là cải tiến. Trên câu mới chỉ sinh B, KS·P1 và KS·P1N, nên đóng góp
   riêng của P10 hay của KS + N ở tầng trích dẫn chưa tách được khỏi P1.
 
 ### 5.6 Độ bền của kết luận và chấm nội dung (theo phản biện)
@@ -308,25 +315,30 @@ Truy hồi (MRR, KS so với B): 170 câu +0,023 [−0,010; +0,056]; đơn vị 
 - Kho 400 làm mọi phương pháp giảm 0,04–0,06 Recall@5/MRR so với kho 80 (bộ 110 câu: 0,02–0,07), thứ tự theo MRR trên bộ 170 câu không đổi. 195 văn bản thêm lấy từ
   bộ dữ liệu `th1nhng0/vietnamese-legal-documents` (Hugging Face, CC BY 4.0, gốc vbpl.vn), chỉ làm nhiễu, không có câu hỏi riêng. BM25 cho Recall@5 cao hơn truy hồi bằng halong.
 - BGE-M3 (đa ngữ, 1.024 chiều; chunk giữ nguyên): 170 câu, R@5/MRR A 0,747/0,535; B 0,800/0,586; C 0,765/0,531; D 0,794/0,566;
-  KS 0,794/0,626. 110 câu: B hơn A 0,100 Recall@5 [+0,027; +0,164]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
+  KS 0,794/0,626. 110 câu: A kém B về Recall@5, hiệu −0,100 [−0,164; −0,027]. Recall@5 của B, D, KS gần ngang BM25; trích dẫn của B không tăng
   so với halong (−0,029 [−0,088; +0,029]).
 - Holm: A, C, D, B bỏ nhãn, B+ so với B vẫn có ý nghĩa; A/C/D gắn nhãn (0,23; 0,17; 0,42) và KS·N (0,26) thì không; trên 170 câu, A gắn nhãn so với B có p = 0,041 nhưng sau Holm là 0,20.
 - Claude chấm 680 câu trả lời (thang 0–1): đúng B 0,818, KS·N 0,815, B+ 0,771, A gắn nhãn 0,732
   (−0,085 [−0,144; −0,026]); đủ B 0,771, KS·N 0,782.
   Chỉ khớp một phần với tầng trích dẫn: B+ và KS·N chưa khác B về nội dung. Đối chiếu một người chấm trên 50 câu:
-  khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89; 9 câu đã trao đổi trước).
+  khớp 94% ở cả hai tiêu chí, kappa 0,92 và 0,93 (bỏ 6 câu từ chối: 0,87 và 0,89). 9 trong 50 câu đã được trao đổi với chính mô hình giám khảo
+  trước khi chấm nên không độc lập.
+- Bootstrap lấy mẫu theo văn bản (110 câu nằm trên 42 văn bản, 170 câu trên 61): các kết luận chính vẫn giữ, B+ − B là [−0,191; −0,010]
+  trên 110 câu và [−0,180; −0,068] trên 170 câu. Trên 110 câu, D kém B về Recall@5 và A gắn nhãn kém B ở mức Điều thì không còn đủ bằng chứng.
+  Lệnh: `python -m thuc_nghiem.ra_soat cum`.
 
-- Bộ 40 câu người làm đồ án viết theo tình huống đời thường (`eval/cau_hoi_nguoi/mau.csv`; bản nháp 38 câu của Claude ở
+- Bộ 40 câu tác giả đồ án viết theo tình huống đời thường, sau khi đã đọc đoạn đáp án (`eval/cau_hoi_nguoi/mau.csv`; thay cho bản nháp 38 câu của Claude ở
   `ban_nhap_claude.csv`): trùng từ với gold 0,56 (bộ 170: 0,70). Recall@5 của B: truy hồi dày 0,825, BM25 0,800. Trích dẫn
-  mức Điều: KS·N 0,550, B 0,500, A gắn nhãn 0,475; mức khoản A gắn nhãn kém B 0,175 [−0,325; −0,050].
+  mức Điều: KS·N 0,550, B 0,500, A gắn nhãn 0,475; mức khoản A gắn nhãn kém B, hiệu −0,175 [−0,325; −0,050].
 
 Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
 ## 6. Hạn chế
 
 - Kho 80 văn bản (kiểm thêm kho 205 và 400 văn bản ở 5.6). Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
-- Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt. Bộ trích xuất trích
-  dẫn có độ khớp 0,825.
+- Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt, dùng chung kho với bộ chính. Bộ 40 câu do tác giả
+  viết sau khi đọc đáp án. Điểm nội dung chỉ đối chiếu với một người chấm.
+- Cả 17 câu xuyên khoản đều có hai khoản trong cùng một Điều, nên mức Điều không đo được việc dẫn đủ hai khoản (B dẫn đủ 6/17 câu).
 - Cả khâu viết câu hỏi lẫn khâu chấm đều chưa có người có chuyên môn pháp luật tham gia.
 - P10 được chọn trên chính 21 câu dùng để đo, nên mới là dấu hiệu. Trên bộ 110 câu, KS hơn B rõ nhất ở nhóm văn bản không chia
   Điều (MRR +0,223), tức ngoài phạm vi VBQPPL; trên bộ 170 câu chỉ còn +0,028, khoảng tin cậy chứa 0.
