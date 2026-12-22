@@ -62,7 +62,7 @@ Phần chia nhỏ: với cách phân chia văn bản B, kho 80 văn bản cho **
 
 | nhóm | n | ý nghĩa |
 |---|---:|---|
-| don_gian | 50 [results/local_gpu/khoi_so.md] | câu hỏi nằm gọn trong một khoản |
+| don_gian | 50 [results/local_gpu/khoi_so.md] | đáp án nằm trong một Điều, phần lớn gọn trong một khoản |
 | dieu_dai | 19 [results/local_gpu/khoi_so.md] | gold thuộc Điều dài |
 | xuyen_khoan | 17 [results/local_gpu/khoi_so.md] | gold trải trên nhiều khoản |
 | khong_co_dieu | 15 [results/local_gpu/khoi_so.md] | văn bản không chia Điều |

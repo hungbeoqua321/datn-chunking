@@ -222,7 +222,7 @@ Thử trên PDF mẫu có sẵn trong git (không cần `pdf.zip`):
 | Kho văn bản, chunk, chỉ mục | Release [`du-lieu`](https://github.com/hungbeoqua321/datn-chunking/releases/tag/du-lieu) |
 
 Các phép kiểm khi rà soát báo cáo (lấy mẫu theo văn bản, F1 của bộ trích xuất trích dẫn, số Điều trùng giữa các bộ câu hỏi):
-`python -m thuc_nghiem.ra_soat cum`, `bo_boc`, `trung_dieu`.
+`python -m thuc_nghiem.ra_soat cum`, `bo_boc`, `trung_dieu`, `ban_cu`, `hai_khoan`.
 
 ## Giấy phép
 

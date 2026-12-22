@@ -3,6 +3,8 @@
     python -m thuc_nghiem.ra_soat cum         # bootstrap lấy mẫu theo văn bản thay vì theo câu → ket_qua/ra_soat_cum.csv
     python -m thuc_nghiem.ra_soat bo_boc      # precision/recall/F1 theo từng trích dẫn của bộ bóc → ket_qua/ra_soat_bo_boc.csv
     python -m thuc_nghiem.ra_soat trung_dieu  # số Điều mà bộ 170 câu dùng chung với bộ chính, bộ chunk con
+    python -m thuc_nghiem.ra_soat ban_cu      # bộ 170 câu khi bỏ 8 câu có gold ở bản cũ đã đổi nội dung → ket_qua/ra_soat_ban_cu.csv
+    python -m thuc_nghiem.ra_soat hai_khoan   # mức khoản khi gold vắt hai khoản được tính đủ hai khoản → ket_qua/ra_soat_hai_khoan.csv
 """
 import argparse
 import csv
@@ -131,7 +133,79 @@ def trung_dieu() -> None:
               f"{len(V & vb)} văn bản")
 
 
+def ban_cu() -> None:
+    """Bộ 170 câu còn câu có gold ở bản cũ mà bản mới trong kho đã đổi nội dung (cờ của san_loc, trừ các cặp GIỐNG)."""
+    from thuc_nghiem import bo_sung as bs
+    bs._nap_so_hieu()
+    ds = bs._170()
+    bo = {x["qid"] for x in ds if any("gold ở BẢN CŨ" in c and "KHÁC" in c for c in x["co_kiem_tra"])}
+    print(len(bo), sorted(bo))
+    S = bs._diem(_doc(RA / "kiem_tra_sinh.jsonl") + _doc(RA / "phan_bien_170.jsonl"))
+    loai, dong = {x["qid"]: x["loai"] for x in ds}, []
+    q = sorted(set(loai) - bo)
+    for (bien, m), d in S.items():
+        y, x = [S["B·goc", m][i] for i in q], [d[i] for i in q]
+        h, lo, hi = cb.bootstrap_hieu(y, x, nhom=[loai[i] for i in q], lan=10000)
+        dong.append({"bien": bien, "muc": m, "so_cau": len(q), "diem": round(sum(x) / len(q), 4), "so_voi_B": round(h, 4),
+                     "ci": f"[{lo:+.3f}; {hi:+.3f}]", "p": round(cb.mcnemar(y, x), 4)})
+    _ghi("ra_soat_ban_cu.csv", dong)
+
+
+def hai_khoan() -> None:
+    """questions.jsonl chỉ ghi khoản bắt đầu của gold vắt hai khoản. Chấm lại mức khoản với đủ các khoản gold chạm tới,
+    và đếm số câu xuyên khoản dẫn đủ mọi khoản."""
+    from chunking.base import nap_van_ban
+    from eval import don_vi
+    from eval.chay_truy_hoi import _td_cho
+    from thuc_nghiem import bo_sung as bs
+    bs._nap_so_hieu()
+    ct.nap_so_hieu_chunk(sorted(p.name for p in ch.INDEX.iterdir() if p.is_dir()))
+    chuan = bs._chuan()
+    docs, cm = {d.doc_id: d for d in nap_van_ban()}, {}
+
+    def du(q):
+        ra = list(q["gold"])
+        for g in q["gold"]:
+            if g.get("khoan") is None:
+                continue
+            t = docs[g["doc_id"]].text
+            for u in cm.setdefault(g["doc_id"], don_vi.chi_muc(docs[g["doc_id"]]))["khoan"]:
+                a, b = max(u.start, g["start"]), min(u.end, g["end"])
+                if u.dieu == g["dieu"] and a < b and t[a:b].strip() \
+                        and not any(x["doc_id"] == g["doc_id"] and (x.get("dieu"), x.get("khoan")) == (u.dieu, u.khoan) for x in ra):
+                    ra.append({**g, "khoan": u.khoan, "diem": None})
+        return ra
+    dong = []
+    chinh = [{**r, "bien": r["pp"]} for r in _doc(ch.RESULTS / "local_gpu/pilot_tra_loi.jsonl") if r["pp"] in ("A", "B", "B+")] \
+        + _doc(RA / "phan_bien_nhan.jsonl")
+    for ten, ds, rows, nen in (
+            ("110 câu", _doc(ch.GOC / "eval/questions.jsonl"), chinh, "B"),
+            ("170 câu", bs._170(), _doc(RA / "kiem_tra_sinh.jsonl") + _doc(RA / "phan_bien_170.jsonl"), "B·goc")):
+        Q = {q["qid"]: q for q in ds}
+        G = {i: du(q) for i, q in Q.items()}
+        vat = sorted(i for i in Q if len(G[i]) > len(Q[i]["gold"]))
+        print(ten, len(vat), "câu gold vắt khoản:", vat)
+        S = {}
+        for r in rows:
+            if r["qid"] not in Q:
+                continue
+            q = Q[r["qid"]]
+            td = _td_cho(q["gold"], *chuan, q["phien_ban"])
+            for k, g in (("cu", q["gold"]), ("moi", G[r["qid"]])):
+                S.setdefault((r["bien"], k), {})[r["qid"]] = ct.cham_mot({**r, "gold": g}, "khoan", td)
+        ids = sorted(Q)
+        xk = [i for i in ids if Q[i]["loai"] == "xuyen_khoan"]
+        for bien in dict.fromkeys(b for b, _ in S):
+            c, m, b = S[bien, "cu"], S[bien, "moi"], S[nen, "moi"]
+            x, y = [m[i]["toan_phan"] for i in ids], [b[i]["toan_phan"] for i in ids]
+            h, lo, hi = cb.bootstrap_hieu(y, x, nhom=[Q[i]["loai"] for i in ids], lan=10000)
+            dong.append({"bo": ten, "bien": bien, "chi_khoan_dau": round(sum(c[i]["toan_phan"] for i in ids) / len(ids), 4),
+                         "du_hai_khoan": round(sum(x) / len(ids), 4), "so_voi_B": round(h, 4), "ci": f"[{lo:+.3f}; {hi:+.3f}]",
+                         "xuyen_khoan_du_moi_khoan": f"{sum(m[i]['du_gold'] for i in xk):.0f}/{len(xk)}"})
+    _ghi("ra_soat_hai_khoan.csv", dong)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("buoc", choices=("cum", "bo_boc", "trung_dieu"))
+    ap.add_argument("buoc", choices=("cum", "bo_boc", "trung_dieu", "ban_cu", "hai_khoan"))
     globals()[ap.parse_args().buoc]()

@@ -224,7 +224,7 @@ nhưng giảm trên đơn vị dài.
 | KS·P1 | 0,591 [+0,009; +0,109] | 0,524 [+0,048; +0,571] | 1/15 | 14/119 |
 | **KS·P1N** | **0,600 [+0,018; +0,118]** | **0,524 [+0,048; +0,571]** | 2/15 | **8/113** |
 | X400·P1N | 0,545 [−0,055; +0,082] | 0,476 | 2/15 | 9/108 |
-| X450·P1N | 0,518 [−0,073; +0,046] | 0,333 | 1/15 | 8/115 |
+| X450·P1N | 0,518 [−0,073; +0,045] | 0,333 | 1/15 | 8/115 |
 
 **Cấu hình cao nhất trên bộ dùng để chọn: KS·P1N (chưa phải khuyến nghị, xem mục 5.5)**
 - Chunk: ngưỡng 350 từ; đơn vị còn dài thì P10; văn bản không chia Điều thì gom câu ≤ 100 từ.
@@ -266,7 +266,10 @@ không Điều chỉ có 15 câu, nên khoảng tin cậy rộng. Mục 5.5 ki�
 **Cách tạo:**
 - Dùng lại bộ chọn gold và bộ viết câu hỏi của bước 4 (`eval/bo_kiem_tra.py`), seed 2027.
 - **Người duyệt là AI (Claude), không phải người.** Bộ chính 110 câu do người duyệt.
-  - Từ 208 câu nháp: giữ nguyên 77, viết lại 112, xoá 19; dùng 170 câu, 19 câu để dự phòng.
+  - Từ 208 câu nháp: giữ nguyên 77, viết lại 112, xóa 19; dùng 170 câu, 19 câu để dự phòng.
+  - Bước duyệt này chưa xét tiêu chí "gold không nằm ở bản cũ", nên bộ còn 8 câu có gold ở bản cũ trong khi bản mới trong kho đã đổi
+    nội dung. Bỏ 8 câu này: B+ vẫn kém B 0,124 [−0,191; −0,056]; KS·N hơn B 0,037 [0,000; +0,074], khoảng tin cậy chạm 0.
+    Lệnh: `python -m thuc_nghiem.ra_soat ban_cu`.
   - Lý do từng câu nằm trong `eval/kiem_tra_doc_lap/duyet_ai.json`.
 
 Mã chạy: `thuc_nghiem/kiem_tra_doc_lap.py`. Kết quả: `thuc_nghiem/ket_qua/kiem_tra_*.csv`.
@@ -338,7 +341,9 @@ Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 - Kho 80 văn bản (kiểm thêm kho 205 và 400 văn bản ở 5.6). Tập đơn vị dài chỉ có 21 câu, nên khoảng tin cậy rộng.
 - Câu hỏi do mô hình viết nháp. Bộ chính do người duyệt lại; bộ 170 câu mới do AI duyệt, dùng chung kho với bộ chính. Bộ 40 câu do tác giả
   viết sau khi đọc đáp án. Điểm nội dung chỉ đối chiếu với một người chấm.
-- Cả 17 câu xuyên khoản đều có hai khoản trong cùng một Điều, nên mức Điều không đo được việc dẫn đủ hai khoản (B dẫn đủ 6/17 câu).
+- Cả 17 câu xuyên khoản đều có hai khoản trong cùng một Điều, nên mức Điều không đo được việc dẫn đủ hai khoản (B chỉ dẫn đủ 2/17 câu, B+ 5/17, A 1/17).
+- Ở 9 câu của bộ chính và 11 câu của bộ 170, đoạn đáp án vắt qua hai khoản nhưng gold chỉ ghi khoản đầu. Chấm lại với đủ hai khoản
+  thì mức khoản của B trên bộ chính là 0,355 thay cho 0,382, vẫn cao nhất. Lệnh: `python -m thuc_nghiem.ra_soat hai_khoan`.
 - Cả khâu viết câu hỏi lẫn khâu chấm đều chưa có người có chuyên môn pháp luật tham gia.
 - P10 được chọn trên chính 21 câu dùng để đo, nên mới là dấu hiệu. Trên bộ 110 câu, KS hơn B rõ nhất ở nhóm văn bản không chia
   Điều (MRR +0,223), tức ngoài phạm vi VBQPPL; trên bộ 170 câu chỉ còn +0,028, khoảng tin cậy chứa 0.
