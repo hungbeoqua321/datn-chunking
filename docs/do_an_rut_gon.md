@@ -354,4 +354,4 @@ Số liệu: `thuc_nghiem/ket_qua/bo_sung_*.csv`.
 
 Đánh số theo danh mục 39 mục của quyển: [2] Dahl và cộng sự 2024; [3] Lewis và cộng sự 2020; [4] Magesh và cộng
 sự 2025; [10] Robertson và Zaragoza 2009; [11] Gao và cộng sự 2023; [23] Nguyễn Lê Minh Hoàng, LawRetrieval DSC 2026; [32] LangChain
-SemanticChunker; [33] halong_embedding; [35] llama.cpp; [36] Voorhees 1999; [37] Efron 1979; [39] Chen và cộng sự 2024 (BGE-M3).
+SemanticChunker; [33] halong_embedding; [35] llama.cpp; [36] Voorhees 2000; [37] Efron 1979; [39] Chen và cộng sự 2024 (BGE-M3).
