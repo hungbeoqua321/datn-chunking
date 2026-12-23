@@ -83,7 +83,7 @@ từ đầu tiên của chunk, nên chunk vắt qua nhiều Điều chỉ mang n
 
 | # | Chỗ yếu (của [23] hoặc B) | Cải tiến | Bộ chính | Bộ 170 câu mới | Kết luận |
 |---|---|---|---|---|---|
-| 1 | [23] lúc sinh mở rộng chunk lên cả Điều cha. Khối mở rộng chỉ còn nhãn ở cấp Điều, mất nhãn khoản, nên mô hình dễ dẫn nhầm Điều | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | 0,459 → 0,582, **+0,124 [+0,065; +0,182]** | **Giữ**, lặp lại trên câu mới |
+| 1 | B+ mở rộng chunk lên cả Điều cha khi sinh như [23]. Khối do đồ án dựng chỉ còn nhãn ở cấp Điều, nên mô hình dễ dẫn nhầm Điều (tài liệu của [23] mô tả ngữ cảnh xếp tới khoản) | Đưa thẳng chunk khoản/điểm cho mô hình (B+ → B) | Trích dẫn 0,436 → 0,536, **+0,100 [+0,018; +0,173]**; nhóm Điều dài 0,316 → 0,737 | 0,459 → 0,582, **+0,124 [+0,065; +0,182]** | **Giữ**, lặp lại trên câu mới |
 | 2 | Còn 107 đơn vị dài > 350 từ sau Điều/khoản/điểm; B cắt cửa sổ 300 từ, 97% chỗ cắt rơi giữa câu | **P10**: chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 (chọn từ 24 cấu hình, 4 họ, mục 5.2) | 21 câu: MRR 0,379 → 0,612, **+0,233 [+0,042; +0,419]**; trích dẫn 0,238 → 0,429 (P10), 0,524 (KS·P1N) | 30 câu: MRR 0,533 → 0,652; trích dẫn 0,567 → 0,667, +0,100 [−0,067; +0,267] (đo cùng P1) | **Cùng chiều**, chưa đủ câu để loại 0 |
 | 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều. Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15 | **KS + N**: gom câu ≤ 100 từ; thêm dòng "(Văn bản này không chia Điều; căn cứ chỉ ghi số hiệu.)" khi sinh | 15 câu: MRR 0,652 → 0,875; trích dẫn 0 → 2/15 | 21 câu: trích dẫn 0 → 0,190, **+0,190 [+0,048; +0,381]** (đo cùng P1); KS·N với lời nhắc gốc 0 → 0,095 | **Dấu hiệu**: chỉ 2–4 câu, và là văn bản hành chính ngoài phạm vi VBQPPL |
 | — | Mô hình tự đặt số Điều | Lời nhắc P1 "không tự đặt số Điều" (có sẵn, `eval/thu_them.py`) | 110 câu: 0,536 → 0,600, +0,064 [+0,018; +0,118] | +0,006 [−0,029; +0,041] (KS·P1 so với B); nhóm dẫn chiếu giảm 0,211 → 0,105 | **Không giữ**, không tính là cải tiến |
@@ -106,7 +106,7 @@ Các mục dưới đây trình bày chi tiết từng bước.
 1. Thêm tầng **điểm** dưới khoản. Cửa sổ dự phòng là 300 từ không chồng lấn thay vì 256 từ chồng lấn 25%; không gộp mảnh dưới 32 từ.
 2. **Bỏ bước mở rộng lên Điều cha khi sinh** (B+ → B). Trích dẫn đúng tăng từ 0,436 lên 0,536,
    tức **+0,100 [+0,018; +0,173]**. Ở nhóm Điều dài, mức tăng là 0,316 → 0,737.
-   Nguyên nhân chính là mất nhãn khoản: khối mở rộng chỉ còn nhãn ở cấp Điều, nên mô hình dễ dẫn nhầm sang Điều
+   Nguyên nhân chính là mất nhãn khoản: khối mở rộng do đồ án dựng chỉ còn nhãn ở cấp Điều, nên mô hình dễ dẫn nhầm sang Điều
    khác được nhắc trong thân. Nới ngữ cảnh lên 2.400 từ không giúp; gắn lại nhãn khoản (E2n) thì nhóm Điều dài từ 0,316 lên 0,684.
 
 ### 5.2 B gặp đơn vị quá dài thì tách thế nào? (thử nghiệm mới)
@@ -240,11 +240,11 @@ thấp hơn B. Nguyên nhân chưa kiểm riêng; có thể vì ngân sách 1.20
 mô hình nhúng chỉ nhận 512 token (≈ 400 từ): ở T500, 4,6% chunk bị cắt khi nhúng. Vì vậy ngưỡng giữ ở 350.
 Cấu hình được chọn theo trích dẫn, vì đó là mục tiêu của bài toán.
 
-### 5.4 Lỗi của bản tham chiếu [23] (và B) và cách khắc phục
+### 5.4 Chỗ yếu của B+ (cài lại theo [23]) và B, cách khắc phục
 
 | # | Lỗi | Bằng chứng | Khắc phục | Sau khắc phục |
 |---|---|---|---|---|
-| 1 | Lúc sinh mở rộng lên cả Điều cha: khối chỉ còn nhãn ở cấp Điều, mất nhãn khoản, nên mô hình dễ dẫn nhầm Điều | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
+| 1 | B+ mở rộng lên cả Điều cha khi sinh: khối do đồ án dựng chỉ còn nhãn ở cấp Điều, mất nhãn khoản, nên mô hình dễ dẫn nhầm Điều | B+ trích dẫn 0,436 | Đưa thẳng chunk khoản/điểm (B) | 0,536 (+0,100) |
 | 2 | Đơn vị vẫn dài sau Điều/khoản/điểm bị cắt cửa sổ cố định ([23]: 256 từ, B: 300 từ); 97% chỗ cắt rơi giữa câu | MRR 0,379, trích dẫn 0,238 trên 21 câu | P10: chia ngữ nghĩa trong phạm vi đơn vị | MRR 0,612; trích dẫn 0,429 (0,524 khi ghép P1) |
 | 3 | Văn bản không chia Điều (Chỉ thị, Công văn…) bị cắt cửa sổ; mô hình tự đặt số Điều | Truy hồi trúng 14/15 nhưng trích dẫn đúng 0/15; 13/15 câu tự ghi số Điều, trong đó 4 câu chép đúng "Điều 5 khoản 2" trong ví dụ của lời nhắc | Gom câu ≤ 100 từ (KS) + quy tắc P1 + nhãn N | MRR nhóm 0,652 → 0,875; trích dẫn 0 → 2/15 |
 | 4 | Nâng ngưỡng để "giữ nguyên Điều" vượt giới hạn 512 token của mô hình nhúng, và làm ngữ cảnh ít ứng viên hơn | X450: MRR tăng nhưng trích dẫn giảm | Giữ ngưỡng 350 | — |
