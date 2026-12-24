@@ -55,8 +55,8 @@
 | D | Ngữ nghĩa: cắt ở chỗ khoảng cách cosine giữa hai cụm 3 câu vượt phân vị 95 [32] | Đường cơ sở |
 | B+ | Điều → khoản → điểm; lúc sinh mở rộng lên cả Điều cha | Bản tham chiếu [23] |
 | **B** | Điều → khoản → điểm, ngưỡng 350 từ; đơn vị còn dài thì cửa sổ 300 từ; tiền tố "[Số hiệu] [Trích yếu] > Chương > Điều N. Tên > Khoản k > Điểm a" | Phương pháp của đồ án |
-| B + P10 | Như B, nhưng đơn vị còn dài thì chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 | Mục 5.2 của `do_an_rut_gon.md` |
-| **KS·P1N** | B + P10; văn bản không chia Điều thì gom câu ≤ 100 từ; lời nhắc P1; nhãn nguồn N | **Cao nhất trên bộ dùng để chọn** (mục 5.3), mới ở mức dấu hiệu, chưa phải khuyến nghị: trích dẫn 0,536 → 0,600 (110 câu), 0,238 → 0,524 (21 câu đơn vị dài). Trên 170 câu giữ lại (mục 5.5) chỉ còn +0,024, chưa kết luận; nhóm không chia Điều 0 → 0,190 nhưng chỉ dựa trên 4 câu |
+| B + P10 | Như B, nhưng đơn vị còn dài thì chia ngữ nghĩa trong phạm vi đơn vị, phân vị 10 | Mục 4.5 của đồ án |
+| **KS·P1N** | B + P10; văn bản không chia Điều thì gom câu ≤ 100 từ; lời nhắc P1; nhãn nguồn N | **Cao nhất trên bộ dùng để chọn** (mục 4.6 của đồ án), mới ở mức dấu hiệu, chưa phải khuyến nghị: trích dẫn 0,536 → 0,600 (110 câu), 0,238 → 0,524 (21 câu đơn vị dài). Trên 170 câu giữ lại (cùng mục 4.6) chỉ còn +0,024, chưa kết luận; nhóm không chia Điều 0 → 0,190 nhưng chỉ dựa trên 4 câu |
 
 ## 4. Mô hình dùng ở từng bước
 

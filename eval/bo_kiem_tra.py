@@ -1,6 +1,6 @@
 """Bộ câu hỏi KIỂM TRA ĐỘC LẬP: câu mới trên cùng kho 80 văn bản, không trùng đoạn nào của bộ chính.
 
-Mục đích: cấu hình tốt nhất (docs/do_an_rut_gon.md mục 5.3) được chọn trên chính 110 câu + 21 câu đơn vị dài, nên con
+Mục đích: cấu hình tốt nhất (đồ án, mục 4.6) được chọn trên chính 110 câu + 21 câu đơn vị dài, nên con
 số có thể lạc quan. Bộ này đo lại B và cấu hình được chọn trên câu CHƯA TỪNG dùng để chọn.
 
 Dùng lại nguyên bộ chọn gold và bộ viết câu hỏi của bước 4 (eval/tao_cau_hoi.py, eval/duyet.py), chỉ khác:
